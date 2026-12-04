@@ -1,0 +1,155 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import { COMPANY } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${COMPANY.name} | ${COMPANY.tagline}`,
+  description = 'Soluciones tecnológicas, arquitectura web, automatización e inteligencia artificial.',
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter />
+    <script is:inline>
+      (function () {
+        function getPreferredTheme() {
+          const saved = localStorage.getItem('mg-theme');
+          if (saved === 'light' || saved === 'dark') return saved;
+          return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = getPreferredTheme();
+        document.addEventListener('astro:after-swap', () => {
+          document.documentElement.dataset.theme = getPreferredTheme();
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+    <div class="site-shell">
+      <slot />
+      <footer class="footer">
+        <div class="brand mono">{COMPANY.brandShort} <span>/</span> {COMPANY.name}</div>
+        <div>© 2026 — Ingeniería aplicada con foco en producto.</div>
+        <a href={`mailto:${COMPANY.email}`} class="footer-email">{COMPANY.email}</a>
+      </footer>
+    </div>
+
+    <script>
+      function setupGlobalInteractions() {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+        // Theme toggle
+        const themeBtn = document.getElementById('theme-toggle');
+        const syncThemeUI = (theme: string) => {
+          if (!themeBtn) return;
+          const isLight = theme === 'light';
+          themeBtn.setAttribute('aria-pressed', String(isLight));
+          themeBtn.setAttribute('aria-label', isLight ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
+          const label = themeBtn.querySelector('.theme-label');
+          if (label) label.textContent = isLight ? 'Oscuro' : 'Claro';
+          const sun = themeBtn.querySelector('.icon-sun') as HTMLElement | null;
+          const moon = themeBtn.querySelector('.icon-moon') as HTMLElement | null;
+          if (sun) sun.style.display = isLight ? 'none' : 'inline';
+          if (moon) moon.style.display = isLight ? 'inline' : 'none';
+        };
+
+        const currentTheme = document.documentElement.dataset.theme || 'dark';
+        syncThemeUI(currentTheme);
+
+        if (themeBtn) {
+          themeBtn.onclick = () => {
+            const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = nextTheme;
+            localStorage.setItem('mg-theme', nextTheme);
+            syncThemeUI(nextTheme);
+          };
+        }
+
+        // Cursor glow
+        const cursor = document.getElementById('cursor-glow');
+        if (cursor && hasFinePointer && !prefersReducedMotion) {
+          window.onpointermove = (event) => {
+            cursor.classList.add('is-active');
+            cursor.style.left = `${event.clientX}px`;
+            cursor.style.top = `${event.clientY}px`;
+          };
+        }
+
+        // Scroll reveals
+        const reveals = document.querySelectorAll('.reveal');
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+          reveals.forEach((el) => el.classList.add('is-visible'));
+        } else {
+          const obs = new IntersectionObserver(
+            (entries, observer) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+          );
+          reveals.forEach((el) => obs.observe(el));
+        }
+
+        // Header scroll hide + mobile menu
+        const header = document.getElementById('site-header');
+        const menuBtn = document.getElementById('menu-button');
+        const nav = document.getElementById('primary-navigation');
+
+        if (header) {
+          let lastY = window.scrollY;
+          window.onscroll = () => {
+            const currentY = window.scrollY;
+            if (nav?.classList.contains('open')) return;
+            header.classList.toggle('header-hidden', currentY > 120 && currentY > lastY);
+            lastY = currentY;
+          };
+        }
+
+        if (menuBtn && nav) {
+          const toggleMenu = (open: boolean) => {
+            nav.classList.toggle('open', open);
+            menuBtn.setAttribute('aria-expanded', String(open));
+            menuBtn.textContent = open ? 'CERRAR' : 'MENÚ';
+            document.body.style.overflow = open ? 'hidden' : '';
+          };
+
+          menuBtn.onclick = () => toggleMenu(!nav.classList.contains('open'));
+          nav.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => toggleMenu(false));
+          });
+          document.onkeydown = (event) => {
+            if (event.key === 'Escape' && nav.classList.contains('open')) {
+              toggleMenu(false);
+              menuBtn.focus();
+            }
+          };
+        }
+      }
+
+      document.addEventListener('astro:page-load', setupGlobalInteractions);
+    </script>
+  </body>
+</html>

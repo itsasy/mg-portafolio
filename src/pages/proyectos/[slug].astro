@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COMPANY, PROJECTS, type ProjectItem } from '../../data/site';
+
+export function getStaticPaths() {
+  return PROJECTS.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout title={`${project.title} | ${COMPANY.name}`} description={project.summary}>
+  <header class="detail-header">
+    <a href="/#portafolio" class="back-link mono">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      <span>Volver al portafolio</span>
+    </a>
+    <div class="header-right">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle mono"
+        aria-pressed="false"
+        aria-label="Cambiar a tema claro"
+      >
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span class="theme-label">Claro</span>
+      </button>
+      <a href="/" class="brand brand-svg-link" aria-label={`${COMPANY.name} Inicio`}>
+        <svg viewBox="0 0 220 56" fill="none" class="header-brand-svg" aria-hidden="true">
+          <path d="M12 42V14H22L31 30L40 14H50V42H42V26L34 40H28L20 26V42H12Z" fill="var(--logo-main)" />
+          <text x="64" y="34" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="16" font-weight="700" fill="var(--logo-accent)">&lt;&amp;&gt;</text>
+          <path d="M95 43C85 43 78 36 78 28C78 20 85 13 95 13C102 13 108 16 111 22L103 26C101 23 99 21 95 21C89 21 86 24 86 28C86 33 89 36 95 36C99 36 102 34 103 31H95V25H112V30C112 38 105 43 95 43Z" fill="var(--logo-main)" />
+          <text x="124" y="32" font-family="'DM Mono', monospace" font-size="11" letter-spacing="1.8" fill="var(--muted)">EIRL</text>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="project-detail">
+    <div class="detail-hero">
+      <div>
+        <p class="eyebrow mono">{project.number} · {project.client}</p>
+        <h1>{project.title}</h1>
+        <p class="detail-summary">{project.summary}</p>
+        <div class="tag-list">
+          {project.tags.map((tag) => (
+            <span class="tag mono">{tag}</span>
+          ))}
+        </div>
+        <div class="hero-actions">
+          <a href="/#contacto" class="button">
+            <span>Consultar proyecto similar</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class={`project-art detail-artwork ${project.artworkClass}`}>
+        <div class="art-shape" aria-hidden="true"></div>
+        <span class="visual-label mono">{project.label}</span>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <section class="detail-card">
+        <h2 class="mono">Problema</h2>
+        <p>{project.problem}</p>
+      </section>
+
+      <section class="detail-card">
+        <h2 class="mono">Solución</h2>
+        <p>{project.solution}</p>
+      </section>
+
+      <section class="detail-card">
+        <h2 class="mono">Alcance</h2>
+        <ul class="detail-list">
+          {project.scope.map((item) => (
+            <li>
+              <span class="skill-bullet" style="margin-top: 9px;" aria-hidden="true"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="detail-card">
+        <h2 class="mono">Tecnologías</h2>
+        <ul class="detail-list">
+          {project.technologies.map((item) => (
+            <li>
+              <span class="skill-bullet" style="margin-top: 9px;" aria-hidden="true"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="detail-card full-span">
+        <h2 class="mono">Resultados verificables</h2>
+        <ul class="detail-list">
+          {project.results.map((item) => (
+            <li>
+              <span class="skill-bullet" style="margin-top: 9px;" aria-hidden="true"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
