@@ -29,7 +29,7 @@ export const COMPANY = {
   brandShort: 'M&G',
   name: 'M&G Consultoría Informática EIRL',
   tagline: 'Consultoría Informática, Software & Datos',
-  email: 'contacto@mgconsultoria.example',
+  email: 'bacawa4393@epaiy.com',
   whatsappUrl: 'https://wa.me/5491100000000',
   location: 'Consultoría Tecnológica · Atención Remota y Presencial',
   githubUrl: 'https://github.com',

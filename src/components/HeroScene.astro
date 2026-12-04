@@ -1,6 +1,12 @@
-<div class="scene-position hero-emblem-wrap" aria-hidden="true">
-  <div class="hero-emblem-card">
-    <svg viewBox="0 0 520 300" fill="none" class="hero-emblem-svg">
+<div class="scene-position hero-emblem-wrap">
+  <a
+    href="#nosotros"
+    class="hero-emblem-card"
+    id="hero-emblem-card"
+    aria-label="Conocer más sobre M&G Consultoría Informática EIRL"
+  >
+    <div class="hero-emblem-glow" aria-hidden="true"></div>
+    <svg viewBox="0 0 520 300" fill="none" class="hero-emblem-svg" aria-hidden="true">
       <!-- Bottom-left orbital swoosh -->
       <path
         d="M196 232C140 258 84 252 66 218C54 196 64 164 94 138C76 168 76 196 96 214C118 234 156 236 196 232Z"
@@ -51,5 +57,39 @@
         fill="var(--logo-sub)"
       >CONSULTORÍA INFORMÁTICA EIRL</text>
     </svg>
-  </div>
+
+    <div class="hero-emblem-meta mono">
+      <span>Web &amp; APIs</span>
+      <span>Datos &amp; IA</span>
+      <span>Ver enfoque ↓</span>
+    </div>
+  </a>
 </div>
+
+<script>
+  function initHeroEmblemTilt() {
+    const card = document.getElementById('hero-emblem-card');
+    if (!card) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+    if (prefersReducedMotion || !hasFinePointer) return;
+
+    card.onpointermove = (event) => {
+      const rect = card.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width;
+      const py = (event.clientY - rect.top) / rect.height;
+      const rotateY = (px - 0.5) * 10;
+      const rotateX = (0.5 - py) * 10;
+      card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
+    };
+
+    card.onpointerleave = () => {
+      card.style.transform = '';
+    };
+  }
+
+  document.addEventListener('astro:page-load', initHeroEmblemTilt);
+</script>
