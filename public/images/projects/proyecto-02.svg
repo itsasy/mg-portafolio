@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#0B1424"/>
+  <rect x="28" y="24" width="744" height="452" rx="16" fill="#101B2D" stroke="#284266" stroke-width="1.5"/>
+  <!-- Left Camera Feed -->
+  <rect x="52" y="52" width="320" height="396" rx="14" fill="#09111E" stroke="#284266"/>
+  <circle cx="212" cy="210" r="76" stroke="#6CB4EE" stroke-width="2" stroke-dasharray="8 6"/>
+  <circle cx="212" cy="196" r="28" fill="#1F4270"/>
+  <path d="M162 260C162 238 184 224 212 224C240 224 262 238 262 260" fill="#1F4270"/>
+  <rect x="92" y="340" width="240" height="36" rx="18" fill="#1F4270"/>
+  <text x="212" y="363" text-anchor="middle" fill="#6CB4EE" font-family="monospace" font-size="12">IDENTIDAD VERIFICADA · 1.4s</text>
+  <!-- Right Monthly Chart -->
+  <rect x="396" y="52" width="352" height="176" rx="14" fill="#152640" stroke="#284266"/>
+  <text x="418" y="84" fill="#6CB4EE" font-family="monospace" font-size="12">ASISTENCIA MENSUAL</text>
+  <rect x="424" y="150" width="34" height="54" rx="6" fill="#2A4469"/>
+  <rect x="474" y="128" width="34" height="76" rx="6" fill="#2A4469"/>
+  <rect x="524" y="110" width="34" height="94" rx="6" fill="#6CB4EE"/>
+  <rect x="574" y="120" width="34" height="84" rx="6" fill="#6CB4EE"/>
+  <rect x="624" y="102" width="34" height="102" rx="6" fill="#6CB4EE"/>
+  <rect x="674" y="136" width="34" height="68" rx="6" fill="#2A4469"/>
+  <!-- Log List -->
+  <rect x="396" y="248" width="352" height="200" rx="14" fill="#0D1729" stroke="#284266"/>
+  <text x="418" y="278" fill="#8AA0BD" font-family="monospace" font-size="12">ÚLTIMAS MARCACIONES</text>
+  <rect x="418" y="298" width="180" height="12" rx="6" fill="#2A4469"/>
+  <rect x="650" y="295" width="76" height="18" rx="9" fill="#1F4270"/>
+  <rect x="418" y="338" width="210" height="12" rx="6" fill="#2A4469"/>
+  <rect x="650" y="335" width="76" height="18" rx="9" fill="#1F4270"/>
+  <rect x="418" y="378" width="160" height="12" rx="6" fill="#2A4469"/>
+  <rect x="650" y="375" width="76" height="18" rx="9" fill="#1F4270"/>
+</svg>
