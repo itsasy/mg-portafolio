@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "title": "M&G Consultoría Informática EIRL | Software, Web, Cloud & Chatbots",
+    "description": "At M&G Consultoría Informática EIRL we build corporate websites, mobile apps, cloud solutions, 24/7 WhatsApp chatbots, and custom software."
+  },
+  "nav": {
+    "inicio": "Home",
+    "nosotros": "About",
+    "servicios": "Services",
+    "portafolio": "Portfolio",
+    "contacto": "Contact",
+    "consultar": "Get a quote",
+    "menu": "MENU",
+    "close": "CLOSE"
+  },
+  "hero": {
+    "eyebrow": "M&G Consultoría Informática EIRL / IT Consulting & Software",
+    "headlinePrefix": "Custom software.",
+    "headlineAccent": "Your business on autopilot.",
+    "summary": "We help businesses grow with high-speed corporate websites, mobile applications, scalable cloud infrastructure, and 24/7 WhatsApp Business chatbots.",
+    "highlights": [
+      "Responsive Web & SEO",
+      "24/7 WhatsApp Chatbots",
+      "Custom Software & Cloud"
+    ],
+    "primaryCta": "Explore solutions",
+    "secondaryCta": "Request a quote",
+    "emblemMeta1": "Web & Mobile",
+    "emblemMeta2": "Chatbots & Cloud",
+    "emblemMeta3": "Our approach ↓",
+    "scrollCue": "SCROLL TO EXPLORE"
+  },
+  "about": {
+    "heading": "Reliable technology for your growth.",
+    "number": "01 / About",
+    "lead": "At <strong>M&amp;G Consultoría Informática EIRL</strong> we turn manual workflows into modern, fast, and scalable systems for retail stores, clinics, and service businesses.",
+    "body": "We work with clear scope, responsive design, and dedicated technical support from initial discovery through production launch.",
+    "criteria": [
+      {
+        "index": "01",
+        "title": "Security & performance",
+        "detail": "We build fast platforms optimized for SEO, Google Analytics, and reliable cloud backups."
+      },
+      {
+        "index": "02",
+        "title": "24/7 automation",
+        "detail": "We deploy WhatsApp Business chatbots with integrated catalogs, automated booking, and reminders."
+      },
+      {
+        "index": "03",
+        "title": "Commitment & full ownership",
+        "detail": "100% tailored engineering with clean code, documentation, and specialized technical support."
+      }
+    ],
+    "workflowEyebrow": "DELIVERY GUARANTEES",
+    "workflowSteps": [
+      {
+        "num": "01",
+        "title": "Discovery",
+        "detail": "Workflow analysis and a clear proposal tailored to your budget."
+      },
+      {
+        "num": "02",
+        "title": "Engineering",
+        "detail": "Responsive build for web, mobile, cloud, or automation."
+      },
+      {
+        "num": "03",
+        "title": "Production",
+        "detail": "Secure deployment, active analytics, and direct support."
+      }
+    ]
+  },
+  "services": {
+    "heading": "Solutions that grow your sales.",
+    "number": "02 / Services",
+    "note": "HOW WE WORK / Free initial assessment · 100% custom design · Specialized technical support",
+    "footerCta": "Request assessment",
+    "cardCta": "Inquire about this service",
+    "items": [
+      {
+        "category": "01 / Web Development",
+        "title": "Websites, Stores & Web Apps",
+        "description": "Responsive websites with fast loading, SEO, and Google Analytics built to increase your sales.",
+        "deliverables": [
+          "Corporate websites",
+          "Online stores & catalogs",
+          "High-speed web applications"
+        ]
+      },
+      {
+        "category": "02 / Chatbots & WhatsApp",
+        "title": "24/7 Intelligent Chatbots",
+        "description": "Your business answering and selling on autopilot for retail stores, clinics, and service teams.",
+        "deliverables": [
+          "WhatsApp Business & catalog",
+          "Automated booking & calendar",
+          "24/7 custom reminders"
+        ]
+      },
+      {
+        "category": "03 / Mobile & Cloud",
+        "title": "Mobile Apps & Cloud Solutions",
+        "description": "Connect with your users anywhere on top of scalable, secure, and backed-up cloud infrastructure.",
+        "deliverables": [
+          "Android & iOS mobile apps",
+          "Hybrid applications",
+          "Cloud infrastructure & backups"
+        ]
+      },
+      {
+        "category": "04 / Custom Systems",
+        "title": "Enterprise Software & APIs",
+        "description": "Flexible solutions to centralize internal operations by connecting your tools via APIs.",
+        "deliverables": [
+          "Custom business software",
+          "Internal management systems",
+          "ERP & API integrations"
+        ]
+      }
+    ]
+  },
+  "portfolio": {
+    "heading": "Authorized projects.",
+    "number": "03 / Portfolio",
+    "viewCase": "View full case",
+    "consultSimilar": "Inquire similar",
+    "showMore": "Show more projects",
+    "showLess": "Show fewer projects"
+  },
+  "criterio": {
+    "eyebrow": "WORKING PRINCIPLE",
+    "quote": "THE BEST WAY TO PREDICT THE FUTURE IS TO BUILD IT RIGHT.",
+    "guarantees": [
+      "Top-tier security and automated backups",
+      "High performance, fast loading, and real scalability",
+      "Specialized technical support and full commitment"
+    ],
+    "cta": "Request assessment"
+  },
+  "contact": {
+    "heading": "Let's discuss your project.",
+    "number": "04 / Contact",
+    "title": "REQUEST A QUOTE TODAY.",
+    "meta": "Remote & on-site consulting · Free initial assessment and response within 24 business hours.",
+    "emailBtn": "Email",
+    "copyBtn": "Copy email",
+    "copiedBtn": "Email copied!",
+    "whatsappBtn": "WhatsApp",
+    "form": {
+      "nameLabel": "Name",
+      "namePlaceholder": "Your full name",
+      "emailLabel": "Email",
+      "emailPlaceholder": "name@company.com",
+      "companyLabel": "Company / WhatsApp (optional)",
+      "companyPlaceholder": "e.g. Acme Corp · +1 555...",
+      "subjectLabel": "Service of interest",
+      "subjectPlaceholder": "Select an option...",
+      "subjectOptionSimilar": "Similar portfolio project",
+      "subjectOptionGeneral": "General inquiry / Other",
+      "messageLabel": "Details",
+      "messagePlaceholder": "Tell us what you need: website, chatbot, mobile app, or custom system...",
+      "submit": "Send inquiry",
+      "sending": "Sending...",
+      "requiredError": "This field is required.",
+      "emailError": "Enter a valid email address.",
+      "success": "Inquiry sent! We will reply within 24 business hours.",
+      "errorPrefix": "Could not reach the mail server. Email us directly at "
+    }
+  },
+  "footer": {
+    "tagline": "© 2026 — Product-focused software engineering."
+  }
+}

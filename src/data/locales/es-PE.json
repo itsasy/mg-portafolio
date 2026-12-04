@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "title": "M&G Consultoría Informática EIRL | Software, Web, Nube y Chatbots",
+    "description": "En M&G Consultoría Informática EIRL desarrollamos sitios web, aplicaciones móviles, soluciones en la nube, chatbots 24/7 y software a medida."
+  },
+  "nav": {
+    "inicio": "Inicio",
+    "nosotros": "Nosotros",
+    "servicios": "Servicios",
+    "portafolio": "Portafolio",
+    "contacto": "Contacto",
+    "consultar": "Consultar",
+    "menu": "MENÚ",
+    "close": "CERRAR"
+  },
+  "hero": {
+    "eyebrow": "M&G Consultoría Informática EIRL / Soluciones Tecnológicas",
+    "headlinePrefix": "Software a medida.",
+    "headlineAccent": "Tu negocio en piloto automático.",
+    "summary": "Impulsamos tu negocio con sitios web corporativos, aplicaciones móviles, soluciones en la nube y chatbots inteligentes 24/7 por WhatsApp Business.",
+    "highlights": [
+      "Web desde S/ 500",
+      "Chatbots WhatsApp 24/7",
+      "Software y Nube a medida"
+    ],
+    "primaryCta": "Ver soluciones",
+    "secondaryCta": "Cotizar proyecto",
+    "emblemMeta1": "Web & Móvil",
+    "emblemMeta2": "Chatbots & Nube",
+    "emblemMeta3": "Ver enfoque ↓",
+    "scrollCue": "DESLIZA PARA EXPLORAR"
+  },
+  "about": {
+    "heading": "Tecnología confiable para tu crecimiento.",
+    "number": "01 / Nosotros",
+    "lead": "En <strong>M&amp;G Consultoría Informática EIRL</strong> transformamos procesos manuales en sistemas modernos, rápidos y escalables para tiendas, clínicas y empresas de servicios.",
+    "body": "Trabajamos con alcance claro, diseño adaptable y soporte técnico especializado desde el diagnóstico inicial hasta la puesta en producción.",
+    "criteria": [
+      {
+        "index": "01",
+        "title": "Seguridad y rendimiento",
+        "detail": "Construimos plataformas rápidas, optimizadas para SEO, Google Analytics y respaldos confiables en la nube."
+      },
+      {
+        "index": "02",
+        "title": "Automatización 24/7",
+        "detail": "Implementamos chatbots para WhatsApp Business con catálogo integrado, agenda automática y recordatorios."
+      },
+      {
+        "index": "03",
+        "title": "Compromiso y propiedad total",
+        "detail": "Diseño 100% a medida con código limpio, documentación y soporte técnico especializado."
+      }
+    ],
+    "workflowEyebrow": "GARANTÍAS DE ENTREGA",
+    "workflowSteps": [
+      {
+        "num": "01",
+        "title": "Diagnóstico",
+        "detail": "Relevamiento de procesos y propuesta clara según tu presupuesto."
+      },
+      {
+        "num": "02",
+        "title": "Desarrollo",
+        "detail": "Construcción adaptable para web, móvil, nube o automatización."
+      },
+      {
+        "num": "03",
+        "title": "Producción",
+        "detail": "Despliegue seguro, métricas activas y soporte técnico directo."
+      }
+    ]
+  },
+  "services": {
+    "heading": "Soluciones que impulsan tus ventas.",
+    "number": "02 / Servicios",
+    "note": "MODALIDAD DE TRABAJO / Diagnóstico sin costo · Diseño 100% a medida · Soporte técnico especializado",
+    "footerCta": "Solicitar diagnóstico",
+    "cardCta": "Cotizar este servicio",
+    "items": [
+      {
+        "category": "01 / Desarrollo Web",
+        "title": "Sitios Web, Tiendas y Apps Web",
+        "description": "Páginas web adaptables con carga rápida, SEO y Google Analytics para incrementar tus ventas (referencia desde S/ 500).",
+        "deliverables": [
+          "Sitios web corporativos",
+          "Tiendas en línea y catálogos",
+          "Aplicaciones web optimizadas"
+        ]
+      },
+      {
+        "category": "02 / Chatbots & WhatsApp",
+        "title": "Chatbots Inteligentes 24/7",
+        "description": "Tu negocio atendiendo y vendiendo en piloto automático para tiendas, clínicas y empresas de servicios.",
+        "deliverables": [
+          "WhatsApp Business y catálogo",
+          "Agenda automática de citas",
+          "Recordatorios 24/7 a medida"
+        ]
+      },
+      {
+        "category": "03 / Móvil & Nube",
+        "title": "Apps Móviles y Soluciones Cloud",
+        "description": "Conecta con tus usuarios desde cualquier lugar sobre infraestructura escalable, segura y respaldada.",
+        "deliverables": [
+          "Apps para Android e iOS",
+          "Aplicaciones híbridas",
+          "Infraestructura y backups cloud"
+        ]
+      },
+      {
+        "category": "04 / Sistemas a Medida",
+        "title": "Software Empresarial e Integraciones",
+        "description": "Soluciones flexibles para centralizar tu gestión operativa conectando tus herramientas con APIs.",
+        "deliverables": [
+          "Software empresarial a medida",
+          "Sistemas de gestión interna",
+          "Integraciones, ERP y APIs"
+        ]
+      }
+    ]
+  },
+  "portfolio": {
+    "heading": "Proyectos autorizados.",
+    "number": "03 / Portafolio",
+    "viewCase": "Ver caso completo",
+    "consultSimilar": "Consultar similar",
+    "showMore": "Ver más proyectos",
+    "showLess": "Mostrar menos proyectos"
+  },
+  "criterio": {
+    "eyebrow": "CRITERIO DE TRABAJO",
+    "quote": "LA MEJOR FORMA DE PREDECIR EL FUTURO ES CONSTRUIRLO BIEN.",
+    "guarantees": [
+      "Seguridad de primer nivel y respaldos automáticos",
+      "Rendimiento, carga rápida y escalabilidad real",
+      "Soporte técnico especializado y compromiso total"
+    ],
+    "cta": "Solicitar diagnóstico"
+  },
+  "contact": {
+    "heading": "Conversemos sobre tu proyecto.",
+    "number": "04 / Contacto",
+    "title": "COTIZA TU SOLUCIÓN HOY.",
+    "meta": "Atención remota y presencial · Evaluamos tu caso sin costo y respondemos en menos de 24 h hábiles.",
+    "emailBtn": "Email",
+    "copyBtn": "Copiar email",
+    "copiedBtn": "¡Email copiado!",
+    "whatsappBtn": "WhatsApp",
+    "form": {
+      "nameLabel": "Nombre",
+      "namePlaceholder": "Tu nombre completo",
+      "emailLabel": "Email",
+      "emailPlaceholder": "nombre@empresa.com",
+      "companyLabel": "Empresa / WhatsApp (opcional)",
+      "companyPlaceholder": "Ej. Empresa EIRL · +51 999...",
+      "subjectLabel": "Servicio de interés",
+      "subjectPlaceholder": "Selecciona una opción...",
+      "subjectOptionSimilar": "Proyecto similar del portafolio",
+      "subjectOptionGeneral": "Consulta general / Otro",
+      "messageLabel": "Detalle",
+      "messagePlaceholder": "Cuéntanos qué necesitas: web, chatbot, app o sistema a medida...",
+      "submit": "Enviar consulta",
+      "sending": "Enviando...",
+      "requiredError": "Este campo es obligatorio.",
+      "emailError": "Ingresa un email válido.",
+      "success": "¡Consulta enviada! Te responderemos dentro de las próximas 24 h hábiles.",
+      "errorPrefix": "No pudimos conectar con el servidor de envío. Escríbenos directo a "
+    }
+  },
+  "footer": {
+    "tagline": "© 2026 — Ingeniería aplicada con foco en producto."
+  }
+}
