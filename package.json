@@ -8,7 +8,6 @@
     "preview": "astro preview --port 4173"
   },
   "dependencies": {
-    "astro": "^5.7.0",
-    "three": "^0.171.0"
+    "astro": "^5.7.0"
   }
 }

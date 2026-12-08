@@ -12,7 +12,7 @@ interface Props {
 const {
   title = `${COMPANY.name} | ${COMPANY.tagline}`,
   description = 'En M&G Consultoría Informática EIRL diseñamos y construimos plataformas web, APIs, automatizaciones e integraciones con IA orientadas a resultados verificables.',
-  ogImage = '/images/logo-mg.jpg',
+  ogImage = '/images/og-mg.png',
 } = Astro.props;
 
 const canonicalUrl = `${COMPANY.siteUrl}${Astro.url.pathname}`;
@@ -98,15 +98,31 @@ const jsonLd = {
         const syncThemeUI = (theme: string) => {
           if (!themeBtn) return;
           const isLight = theme === 'light';
+          const isEn = document.documentElement.lang === 'en';
           themeBtn.setAttribute('aria-pressed', String(isLight));
-          themeBtn.setAttribute('aria-label', isLight ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
+          themeBtn.setAttribute(
+            'aria-label',
+            isEn
+              ? isLight
+                ? 'Switch to dark theme'
+                : 'Switch to light theme'
+              : isLight
+                ? 'Cambiar a tema oscuro'
+                : 'Cambiar a tema claro'
+          );
           const label = themeBtn.querySelector('.theme-label');
-          if (label) label.textContent = isLight ? 'Oscuro' : 'Claro';
+          if (label) {
+            label.textContent = isEn ? (isLight ? 'Dark' : 'Light') : isLight ? 'Oscuro' : 'Claro';
+          }
           const sun = themeBtn.querySelector('.icon-sun') as HTMLElement | null;
           const moon = themeBtn.querySelector('.icon-moon') as HTMLElement | null;
           if (sun) sun.style.display = isLight ? 'none' : 'inline';
           if (moon) moon.style.display = isLight ? 'inline' : 'none';
         };
+
+        window.addEventListener('mg:locale-changed', () => {
+          syncThemeUI(document.documentElement.dataset.theme || 'dark');
+        });
 
         const currentTheme = document.documentElement.dataset.theme || 'dark';
         syncThemeUI(currentTheme);
@@ -148,26 +164,26 @@ const jsonLd = {
           reveals.forEach((el) => obs.observe(el));
         }
 
-        // Header scroll hide + mobile menu
-        const header = document.getElementById('site-header');
+        // Mobile menu
         const menuBtn = document.getElementById('menu-button');
         const nav = document.getElementById('primary-navigation');
 
-        if (header) {
-          let lastY = window.scrollY;
-          window.onscroll = () => {
-            const currentY = window.scrollY;
-            if (nav?.classList.contains('open')) return;
-            header.classList.toggle('header-hidden', currentY > 120 && currentY > lastY);
-            lastY = currentY;
-          };
-        }
-
         if (menuBtn && nav) {
           const toggleMenu = (open: boolean) => {
+            const isEn = document.documentElement.lang === 'en';
             nav.classList.toggle('open', open);
             menuBtn.setAttribute('aria-expanded', String(open));
-            menuBtn.textContent = open ? 'CERRAR' : 'MENÚ';
+            menuBtn.setAttribute(
+              'aria-label',
+              isEn
+                ? open
+                  ? 'Close navigation menu'
+                  : 'Open navigation menu'
+                : open
+                  ? 'Cerrar menú de navegación'
+                  : 'Abrir menú de navegación'
+            );
+            menuBtn.textContent = isEn ? (open ? 'CLOSE' : 'MENU') : open ? 'CERRAR' : 'MENÚ';
             document.body.style.overflow = open ? 'hidden' : '';
           };
 

@@ -14,15 +14,62 @@ interface Props {
 }
 
 const { project } = Astro.props;
+
+const detailPayload = {
+  companyName: COMPANY.name,
+  es: {
+    backLabel: 'Volver al portafolio',
+    consultCta: 'Consultar proyecto similar',
+    headings: {
+      problem: 'Problema',
+      solution: 'Solución',
+      scope: 'Alcance',
+      technologies: 'Tecnologías',
+      results: 'Resultados verificables',
+    },
+    project: {
+      number: project.number,
+      client: project.client,
+      label: project.label,
+      title: project.title,
+      summary: project.summary,
+      imageAlt: project.imageAlt,
+      problem: project.problem,
+      solution: project.solution,
+      scope: project.scope,
+      technologies: project.technologies,
+      results: project.results,
+    },
+  },
+  en: {
+    backLabel: 'Back to portfolio',
+    consultCta: 'Inquire about a similar project',
+    headings: {
+      problem: 'Problem',
+      solution: 'Solution',
+      scope: 'Scope',
+      technologies: 'Technologies',
+      results: 'Verifiable results',
+    },
+    project: project.en,
+  },
+};
 ---
 
-<BaseLayout title={`${project.title} | ${COMPANY.name}`} description={project.summary} ogImage={project.image}>
+<BaseLayout title={`${project.title} | ${COMPANY.name}`} description={project.summary}>
+  <a href="#main-content" class="skip-link mono" id="detail-skip-link">Saltar al contenido principal</a>
   <header class="detail-header">
     <a href="/#portafolio" class="back-link mono">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-      <span>Volver al portafolio</span>
+      <span id="detail-back-label">Volver al portafolio</span>
     </a>
+
     <div class="header-right">
+      <select id="lang-select" class="lang-select mono" aria-label="Idioma / Language">
+        <option value="es-PE">ES · PE</option>
+        <option value="es-AR">ES · AR</option>
+        <option value="en">EN</option>
+      </select>
       <button
         type="button"
         id="theme-toggle"
@@ -45,12 +92,12 @@ const { project } = Astro.props;
     </div>
   </header>
 
-  <main class="project-detail">
+  <main class="project-detail" id="main-content">
     <div class="detail-hero">
       <div>
-        <p class="eyebrow mono">{project.number} · {project.client}</p>
-        <h1>{project.title}</h1>
-        <p class="detail-summary">{project.summary}</p>
+        <p class="eyebrow mono" id="detail-eyebrow">{project.number} · {project.client}</p>
+        <h1 id="detail-title">{project.title}</h1>
+        <p class="detail-summary" id="detail-summary">{project.summary}</p>
         <div class="tag-list">
           {project.tags.map((tag) => (
             <span class="tag mono">{tag}</span>
@@ -58,15 +105,16 @@ const { project } = Astro.props;
         </div>
         <div class="hero-actions">
           <a href="/#contacto" class="button">
-            <span>Consultar proyecto similar</span>
+            <span id="detail-consult-cta">Consultar proyecto similar</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
         </div>
       </div>
 
       <div class="project-art detail-artwork">
-        <span class="project-number mono">{project.label}</span>
+        <span class="project-number mono" id="detail-label">{project.label}</span>
         <img
+          id="detail-image"
           src={project.image}
           alt={project.imageAlt}
           class="project-preview-img"
@@ -78,18 +126,18 @@ const { project } = Astro.props;
 
     <div class="detail-grid">
       <section class="detail-card">
-        <h2 class="mono">Problema</h2>
-        <p>{project.problem}</p>
+        <h2 class="mono" id="heading-problem">Problema</h2>
+        <p id="detail-problem">{project.problem}</p>
       </section>
 
       <section class="detail-card">
-        <h2 class="mono">Solución</h2>
-        <p>{project.solution}</p>
+        <h2 class="mono" id="heading-solution">Solución</h2>
+        <p id="detail-solution">{project.solution}</p>
       </section>
 
       <section class="detail-card">
-        <h2 class="mono">Alcance</h2>
-        <ul class="detail-list">
+        <h2 class="mono" id="heading-scope">Alcance</h2>
+        <ul class="detail-list" id="detail-scope">
           {project.scope.map((item) => (
             <li>
               <span class="skill-bullet" style="margin-top: 9px;" aria-hidden="true"></span>
@@ -100,8 +148,8 @@ const { project } = Astro.props;
       </section>
 
       <section class="detail-card">
-        <h2 class="mono">Tecnologías</h2>
-        <ul class="detail-list">
+        <h2 class="mono" id="heading-technologies">Tecnologías</h2>
+        <ul class="detail-list" id="detail-technologies">
           {project.technologies.map((item) => (
             <li>
               <span class="skill-bullet" style="margin-top: 9px;" aria-hidden="true"></span>
@@ -112,8 +160,8 @@ const { project } = Astro.props;
       </section>
 
       <section class="detail-card full-span">
-        <h2 class="mono">Resultados verificables</h2>
-        <ul class="detail-list">
+        <h2 class="mono" id="heading-results">Resultados verificables</h2>
+        <ul class="detail-list" id="detail-results">
           {project.results.map((item) => (
             <li>
               <span class="skill-bullet" style="margin-top: 9px;" aria-hidden="true"></span>
@@ -124,4 +172,105 @@ const { project } = Astro.props;
       </section>
     </div>
   </main>
+
+  <script id="detail-i18n-data" type="application/json" set:html={JSON.stringify(detailPayload)} />
+
+  <script>
+    function setupDetailLocale() {
+      const dataEl = document.getElementById('detail-i18n-data');
+      const payload = dataEl?.textContent ? JSON.parse(dataEl.textContent) : null;
+      if (!payload) return;
+
+      const detectLocale = (): string => {
+        const saved = localStorage.getItem('mg-locale');
+        if (saved === 'es-PE' || saved === 'es-AR' || saved === 'en') return saved;
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          if (tz.startsWith('America/Argentina') || tz === 'America/Buenos_Aires') return 'es-AR';
+          if (tz === 'America/Lima') return 'es-PE';
+        } catch {
+          // ignore
+        }
+        const navLang = (navigator.language || '').toLowerCase();
+        if (navLang === 'es-ar') return 'es-AR';
+        if (navLang.startsWith('en')) return 'en';
+        return 'es-PE';
+      };
+
+      const renderList = (id: string, items: string[]) => {
+        const ul = document.getElementById(id);
+        if (!ul) return;
+        ul.innerHTML = '';
+        items.forEach((text) => {
+          const li = document.createElement('li');
+          const bullet = document.createElement('span');
+          bullet.className = 'skill-bullet';
+          bullet.style.marginTop = '9px';
+          bullet.setAttribute('aria-hidden', 'true');
+          const span = document.createElement('span');
+          span.textContent = text;
+          li.append(bullet, span);
+          ul.appendChild(li);
+        });
+      };
+
+      const langSelect = document.getElementById('lang-select') as HTMLSelectElement | null;
+
+      const applyDetailLocale = (code: string) => {
+        const isEn = code === 'en';
+        const d = isEn ? payload.en : payload.es;
+        document.documentElement.lang = isEn ? 'en' : 'es';
+        document.title = `${d.project.title} | ${payload.companyName}`;
+
+        const setText = (id: string, val: string) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+
+        setText('detail-skip-link', isEn ? 'Skip to main content' : 'Saltar al contenido principal');
+        setText('detail-back-label', d.backLabel);
+        setText('detail-consult-cta', d.consultCta);
+        setText('detail-eyebrow', `${d.project.number} · ${d.project.client}`);
+        setText('detail-title', d.project.title);
+        setText('detail-summary', d.project.summary);
+        setText('detail-label', d.project.label);
+        setText('heading-problem', d.headings.problem);
+        setText('detail-problem', d.project.problem);
+        setText('heading-solution', d.headings.solution);
+        setText('detail-solution', d.project.solution);
+        setText('heading-scope', d.headings.scope);
+        setText('heading-technologies', d.headings.technologies);
+        setText('heading-results', d.headings.results);
+
+        const img = document.getElementById('detail-image') as HTMLImageElement | null;
+        if (img) img.alt = d.project.imageAlt;
+
+        renderList('detail-scope', d.project.scope);
+        renderList('detail-technologies', d.project.technologies);
+        renderList('detail-results', d.project.results);
+
+        const footerTagline = document.querySelector<HTMLElement>('[data-i18n="footer.tagline"]');
+        if (footerTagline) {
+          footerTagline.textContent = isEn
+            ? '© 2026 — Product-focused software engineering.'
+            : '© 2026 — Ingeniería aplicada con foco en producto.';
+        }
+
+        if (langSelect) langSelect.value = code;
+        window.dispatchEvent(new CustomEvent('mg:locale-changed'));
+      };
+
+      applyDetailLocale(detectLocale());
+
+      if (langSelect) {
+        langSelect.onchange = () => {
+          const next = langSelect.value;
+          localStorage.setItem('mg-locale', next);
+          applyDetailLocale(next);
+        };
+      }
+    }
+
+    document.addEventListener('astro:page-load', setupDetailLocale);
+  </script>
 </BaseLayout>

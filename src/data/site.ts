@@ -19,22 +19,26 @@ export interface ServiceItem {
   deliverables: string[];
 }
 
-export interface ProjectItem {
-  slug: string;
+export interface ProjectTranslation {
   number: string;
   label: string;
   client: string;
   authorizedLabel: string;
   title: string;
   summary: string;
-  image: string;
   imageAlt: string;
-  tags: string[];
   problem: string;
   solution: string;
   scope: string[];
   technologies: string[];
   results: string[];
+}
+
+export interface ProjectItem extends ProjectTranslation {
+  slug: string;
+  image: string;
+  tags: string[];
+  en: ProjectTranslation;
 }
 
 export const COMPANY = {

@@ -11,7 +11,12 @@
     "contacto": "Contacto",
     "consultar": "Consultar",
     "menu": "MENÚ",
-    "close": "CERRAR"
+    "close": "CERRAR",
+    "skipToContent": "Saltar al contenido principal",
+    "navAria": "Navegación principal",
+    "menuOpenAria": "Abrir menú de navegación",
+    "menuCloseAria": "Cerrar menú de navegación",
+    "viewDetailPrefix": "Ver detalle de"
   },
   "hero": {
     "eyebrow": "M&G Consultoría Informática EIRL / Soluciones Tecnológicas",

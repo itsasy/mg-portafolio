@@ -22,7 +22,29 @@
       "Reducción del tiempo de triaje inicial de registros sospechosos de horas a segundos",
       "Trazabilidad completa de cada lote evaluado con nivel de confianza",
       "Despliegue liviano ejecutable en infraestructura interna sin GPU"
-    ]
+    ],
+    "en": {
+      "number": "PROJECT 01",
+      "label": "CYBERSECURITY & AI",
+      "client": "Authorized demo case",
+      "authorizedLabel": "Published with authorization",
+      "title": "NETWORK THREAT DETECTION",
+      "summary": "Application that classifies network traffic records in real time as normal or suspicious using a Random Forest pipeline.",
+      "imageAlt": "Preview of the network threat detection dashboard with traffic metrics and alerts",
+      "problem": "The operations team received thousands of daily traffic records without automated prioritization, causing slow manual reviews and delayed alerts.",
+      "solution": "Implemented a preprocessing and Random Forest classification pipeline exposed through a lightweight web interface to audit events and confidence scores.",
+      "scope": [
+        "Ingestion and cleaning of historical network traffic logs",
+        "Training and validation of the binary classification model",
+        "Web inspection dashboard with persistent SQLite history"
+      ],
+      "technologies": ["Python 3", "Flask", "scikit-learn (Random Forest)", "SQLite", "HTML / CSS"],
+      "results": [
+        "Reduced initial triage time for suspicious records from hours to seconds",
+        "Full traceability for every evaluated batch with confidence scores",
+        "Lightweight deployment runnable on internal infrastructure without GPU"
+      ]
+    }
   },
   {
     "slug": "control-asistencia-inteligente",
@@ -47,7 +69,29 @@
       "Marcación promedio por persona por debajo de 2 segundos",
       "Eliminación de carga manual de planillas mensuales",
       "Base relacional auditada en PostgreSQL con respaldo diario"
-    ]
+    ],
+    "en": {
+      "number": "PROJECT 02",
+      "label": "COMPUTER VISION",
+      "client": "Authorized demo case",
+      "authorizedLabel": "Published with authorization",
+      "title": "SMART ATTENDANCE SYSTEM",
+      "summary": "FastAPI platform for facial registration, automated attendance check-in, and a live monthly metrics dashboard.",
+      "imageAlt": "Preview of the smart attendance monthly dashboard with biometric check-in",
+      "problem": "Manual attendance tracking at on-site locations caused entry delays, data-entry errors, and late monthly reporting.",
+      "solution": "Built a FastAPI service integrated with OpenCV and NumPy for profile registration, fast biometric validation, and automated monthly summary exports.",
+      "scope": [
+        "Guided profile registration and update workflow",
+        "Asynchronous recognition and timestamped check-in API",
+        "Monthly dashboard with location filters and CSV export"
+      ],
+      "technologies": ["Python 3", "FastAPI", "OpenCV", "NumPy & Pandas", "PostgreSQL"],
+      "results": [
+        "Average check-in time under 2 seconds per person",
+        "Eliminated manual monthly spreadsheet entry",
+        "Audited PostgreSQL relational database with daily backups"
+      ]
+    }
   },
   {
     "slug": "motor-recomendacion-catalogo",
@@ -72,7 +116,29 @@
       "Respuestas de recomendación por debajo de 120 ms en catálogo de prueba",
       "Arquitectura sin estado lista para despliegue serverless",
       "Aumento de navegación cruzada entre ítems relacionados"
-    ]
+    ],
+    "en": {
+      "number": "PROJECT 03",
+      "label": "DISCOVERY & API",
+      "client": "Authorized demo case",
+      "authorizedLabel": "Published with authorization",
+      "title": "CATALOG RECOMMENDATION ENGINE",
+      "summary": "Lightweight web experience combining a browsable catalog, text-similarity recommendations, and a serverless API.",
+      "imageAlt": "Preview of the interactive catalog with similarity-based recommendations",
+      "problem": "Users abandoned search when they did not know the exact title, leaving most of the catalog undiscovered.",
+      "solution": "Built a cosine-similarity engine over descriptions and genres using TF-IDF vectorization served via a fast cached API.",
+      "scope": [
+        "Text indexing and similarity matrix over catalog metadata",
+        "JSON endpoints tuned for low-latency responses",
+        "Instant search UI and related item cards"
+      ],
+      "technologies": ["Python 3", "Flask", "Pandas", "scikit-learn (TF-IDF)", "REST API"],
+      "results": [
+        "Recommendation responses under 120 ms on test catalog",
+        "Stateless architecture ready for serverless deployment",
+        "Increased cross-browsing across related items"
+      ]
+    }
   },
   {
     "slug": "portal-gestion-operativa",
@@ -97,7 +163,29 @@
       "Visibilidad completa del estado de cada orden sin consultar planillas paralelas",
       "Reducción de tiempos de cierre administrativo semanal",
       "Trazabilidad histórica por cliente y técnico asignado"
-    ]
+    ],
+    "en": {
+      "number": "PROJECT 04",
+      "label": "OPERATIONS PORTAL",
+      "client": "Authorized demo case",
+      "authorizedLabel": "Published with authorization",
+      "title": "OPERATIONS MANAGEMENT PORTAL",
+      "summary": "Centralized web system for tracking service orders, assigning technicians, and monitoring status in real time.",
+      "imageAlt": "Preview of the operations management portal with a Kanban order board",
+      "problem": "Order coordination relied on shared spreadsheets and scattered chats, making delays and ownership hard to track.",
+      "solution": "Implemented a unified portal with status boards, audit trails, and automated due-date alerts.",
+      "scope": [
+        "Operational workflow modeling and role-based permissions",
+        "Orders, attachments, and change-log API",
+        "Daily metrics dashboard and report exports"
+      ],
+      "technologies": ["TypeScript", "Node.js", "PostgreSQL", "REST API"],
+      "results": [
+        "Full order status visibility without parallel spreadsheets",
+        "Reduced weekly administrative closing time",
+        "Historical traceability by client and assigned technician"
+      ]
+    }
   },
   {
     "slug": "integracion-facturacion-erp",
@@ -122,7 +210,29 @@
       "Eliminación de doble carga manual entre ventas y contabilidad",
       "Sincronización de stock en menos de 30 segundos por operación",
       "Registro auditable ante caídas temporales de servicios externos"
-    ]
+    ],
+    "en": {
+      "number": "PROJECT 05",
+      "label": "INTEGRATION & API",
+      "client": "Authorized demo case",
+      "authorizedLabel": "Published with authorization",
+      "title": "ERP & INVOICING INTEGRATION",
+      "summary": "Automated synchronization service between online store, accounting ERP, and electronic invoicing.",
+      "imageAlt": "Preview of the sync monitor between online store, ERP, and invoicing",
+      "problem": "Every sale required duplicate manual entry into the accounting system, causing stock mismatches and invoicing delays.",
+      "solution": "Built a middleware with an idempotent retry queue that validates orders, updates inventory, and registers invoices.",
+      "scope": [
+        "Bidirectional connectors via webhooks and REST API",
+        "Retry queue and recoverable error logging",
+        "Automated daily reconciliation with email summary"
+      ],
+      "technologies": ["Python 3", "FastAPI", "Webhooks", "SQLite"],
+      "results": [
+        "Eliminated duplicate manual entry between sales and accounting",
+        "Inventory sync in under 30 seconds per transaction",
+        "Auditable log during temporary third-party outages"
+      ]
+    }
   },
   {
     "slug": "tablero-indicadores-comerciales",
@@ -147,6 +257,28 @@
       "Disponibilidad diaria de indicadores a primera hora sin armado manual",
       "Criterio único de cálculo compartido entre administración y gerencia",
       "Carga inicial instantánea incluso en conexiones móviles"
-    ]
+    ],
+    "en": {
+      "number": "PROJECT 06",
+      "label": "ANALYTICS & DATA",
+      "client": "Authorized demo case",
+      "authorizedLabel": "Published with authorization",
+      "title": "COMMERCIAL KPI DASHBOARD",
+      "summary": "Automated consolidation of sales and cost sources into a lightweight executive dashboard accessible on any device.",
+      "imageAlt": "Preview of the executive commercial KPI and margin dashboard",
+      "problem": "Management spent days consolidating branch reports to evaluate margins and inventory turnover.",
+      "solution": "Automated nightly data extraction and published a fast web dashboard with filters by period, product line, and branch.",
+      "scope": [
+        "ETL pipeline for cleaning and normalizing spreadsheets and databases",
+        "Standardized calculation of commercial KPIs and margins",
+        "Lightweight web interface with direct CSV export"
+      ],
+      "technologies": ["Python 3", "Pandas", "PostgreSQL", "Astro"],
+      "results": [
+        "Daily KPI availability first thing in the morning without manual prep",
+        "Single calculation standard shared across finance and management",
+        "Instant initial load even on mobile connections"
+      ]
+    }
   }
 ]

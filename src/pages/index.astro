@@ -16,6 +16,7 @@ const T = DEFAULT_LOCALE;
 ---
 
 <BaseLayout title={T.meta.title} description={T.meta.description}>
+  <a href="#main-content" class="skip-link mono" data-i18n="nav.skipToContent">{T.nav.skipToContent}</a>
   <header class="site-header" id="site-header">
     <a href="#inicio" class="brand brand-svg-link" aria-label={`${COMPANY.name} ${T.nav.inicio}`}>
       <svg viewBox="0 0 220 56" fill="none" class="header-brand-svg" aria-hidden="true">
@@ -65,7 +66,7 @@ const T = DEFAULT_LOCALE;
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- 1. Inicio -->
     <section id="inicio" class="hero">
       <div class="hero-grid" aria-hidden="true"></div>
@@ -199,8 +200,8 @@ const T = DEFAULT_LOCALE;
       </div>
 
       <div class="projects-grid">
-        {PROJECTS.slice(0, 3).map((project) => (
-          <article class="project-card reveal">
+        {PROJECTS.slice(0, 3).map((project, idx) => (
+          <article class="project-card reveal" data-project-index={String(idx)}>
             <a
               href={`/proyectos/${project.slug}`}
               class="project-art"
@@ -247,8 +248,8 @@ const T = DEFAULT_LOCALE;
       {PROJECTS.length > 3 && (
         <>
           <div id="more-projects" class="projects-grid projects-grid-more" hidden>
-            {PROJECTS.slice(3).map((project) => (
-              <article class="project-card">
+            {PROJECTS.slice(3).map((project, idx) => (
+              <article class="project-card" data-project-index={String(idx + 3)}>
                 <a
                   href={`/proyectos/${project.slug}`}
                   class="project-art"
@@ -478,11 +479,29 @@ const T = DEFAULT_LOCALE;
   </main>
 
   <script id="i18n-data" type="application/json" set:html={JSON.stringify(LOCALES)} />
+  <script id="projects-i18n-data" type="application/json" set:html={JSON.stringify(PROJECTS.map((p) => ({
+    es: {
+      number: p.number,
+      authorizedLabel: p.authorizedLabel,
+      title: p.title,
+      summary: p.summary,
+      imageAlt: p.imageAlt,
+    },
+    en: {
+      number: p.en.number,
+      authorizedLabel: p.en.authorizedLabel,
+      title: p.en.title,
+      summary: p.en.summary,
+      imageAlt: p.en.imageAlt,
+    },
+  })))} />
 
   <script>
     function setupHomeInteractions() {
       const i18nEl = document.getElementById('i18n-data');
       const LOCALES_MAP = i18nEl?.textContent ? JSON.parse(i18nEl.textContent) : null;
+      const projectsI18nEl = document.getElementById('projects-i18n-data');
+      const PROJECTS_I18N = projectsI18nEl?.textContent ? JSON.parse(projectsI18nEl.textContent) : [];
 
       const resolveKey = (obj: unknown, path: string): string => {
         const val = path.split('.').reduce<unknown>((acc, key) => {
@@ -547,6 +566,38 @@ const T = DEFAULT_LOCALE;
           });
         }
 
+        // Sync localized aria-labels
+        const navEl = document.getElementById('primary-navigation');
+        if (navEl) navEl.setAttribute('aria-label', dict.nav.navAria);
+
+        const menuBtn = document.getElementById('menu-button');
+        if (menuBtn) {
+          const isOpen = navEl?.classList.contains('open');
+          menuBtn.setAttribute('aria-label', isOpen ? dict.nav.menuCloseAria : dict.nav.menuOpenAria);
+          menuBtn.textContent = isOpen ? dict.nav.close : dict.nav.menu;
+        }
+
+        // Translate portfolio project cards
+        document.querySelectorAll<HTMLElement>('.project-card[data-project-index]').forEach((card) => {
+          const idx = Number(card.dataset.projectIndex);
+          const item = PROJECTS_I18N[idx]?.[code === 'en' ? 'en' : 'es'];
+          if (!item) return;
+          const artLink = card.querySelector<HTMLAnchorElement>('.project-art');
+          const numEl = card.querySelector('.project-number');
+          const authEl = card.querySelector('.project-auth');
+          const titleEl = card.querySelector('.project-body h3');
+          const summaryEl = card.querySelector('.project-body > p:not(.project-auth)');
+          const imgEl = card.querySelector<HTMLImageElement>('.project-preview-img');
+          const similarLink = card.querySelector<HTMLAnchorElement>('[data-service-subject]');
+          if (artLink) artLink.setAttribute('aria-label', `${dict.nav.viewDetailPrefix} ${item.title}`);
+          if (numEl) numEl.textContent = item.number;
+          if (authEl) authEl.textContent = item.authorizedLabel;
+          if (titleEl) titleEl.textContent = item.title;
+          if (summaryEl) summaryEl.textContent = item.summary;
+          if (imgEl) imgEl.alt = item.imageAlt;
+          if (similarLink) similarLink.dataset.serviceSubject = `${code === 'en' ? 'Similar project' : 'Proyecto similar'}: ${item.title}`;
+        });
+
         // Sync toggle projects button text
         const toggleBtn = document.getElementById('toggle-projects-btn');
         const moreProjects = document.getElementById('more-projects');
@@ -562,6 +613,7 @@ const T = DEFAULT_LOCALE;
         }
 
         if (langSelect) langSelect.value = code;
+        window.dispatchEvent(new CustomEvent('mg:locale-changed'));
       };
 
       applyLocale(activeLocale);

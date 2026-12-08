@@ -11,7 +11,12 @@
     "contacto": "Contact",
     "consultar": "Get a quote",
     "menu": "MENU",
-    "close": "CLOSE"
+    "close": "CLOSE",
+    "skipToContent": "Skip to main content",
+    "navAria": "Primary navigation",
+    "menuOpenAria": "Open navigation menu",
+    "menuCloseAria": "Close navigation menu",
+    "viewDetailPrefix": "View details of"
   },
   "hero": {
     "eyebrow": "M&G Consultoría Informática EIRL / IT Consulting & Software",
