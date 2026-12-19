@@ -1,4 +1,5 @@
 ---
+import { safeJson } from '../../data/safeJson';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { COMPANY, PROJECTS, type ProjectItem } from '../../data/site';
 
@@ -173,7 +174,7 @@ const detailPayload = {
     </div>
   </main>
 
-  <script id="detail-i18n-data" type="application/json" set:html={JSON.stringify(detailPayload)} />
+  <script id="detail-i18n-data" type="application/json" set:html={safeJson(detailPayload)} />
 
   <script>
     function setupDetailLocale() {
@@ -271,6 +272,7 @@ const detailPayload = {
       }
     }
 
-    document.addEventListener('astro:page-load', setupDetailLocale);
+    // Module scripts run after the DOM is parsed; no view-transition router to wait for.
+    setupDetailLocale();
   </script>
 </BaseLayout>

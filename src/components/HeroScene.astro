@@ -91,5 +91,6 @@
     };
   }
 
-  document.addEventListener('astro:page-load', initHeroEmblemTilt);
+  // Module scripts run after the DOM is parsed; no view-transition router to wait for.
+  initHeroEmblemTilt();
 </script>
