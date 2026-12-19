@@ -7,9 +7,14 @@
     "authorizedLabel": "Publicado con autorización",
     "title": "DETECCIÓN DE AMENAZAS DE RED",
     "summary": "Aplicación para clasificar registros de tráfico de red en tiempo real como normales o sospechosos mediante un pipeline Random Forest.",
-    "image": "/images/projects/proyecto-01.svg",
-    "imageAlt": "Vista previa del panel de detección de amenazas de red con métricas de tráfico y alertas",
-    "tags": ["Python", "Flask", "scikit-learn", "SQLite"],
+    "image": "/images/projects/deteccion-amenazas-red.jpg",
+    "imageAlt": "Consola SOC con mapa de amenazas, tráfico de red y cola de triaje de alertas",
+    "tags": [
+      "Python",
+      "Flask",
+      "scikit-learn",
+      "SQLite"
+    ],
     "problem": "El equipo de operaciones recibía miles de registros diarios de tráfico sin priorización automática, generando revisiones manuales lentas y alertas tardías.",
     "solution": "Se implementó un pipeline de preprocesamiento y clasificación con Random Forest expuesto mediante una interfaz web liviana para auditar eventos y puntajes de confianza.",
     "scope": [
@@ -17,7 +22,13 @@
       "Entrenamiento y validación del modelo de clasificación binaria",
       "Panel web de inspección con historial persistente en SQLite"
     ],
-    "technologies": ["Python 3", "Flask", "scikit-learn (Random Forest)", "SQLite", "HTML / CSS"],
+    "technologies": [
+      "Python 3",
+      "Flask",
+      "scikit-learn (Random Forest)",
+      "SQLite",
+      "HTML / CSS"
+    ],
     "results": [
       "Reducción del tiempo de triaje inicial de registros sospechosos de horas a segundos",
       "Trazabilidad completa de cada lote evaluado con nivel de confianza",
@@ -30,7 +41,7 @@
       "authorizedLabel": "Published with authorization",
       "title": "NETWORK THREAT DETECTION",
       "summary": "Application that classifies network traffic records in real time as normal or suspicious using a Random Forest pipeline.",
-      "imageAlt": "Preview of the network threat detection dashboard with traffic metrics and alerts",
+      "imageAlt": "SOC console with threat map, network traffic and alert triage queue",
       "problem": "The operations team received thousands of daily traffic records without automated prioritization, causing slow manual reviews and delayed alerts.",
       "solution": "Implemented a preprocessing and Random Forest classification pipeline exposed through a lightweight web interface to audit events and confidence scores.",
       "scope": [
@@ -38,13 +49,81 @@
         "Training and validation of the binary classification model",
         "Web inspection dashboard with persistent SQLite history"
       ],
-      "technologies": ["Python 3", "Flask", "scikit-learn (Random Forest)", "SQLite", "HTML / CSS"],
+      "technologies": [
+        "Python 3",
+        "Flask",
+        "scikit-learn (Random Forest)",
+        "SQLite",
+        "HTML / CSS"
+      ],
       "results": [
         "Reduced initial triage time for suspicious records from hours to seconds",
         "Full traceability for every evaluated batch with confidence scores",
         "Lightweight deployment runnable on internal infrastructure without GPU"
+      ],
+      "flow": [
+        {
+          "label": "Ingestion",
+          "detail": "Historical network traffic logs are imported and cleaned."
+        },
+        {
+          "label": "Training",
+          "detail": "The Random Forest model is trained and validated on the cleaned records."
+        },
+        {
+          "label": "Classification",
+          "detail": "Each record is marked as normal or suspicious with a confidence score."
+        },
+        {
+          "label": "Audit",
+          "detail": "The web panel shows events, scores and batches persisted in SQLite."
+        }
       ]
-    }
+    },
+    "flow": [
+      {
+        "label": "Ingesta",
+        "detail": "Se importan y limpian los logs históricos de tráfico de red."
+      },
+      {
+        "label": "Entrenamiento",
+        "detail": "El modelo Random Forest se entrena y valida con los registros limpios."
+      },
+      {
+        "label": "Clasificación",
+        "detail": "Cada registro se marca como normal o sospechoso con un puntaje de confianza."
+      },
+      {
+        "label": "Auditoría",
+        "detail": "El panel web muestra eventos, puntajes y lotes guardados en SQLite."
+      }
+    ],
+    "focus": [
+      {
+        "x": 50.8,
+        "y": 16.5,
+        "w": 23.1,
+        "h": 43.5
+      },
+      {
+        "x": 50.8,
+        "y": 63.0,
+        "w": 23.1,
+        "h": 34.0
+      },
+      {
+        "x": 75.0,
+        "y": 16.5,
+        "w": 23.0,
+        "h": 43.5
+      },
+      {
+        "x": 14.0,
+        "y": 63.0,
+        "w": 35.5,
+        "h": 34.0
+      }
+    ]
   },
   {
     "slug": "control-asistencia-inteligente",
@@ -54,9 +133,14 @@
     "authorizedLabel": "Publicado con autorización",
     "title": "SISTEMA DE ASISTENCIA INTELIGENTE",
     "summary": "Plataforma FastAPI para registro facial, marcación automática de asistencia y tablero mensual de métricas en vivo.",
-    "image": "/images/projects/proyecto-02.svg",
-    "imageAlt": "Vista previa del tablero mensual de asistencia inteligente con registro biométrico",
-    "tags": ["Python", "FastAPI", "OpenCV", "PostgreSQL"],
+    "image": "/images/projects/control-asistencia-inteligente.jpg",
+    "imageAlt": "Asistente de IA con chat operativo, fuentes RAG y registro de ejecución",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "OpenCV",
+      "PostgreSQL"
+    ],
     "problem": "La toma de asistencia manual en sedes presenciales generaba demoras al ingreso, errores de carga y consolidación tardía de reportes mensuales.",
     "solution": "Se desarrolló un servicio FastAPI integrado con OpenCV y NumPy para registro de perfiles, validación biométrica rápida y exportación automática de resúmenes mensuales.",
     "scope": [
@@ -64,7 +148,13 @@
       "API asíncrona de reconocimiento y registro con marca temporal",
       "Tablero mensual con filtros por sede y exportación CSV"
     ],
-    "technologies": ["Python 3", "FastAPI", "OpenCV", "NumPy & Pandas", "PostgreSQL"],
+    "technologies": [
+      "Python 3",
+      "FastAPI",
+      "OpenCV",
+      "NumPy & Pandas",
+      "PostgreSQL"
+    ],
     "results": [
       "Marcación promedio por persona por debajo de 2 segundos",
       "Eliminación de carga manual de planillas mensuales",
@@ -77,7 +167,7 @@
       "authorizedLabel": "Published with authorization",
       "title": "SMART ATTENDANCE SYSTEM",
       "summary": "FastAPI platform for facial registration, automated attendance check-in, and a live monthly metrics dashboard.",
-      "imageAlt": "Preview of the smart attendance monthly dashboard with biometric check-in",
+      "imageAlt": "AI assistant with operations chat, RAG sources and execution log",
       "problem": "Manual attendance tracking at on-site locations caused entry delays, data-entry errors, and late monthly reporting.",
       "solution": "Built a FastAPI service integrated with OpenCV and NumPy for profile registration, fast biometric validation, and automated monthly summary exports.",
       "scope": [
@@ -85,13 +175,81 @@
         "Asynchronous recognition and timestamped check-in API",
         "Monthly dashboard with location filters and CSV export"
       ],
-      "technologies": ["Python 3", "FastAPI", "OpenCV", "NumPy & Pandas", "PostgreSQL"],
+      "technologies": [
+        "Python 3",
+        "FastAPI",
+        "OpenCV",
+        "NumPy & Pandas",
+        "PostgreSQL"
+      ],
       "results": [
         "Average check-in time under 2 seconds per person",
         "Eliminated manual monthly spreadsheet entry",
         "Audited PostgreSQL relational database with daily backups"
+      ],
+      "flow": [
+        {
+          "label": "Profile enrollment",
+          "detail": "A guided flow registers and updates profiles."
+        },
+        {
+          "label": "Recognition",
+          "detail": "The async API validates the profile with OpenCV in seconds."
+        },
+        {
+          "label": "Check-in record",
+          "detail": "Each check-in is saved with a timestamp in PostgreSQL."
+        },
+        {
+          "label": "Monthly summary",
+          "detail": "The branch dashboard builds the summary and the CSV export."
+        }
       ]
-    }
+    },
+    "flow": [
+      {
+        "label": "Alta de perfil",
+        "detail": "Un flujo guiado registra y actualiza los perfiles."
+      },
+      {
+        "label": "Reconocimiento",
+        "detail": "La API asíncrona valida al perfil con OpenCV en segundos."
+      },
+      {
+        "label": "Registro",
+        "detail": "Cada marcación se guarda con marca temporal en PostgreSQL."
+      },
+      {
+        "label": "Resumen mensual",
+        "detail": "El tablero por sede genera el resumen y la exportación CSV."
+      }
+    ],
+    "focus": [
+      {
+        "x": 19.0,
+        "y": 85.0,
+        "w": 47.0,
+        "h": 7.0
+      },
+      {
+        "x": 20.8,
+        "y": 45.9,
+        "w": 34.6,
+        "h": 22.2
+      },
+      {
+        "x": 67.9,
+        "y": 61.6,
+        "w": 30.5,
+        "h": 35.6
+      },
+      {
+        "x": 67.9,
+        "y": 17.9,
+        "w": 30.5,
+        "h": 40.0
+      }
+    ]
   },
   {
     "slug": "motor-recomendacion-catalogo",
@@ -101,9 +259,14 @@
     "authorizedLabel": "Publicado con autorización",
     "title": "MOTOR DE RECOMENDACIÓN DE CATÁLOGO",
     "summary": "Experiencia web liviana que combina catálogo navegable, recomendación por similitud de texto y API serverless.",
-    "image": "/images/projects/proyecto-03.svg",
-    "imageAlt": "Vista previa del catálogo interactivo con recomendaciones por similitud",
-    "tags": ["Python", "Flask", "Pandas", "scikit-learn"],
+    "image": "/images/projects/pos-facturacion.jpg",
+    "imageAlt": "Punto de venta con catálogo de productos, carrito y emisión de comprobantes",
+    "tags": [
+      "Python",
+      "Flask",
+      "Pandas",
+      "scikit-learn"
+    ],
     "problem": "Los usuarios abandonaban la búsqueda cuando no conocían el título exacto, desaprovechando gran parte del catálogo disponible.",
     "solution": "Se construyó un motor de similitud coseno sobre descripciones y géneros con vectorización TF-IDF servido desde una API rápida y caché de respuestas.",
     "scope": [
@@ -111,7 +274,13 @@
       "Endpoints JSON optimizados para respuestas rápidas",
       "Interfaz de búsqueda instantánea y fichas relacionadas"
     ],
-    "technologies": ["Python 3", "Flask", "Pandas", "scikit-learn (TF-IDF)", "API REST"],
+    "technologies": [
+      "Python 3",
+      "Flask",
+      "Pandas",
+      "scikit-learn (TF-IDF)",
+      "API REST"
+    ],
     "results": [
       "Respuestas de recomendación por debajo de 120 ms en catálogo de prueba",
       "Arquitectura sin estado lista para despliegue serverless",
@@ -124,7 +293,7 @@
       "authorizedLabel": "Published with authorization",
       "title": "CATALOG RECOMMENDATION ENGINE",
       "summary": "Lightweight web experience combining a browsable catalog, text-similarity recommendations, and a serverless API.",
-      "imageAlt": "Preview of the interactive catalog with similarity-based recommendations",
+      "imageAlt": "Point-of-sale screen with product catalog, cart and receipt issuing",
       "problem": "Users abandoned search when they did not know the exact title, leaving most of the catalog undiscovered.",
       "solution": "Built a cosine-similarity engine over descriptions and genres using TF-IDF vectorization served via a fast cached API.",
       "scope": [
@@ -132,13 +301,81 @@
         "JSON endpoints tuned for low-latency responses",
         "Instant search UI and related item cards"
       ],
-      "technologies": ["Python 3", "Flask", "Pandas", "scikit-learn (TF-IDF)", "REST API"],
+      "technologies": [
+        "Python 3",
+        "Flask",
+        "Pandas",
+        "scikit-learn (TF-IDF)",
+        "REST API"
+      ],
       "results": [
         "Recommendation responses under 120 ms on test catalog",
         "Stateless architecture ready for serverless deployment",
         "Increased cross-browsing across related items"
+      ],
+      "flow": [
+        {
+          "label": "Indexing",
+          "detail": "Descriptions and genres are vectorized with TF-IDF."
+        },
+        {
+          "label": "Similarity",
+          "detail": "The cosine similarity matrix is computed across items."
+        },
+        {
+          "label": "Query",
+          "detail": "A JSON endpoint answers from cache in a few milliseconds."
+        },
+        {
+          "label": "Recommendation",
+          "detail": "The item page shows its related products."
+        }
       ]
-    }
+    },
+    "flow": [
+      {
+        "label": "Indexación",
+        "detail": "Las descripciones y géneros se vectorizan con TF-IDF."
+      },
+      {
+        "label": "Similitud",
+        "detail": "Se calcula la matriz de similitud coseno entre ítems."
+      },
+      {
+        "label": "Consulta",
+        "detail": "Un endpoint JSON responde desde caché en pocos milisegundos."
+      },
+      {
+        "label": "Recomendación",
+        "detail": "La ficha del ítem muestra sus productos relacionados."
+      }
+    ],
+    "focus": [
+      {
+        "x": 2.5,
+        "y": 28.0,
+        "w": 60.0,
+        "h": 5.0
+      },
+      {
+        "x": 2.5,
+        "y": 38.4,
+        "w": 60.0,
+        "h": 52.0
+      },
+      {
+        "x": 2.5,
+        "y": 38.8,
+        "w": 19.5,
+        "h": 16.0
+      },
+      {
+        "x": 65.6,
+        "y": 21.0,
+        "w": 33.0,
+        "h": 34.0
+      }
+    ]
   },
   {
     "slug": "portal-gestion-operativa",
@@ -148,9 +385,14 @@
     "authorizedLabel": "Publicado con autorización",
     "title": "PORTAL DE GESTIÓN OPERATIVA",
     "summary": "Sistema web centralizado para seguimiento de órdenes de servicio, asignación de técnicos y control de estados en tiempo real.",
-    "image": "/images/projects/proyecto-04.svg",
-    "imageAlt": "Vista previa del portal de gestión operativa con tablero Kanban de órdenes",
-    "tags": ["TypeScript", "Node.js", "PostgreSQL", "REST API"],
+    "image": "/images/projects/portal-gestion-operativa.jpg",
+    "imageAlt": "Portal operativo con despachos activos, cola de turnos Kanban y mapa en vivo",
+    "tags": [
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "REST API"
+    ],
     "problem": "La coordinación de órdenes dependía de planillas compartidas y mensajería dispersa, dificultando el seguimiento de demoras y responsables.",
     "solution": "Se implementó un portal unificado con tablero por estados, historial de auditoría y alertas automáticas por vencimiento.",
     "scope": [
@@ -158,7 +400,12 @@
       "API de órdenes, adjuntos y bitácora de cambios",
       "Panel de métricas diarias y exportación de reportes"
     ],
-    "technologies": ["TypeScript", "Node.js", "PostgreSQL", "API REST"],
+    "technologies": [
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "API REST"
+    ],
     "results": [
       "Visibilidad completa del estado de cada orden sin consultar planillas paralelas",
       "Reducción de tiempos de cierre administrativo semanal",
@@ -171,7 +418,7 @@
       "authorizedLabel": "Published with authorization",
       "title": "OPERATIONS MANAGEMENT PORTAL",
       "summary": "Centralized web system for tracking service orders, assigning technicians, and monitoring status in real time.",
-      "imageAlt": "Preview of the operations management portal with a Kanban order board",
+      "imageAlt": "Operations portal with active dispatches, Kanban queue and live map",
       "problem": "Order coordination relied on shared spreadsheets and scattered chats, making delays and ownership hard to track.",
       "solution": "Implemented a unified portal with status boards, audit trails, and automated due-date alerts.",
       "scope": [
@@ -179,13 +426,80 @@
         "Orders, attachments, and change-log API",
         "Daily metrics dashboard and report exports"
       ],
-      "technologies": ["TypeScript", "Node.js", "PostgreSQL", "REST API"],
+      "technologies": [
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "REST API"
+      ],
       "results": [
         "Full order status visibility without parallel spreadsheets",
         "Reduced weekly administrative closing time",
         "Historical traceability by client and assigned technician"
+      ],
+      "flow": [
+        {
+          "label": "Order created",
+          "detail": "Each order enters with its status and role-based permissions."
+        },
+        {
+          "label": "Tracking",
+          "detail": "The status board shows attachments and the change log."
+        },
+        {
+          "label": "Alerts",
+          "detail": "Automatic alerts fire when an order is due."
+        },
+        {
+          "label": "Closing and reports",
+          "detail": "Daily metrics and history are ready to export."
+        }
       ]
-    }
+    },
+    "flow": [
+      {
+        "label": "Orden creada",
+        "detail": "Cada orden entra con su estado y permisos por rol."
+      },
+      {
+        "label": "Seguimiento",
+        "detail": "El tablero por estados muestra adjuntos y la bitácora de cambios."
+      },
+      {
+        "label": "Alertas",
+        "detail": "Se disparan avisos automáticos cuando una orden vence."
+      },
+      {
+        "label": "Cierre y reportes",
+        "detail": "Las métricas diarias y el historial quedan listos para exportar."
+      }
+    ],
+    "focus": [
+      {
+        "x": 15.3,
+        "y": 39.0,
+        "w": 12.3,
+        "h": 51.0
+      },
+      {
+        "x": 28.3,
+        "y": 39.0,
+        "w": 12.5,
+        "h": 51.0
+      },
+      {
+        "x": 35.4,
+        "y": 13.0,
+        "w": 20.0,
+        "h": 17.0
+      },
+      {
+        "x": 78.0,
+        "y": 78.0,
+        "w": 19.5,
+        "h": 14.0
+      }
+    ]
   },
   {
     "slug": "integracion-facturacion-erp",
@@ -195,9 +509,14 @@
     "authorizedLabel": "Publicado con autorización",
     "title": "INTEGRACIÓN ERP Y FACTURACIÓN",
     "summary": "Servicio de sincronización automática entre tienda web, ERP contable y emisión de comprobantes electrónicos.",
-    "image": "/images/projects/proyecto-05.svg",
-    "imageAlt": "Vista previa del monitor de sincronización entre tienda web, ERP y facturación",
-    "tags": ["Python", "FastAPI", "Webhooks", "SQLite"],
+    "image": "/images/projects/facturacion-sunat.jpg",
+    "imageAlt": "Dashboard de facturación electrónica con comprobantes, estado SUNAT y reportes",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "Webhooks",
+      "SQLite"
+    ],
     "problem": "Cada venta requería carga manual duplicada en el sistema contable, generando diferencias de stock y demoras en facturación.",
     "solution": "Se desarrolló un middleware con cola de reintentos idempotente que valida pedidos, actualiza inventario y registra comprobantes.",
     "scope": [
@@ -205,7 +524,12 @@
       "Cola de reintentos y registro de errores recuperables",
       "Conciliación diaria automática con resumen por correo"
     ],
-    "technologies": ["Python 3", "FastAPI", "Webhooks", "SQLite"],
+    "technologies": [
+      "Python 3",
+      "FastAPI",
+      "Webhooks",
+      "SQLite"
+    ],
     "results": [
       "Eliminación de doble carga manual entre ventas y contabilidad",
       "Sincronización de stock en menos de 30 segundos por operación",
@@ -218,7 +542,7 @@
       "authorizedLabel": "Published with authorization",
       "title": "ERP & INVOICING INTEGRATION",
       "summary": "Automated synchronization service between online store, accounting ERP, and electronic invoicing.",
-      "imageAlt": "Preview of the sync monitor between online store, ERP, and invoicing",
+      "imageAlt": "Electronic invoicing dashboard with receipts, SUNAT status and reports",
       "problem": "Every sale required duplicate manual entry into the accounting system, causing stock mismatches and invoicing delays.",
       "solution": "Built a middleware with an idempotent retry queue that validates orders, updates inventory, and registers invoices.",
       "scope": [
@@ -226,13 +550,80 @@
         "Retry queue and recoverable error logging",
         "Automated daily reconciliation with email summary"
       ],
-      "technologies": ["Python 3", "FastAPI", "Webhooks", "SQLite"],
+      "technologies": [
+        "Python 3",
+        "FastAPI",
+        "Webhooks",
+        "SQLite"
+      ],
       "results": [
         "Eliminated duplicate manual entry between sales and accounting",
         "Inventory sync in under 30 seconds per transaction",
         "Auditable log during temporary third-party outages"
+      ],
+      "flow": [
+        {
+          "label": "Order received",
+          "detail": "A webhook or the REST API sends the order to the middleware."
+        },
+        {
+          "label": "Validation",
+          "detail": "The order is validated and processed exactly once (idempotent)."
+        },
+        {
+          "label": "Stock and receipt",
+          "detail": "Stock and receipts are updated; failures go to the retry queue."
+        },
+        {
+          "label": "Reconciliation",
+          "detail": "Everything is reconciled daily and the summary arrives by email."
+        }
       ]
-    }
+    },
+    "flow": [
+      {
+        "label": "Pedido recibido",
+        "detail": "Un webhook o la API REST envía el pedido al middleware."
+      },
+      {
+        "label": "Validación",
+        "detail": "El pedido se valida y se procesa una sola vez (idempotente)."
+      },
+      {
+        "label": "Inventario y comprobante",
+        "detail": "Se actualizan stock y comprobantes; si falla, entra a la cola de reintentos."
+      },
+      {
+        "label": "Conciliación",
+        "detail": "Cada día se concilia todo y el resumen llega por correo."
+      }
+    ],
+    "focus": [
+      {
+        "x": 77.8,
+        "y": 37.0,
+        "w": 21.8,
+        "h": 24.0
+      },
+      {
+        "x": 77.8,
+        "y": 63.0,
+        "w": 21.8,
+        "h": 17.0
+      },
+      {
+        "x": 17.3,
+        "y": 37.0,
+        "w": 57.8,
+        "h": 59.6
+      },
+      {
+        "x": 77.8,
+        "y": 82.0,
+        "w": 21.8,
+        "h": 13.0
+      }
+    ]
   },
   {
     "slug": "tablero-indicadores-comerciales",
@@ -242,9 +633,14 @@
     "authorizedLabel": "Publicado con autorización",
     "title": "TABLERO DE INDICADORES COMERCIALES",
     "summary": "Consolidación automatizada de fuentes de venta y costos en un tablero ejecutivo liviano y consultable desde cualquier dispositivo.",
-    "image": "/images/projects/proyecto-06.svg",
-    "imageAlt": "Vista previa del tablero ejecutivo de indicadores comerciales y márgenes",
-    "tags": ["Python", "Pandas", "PostgreSQL", "Astro"],
+    "image": "/images/projects/tablero-indicadores-comerciales.jpg",
+    "imageAlt": "Tablero de indicadores comerciales con tendencia de ingresos, embudo y retención",
+    "tags": [
+      "Python",
+      "Pandas",
+      "PostgreSQL",
+      "Astro"
+    ],
     "problem": "La gerencia tardaba días en consolidar reportes de distintas sucursales para evaluar márgenes y rotación.",
     "solution": "Se automatizó la extracción nocturna de datos y se publicó un tablero web rápido con filtros por período, línea y sucursal.",
     "scope": [
@@ -252,7 +648,12 @@
       "Cálculo estandarizado de KPIs comerciales y márgenes",
       "Interfaz web liviana con exportación directa a CSV"
     ],
-    "technologies": ["Python 3", "Pandas", "PostgreSQL", "Astro"],
+    "technologies": [
+      "Python 3",
+      "Pandas",
+      "PostgreSQL",
+      "Astro"
+    ],
     "results": [
       "Disponibilidad diaria de indicadores a primera hora sin armado manual",
       "Criterio único de cálculo compartido entre administración y gerencia",
@@ -265,7 +666,7 @@
       "authorizedLabel": "Published with authorization",
       "title": "COMMERCIAL KPI DASHBOARD",
       "summary": "Automated consolidation of sales and cost sources into a lightweight executive dashboard accessible on any device.",
-      "imageAlt": "Preview of the executive commercial KPI and margin dashboard",
+      "imageAlt": "Sales KPI dashboard with revenue trend, conversion funnel and retention",
       "problem": "Management spent days consolidating branch reports to evaluate margins and inventory turnover.",
       "solution": "Automated nightly data extraction and published a fast web dashboard with filters by period, product line, and branch.",
       "scope": [
@@ -273,12 +674,79 @@
         "Standardized calculation of commercial KPIs and margins",
         "Lightweight web interface with direct CSV export"
       ],
-      "technologies": ["Python 3", "Pandas", "PostgreSQL", "Astro"],
+      "technologies": [
+        "Python 3",
+        "Pandas",
+        "PostgreSQL",
+        "Astro"
+      ],
       "results": [
         "Daily KPI availability first thing in the morning without manual prep",
         "Single calculation standard shared across finance and management",
         "Instant initial load even on mobile connections"
+      ],
+      "flow": [
+        {
+          "label": "Extraction",
+          "detail": "Every night spreadsheets and databases are extracted."
+        },
+        {
+          "label": "Cleaning",
+          "detail": "The ETL pipeline normalizes the data."
+        },
+        {
+          "label": "KPI calculation",
+          "detail": "Commercial KPIs and margins are computed with one shared rule."
+        },
+        {
+          "label": "Dashboard",
+          "detail": "The web dashboard shows KPIs with period, line and branch filters and CSV export."
+        }
       ]
-    }
+    },
+    "flow": [
+      {
+        "label": "Extracción",
+        "detail": "Cada noche se extraen las planillas y bases de datos."
+      },
+      {
+        "label": "Limpieza",
+        "detail": "El pipeline ETL normaliza los datos."
+      },
+      {
+        "label": "Cálculo de KPIs",
+        "detail": "Se calculan indicadores comerciales y márgenes con un criterio único."
+      },
+      {
+        "label": "Tablero",
+        "detail": "La web muestra indicadores con filtros por período, línea y sucursal, y exporta CSV."
+      }
+    ],
+    "focus": [
+      {
+        "x": 33.4,
+        "y": 9.0,
+        "w": 56.0,
+        "h": 5.0
+      },
+      {
+        "x": 1.6,
+        "y": 16.5,
+        "w": 96.8,
+        "h": 14.5
+      },
+      {
+        "x": 1.6,
+        "y": 31.7,
+        "w": 64.6,
+        "h": 39.5
+      },
+      {
+        "x": 66.9,
+        "y": 31.7,
+        "w": 31.3,
+        "h": 38.0
+      }
+    ]
   }
 ]

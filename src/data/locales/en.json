@@ -175,5 +175,15 @@
   },
   "footer": {
     "tagline": "© 2026 — Product-focused software engineering."
+  },
+  "projectModal": {
+    "problem": "Problem",
+    "solution": "Solution",
+    "results": "Results",
+    "scope": "Scope",
+    "technologies": "Technologies",
+    "close": "Close",
+    "flow": "How it works",
+    "viewCase": "View full case"
   }
 }
