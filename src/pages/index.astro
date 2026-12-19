@@ -1,6 +1,9 @@
 ---
+import { safeJson } from '../data/safeJson';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroScene from '../components/HeroScene.astro';
+import LogoMG from '../components/LogoMG.astro';
+import { TECH_LOGOS } from '../data/techLogos';
 import {
   ABOUT_DATA,
   COMPANY,
@@ -19,12 +22,7 @@ const T = DEFAULT_LOCALE;
   <a href="#main-content" class="skip-link mono" data-i18n="nav.skipToContent">{T.nav.skipToContent}</a>
   <header class="site-header" id="site-header">
     <a href="#inicio" class="brand brand-svg-link" aria-label={`${COMPANY.name} ${T.nav.inicio}`}>
-      <svg viewBox="0 0 220 56" fill="none" class="header-brand-svg" aria-hidden="true">
-        <path d="M12 42V14H22L31 30L40 14H50V42H42V26L34 40H28L20 26V42H12Z" fill="var(--logo-main)" />
-        <text x="64" y="34" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="16" font-weight="800" fill="var(--logo-accent)">&lt;&amp;&gt;</text>
-        <path d="M95 43C85 43 78 36 78 28C78 20 85 13 95 13C102 13 108 16 111 22L103 26C101 23 99 21 95 21C89 21 86 24 86 28C86 33 89 36 95 36C99 36 102 34 103 31H95V25H112V30C112 38 105 43 95 43Z" fill="var(--logo-main)" />
-        <text x="124" y="32" font-family="'DM Mono', monospace" font-size="11" letter-spacing="1.8" fill="var(--muted)">EIRL</text>
-      </svg>
+      <span class="header-logo" aria-hidden="true"><LogoMG /></span>
     </a>
 
     <nav id="primary-navigation" class="nav-links" aria-label="Navegación principal">
@@ -107,6 +105,27 @@ const T = DEFAULT_LOCALE;
       <div class="scroll-cue mono" aria-hidden="true" data-i18n="hero.scrollCue">{HERO_DATA.scrollCue}</div>
     </section>
 
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        {[0, 1].map(() => (
+          <div class="marquee-group">
+            <span class="marquee-item">
+              <span class="marquee-badge">AWS</span>
+              <span>Amazon Web Services</span>
+              <i class="marquee-dot"></i>
+            </span>
+            {TECH_LOGOS.map((logo) => (
+              <span class="marquee-item">
+                <svg class="marquee-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={logo.path} /></svg>
+                <span>{logo.name}</span>
+                <i class="marquee-dot"></i>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
     <!-- 2. Nosotros -->
     <section id="nosotros" class="section">
       <div class="section-heading reveal">
@@ -158,7 +177,7 @@ const T = DEFAULT_LOCALE;
 
       <div class="skills-grid">
         {SERVICES_DATA.items.map((service, idx) => (
-          <article class="skill-group reveal">
+          <article class="skill-group reveal" data-tilt>
             <h3 class="mono" data-i18n={`services.items.${idx}.category`}>{service.category}</h3>
             <h4 class="service-title" data-i18n={`services.items.${idx}.title`}>{service.title}</h4>
             <p class="service-desc" data-i18n={`services.items.${idx}.description`}>{service.description}</p>
@@ -201,7 +220,7 @@ const T = DEFAULT_LOCALE;
 
       <div class="projects-grid">
         {PROJECTS.slice(0, 3).map((project, idx) => (
-          <article class="project-card reveal" data-project-index={String(idx)}>
+          <article class="project-card reveal" data-project-index={String(idx)} data-tilt>
             <a
               href={`/proyectos/${project.slug}`}
               class="project-art"
@@ -249,7 +268,7 @@ const T = DEFAULT_LOCALE;
         <>
           <div id="more-projects" class="projects-grid projects-grid-more" hidden>
             {PROJECTS.slice(3).map((project, idx) => (
-              <article class="project-card" data-project-index={String(idx + 3)}>
+              <article class="project-card reveal" data-project-index={String(idx + 3)} data-tilt>
                 <a
                   href={`/proyectos/${project.slug}`}
                   class="project-art"
@@ -314,7 +333,7 @@ const T = DEFAULT_LOCALE;
       <div class="philosophy-layout reveal">
         <div class="philosophy-lead">
           <p class="philosophy-eyebrow mono" data-i18n="criterio.eyebrow">{PHILOSOPHY_DATA.eyebrow}</p>
-          <h2 data-i18n="criterio.quote">{PHILOSOPHY_DATA.quote}</h2>
+          <h2 data-i18n="criterio.quote" data-manifesto>{PHILOSOPHY_DATA.quote}</h2>
         </div>
 
         <div class="philosophy-panel">
@@ -478,23 +497,96 @@ const T = DEFAULT_LOCALE;
     </section>
   </main>
 
-  <script id="i18n-data" type="application/json" set:html={JSON.stringify(LOCALES)} />
-  <script id="projects-i18n-data" type="application/json" set:html={JSON.stringify(PROJECTS.map((p) => ({
+  <script id="i18n-data" type="application/json" set:html={safeJson(LOCALES)} />
+  <script id="projects-i18n-data" type="application/json" set:html={safeJson(PROJECTS.map((p) => ({
+    slug: p.slug,
+    image: p.image,
+    focus: p.focus,
     es: {
       number: p.number,
+      label: p.label,
       authorizedLabel: p.authorizedLabel,
       title: p.title,
       summary: p.summary,
       imageAlt: p.imageAlt,
+      problem: p.problem,
+      solution: p.solution,
+      scope: p.scope,
+      technologies: p.technologies,
+      results: p.results,
+      client: p.client,
+      flow: p.flow,
     },
     en: {
       number: p.en.number,
+      label: p.en.label,
       authorizedLabel: p.en.authorizedLabel,
       title: p.en.title,
       summary: p.en.summary,
       imageAlt: p.en.imageAlt,
+      problem: p.en.problem,
+      solution: p.en.solution,
+      scope: p.en.scope,
+      technologies: p.en.technologies,
+      results: p.en.results,
+      client: p.en.client,
+      flow: p.en.flow,
     },
   })))} />
+
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="pd-title">
+    <div class="pd-inner">
+      <button type="button" class="pd-close mono" id="pd-close" aria-label={T.projectModal.close}>
+        <span data-i18n="projectModal.close">{T.projectModal.close}</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+
+      <p class="pd-number mono" id="pd-number"></p>
+      <h2 class="pd-title" id="pd-title"></h2>
+      <p class="pd-meta mono" id="pd-meta"></p>
+      <p class="pd-summary" id="pd-summary"></p>
+
+      <section class="pd-process" aria-labelledby="pd-process-label">
+        <p class="pd-section-label mono" id="pd-process-label" data-i18n="projectModal.flow">{T.projectModal.flow}</p>
+        <div class="pd-stage">
+          <img class="pd-shot" id="pd-shot" alt="" width="1344" height="756" />
+          <div class="pd-spot" id="pd-spot" aria-hidden="true"><span class="pd-cursor"></span></div>
+        </div>
+        <ol class="pd-steps" id="pd-steps"></ol>
+        <p class="pd-caption" id="pd-caption" aria-live="polite"></p>
+      </section>
+
+      <div class="pd-grid">
+        <section class="pd-block">
+          <h3 class="mono" data-i18n="projectModal.problem">{T.projectModal.problem}</h3>
+          <p id="pd-problem"></p>
+        </section>
+        <section class="pd-block">
+          <h3 class="mono" data-i18n="projectModal.solution">{T.projectModal.solution}</h3>
+          <p id="pd-solution"></p>
+        </section>
+        <section class="pd-block">
+          <h3 class="mono" data-i18n="projectModal.scope">{T.projectModal.scope}</h3>
+          <ul id="pd-scope"></ul>
+        </section>
+        <section class="pd-block">
+          <h3 class="mono" data-i18n="projectModal.results">{T.projectModal.results}</h3>
+          <ul id="pd-results"></ul>
+        </section>
+      </div>
+
+      <section class="pd-block">
+        <h3 class="mono" data-i18n="projectModal.technologies">{T.projectModal.technologies}</h3>
+        <div class="pd-tags" id="pd-tags"></div>
+      </section>
+
+      <div class="pd-actions">
+        <a class="button" id="pd-link" href="#">
+          <span data-i18n="projectModal.viewCase">{T.projectModal.viewCase}</span>
+        </a>
+      </div>
+    </div>
+  </dialog>
 
   <script>
     function setupHomeInteractions() {
@@ -665,6 +757,196 @@ const T = DEFAULT_LOCALE;
         };
       }
 
+      // Project detail dialog: full case with a per-project process animation
+      const projectDialog = document.getElementById('project-dialog') as HTMLDialogElement | null;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const PROCESS_STEP_MS = 2600;
+      let processTimer: number | null = null;
+      let processSteps: { label: string; detail: string }[] = [];
+      let processIdx = 0;
+      let processFocus: { x: number; y: number; w: number; h: number }[] = [];
+
+      const setText = (id: string, text: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+      const fillList = (id: string, items: string[]) => {
+        const list = document.getElementById(id);
+        if (!list) return;
+        list.replaceChildren(
+          ...items.map((text) => {
+            const li = document.createElement('li');
+            li.textContent = text;
+            return li;
+          })
+        );
+      };
+
+      const stopProcess = () => {
+        if (processTimer !== null) {
+          window.clearInterval(processTimer);
+          processTimer = null;
+        }
+      };
+
+      const activateStep = (i: number) => {
+        const list = document.getElementById('pd-steps');
+        const step = processSteps[i];
+        if (!list || !step) return;
+        processIdx = i;
+
+        list.querySelectorAll<HTMLButtonElement>('.pd-step').forEach((btn, j) => {
+          const on = j === i;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-pressed', String(on));
+        });
+
+        // Move the spotlight onto the part of the real screenshot this step describes
+        const spot = document.getElementById('pd-spot');
+        const area = processFocus[i];
+        if (spot && area) {
+          spot.classList.add('is-on');
+          spot.style.left = `${area.x}%`;
+          spot.style.top = `${area.y}%`;
+          spot.style.width = `${area.w}%`;
+          spot.style.height = `${area.h}%`;
+        }
+
+        // The connector leading into step i runs once each time the step becomes active
+        list.querySelectorAll<HTMLElement>('.pd-track').forEach((track, j) => {
+          track.classList.remove('is-run');
+          if (j === i - 1 && !reduceMotion) {
+            void track.offsetWidth;
+            track.classList.add('is-run');
+          }
+        });
+
+        const caption = document.getElementById('pd-caption');
+        if (caption) {
+          caption.textContent = `${step.label}: ${step.detail}`;
+          if (!reduceMotion) {
+            caption.animate(
+              [{ opacity: 0.2, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+              { duration: 400, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            );
+          }
+        }
+      };
+
+      const startProcess = () => {
+        stopProcess();
+        if (reduceMotion || processSteps.length < 2) return;
+        processTimer = window.setInterval(
+          () => activateStep((processIdx + 1) % processSteps.length),
+          PROCESS_STEP_MS
+        );
+      };
+
+      const renderProcess = (steps: { label: string; detail: string }[]) => {
+        const list = document.getElementById('pd-steps');
+        if (!list) return;
+        list.replaceChildren(
+          ...steps.map((step, i) => {
+            const li = document.createElement('li');
+            li.className = 'pd-step-item';
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pd-step';
+            btn.setAttribute('aria-pressed', 'false');
+            const num = document.createElement('span');
+            num.className = 'pd-step-num mono';
+            num.textContent = String(i + 1).padStart(2, '0');
+            const label = document.createElement('b');
+            label.className = 'pd-step-label';
+            label.textContent = step.label;
+            btn.append(num, label);
+            btn.onclick = () => {
+              activateStep(i);
+              startProcess();
+            };
+            li.append(btn);
+
+            if (i < steps.length - 1) {
+              const track = document.createElement('span');
+              track.className = 'pd-track';
+              track.setAttribute('aria-hidden', 'true');
+              const run = document.createElement('span');
+              run.className = 'pd-run';
+              track.append(run);
+              li.append(track);
+            }
+            return li;
+          })
+        );
+      };
+
+      const openProjectDialog = (idx: number) => {
+        const lang = activeLocale === 'en' ? 'en' : 'es';
+        const project = PROJECTS_I18N[idx];
+        const item = project?.[lang];
+        if (!projectDialog || !item) return;
+        const dict = LOCALES_MAP?.[activeLocale];
+
+        setText('pd-number', `${item.number} · ${item.label}`);
+        setText('pd-title', item.title);
+        setText('pd-meta', `${item.authorizedLabel} · ${item.client}`);
+        setText('pd-summary', item.summary);
+        setText('pd-problem', item.problem);
+        setText('pd-solution', item.solution);
+        fillList('pd-scope', item.scope);
+        fillList('pd-results', item.results);
+
+        const tags = document.getElementById('pd-tags');
+        if (tags) {
+          tags.replaceChildren(
+            ...item.technologies.map((tech: string) => {
+              const span = document.createElement('span');
+              span.className = 'tag mono';
+              span.textContent = tech;
+              return span;
+            })
+          );
+        }
+
+        const link = document.getElementById('pd-link') as HTMLAnchorElement | null;
+        if (link) link.href = `/proyectos/${project.slug}`;
+        const closeBtn = document.getElementById('pd-close');
+        if (closeBtn && dict) closeBtn.setAttribute('aria-label', dict.projectModal.close);
+
+        const shot = document.getElementById('pd-shot') as HTMLImageElement | null;
+        if (shot) {
+          shot.src = project.image;
+          shot.alt = item.imageAlt;
+        }
+        processFocus = project.focus ?? [];
+        document.getElementById('pd-spot')?.classList.remove('is-on');
+
+        processSteps = item.flow ?? [];
+        renderProcess(processSteps);
+        activateStep(0);
+        projectDialog.showModal();
+        startProcess();
+      };
+
+      document.querySelectorAll<HTMLElement>('.project-card[data-project-index]').forEach((card) => {
+        const art = card.querySelector<HTMLAnchorElement>('.project-art');
+        if (!art) return;
+        art.onclick = (event) => {
+          event.preventDefault();
+          openProjectDialog(Number(card.dataset.projectIndex));
+        };
+      });
+
+      if (projectDialog) {
+        const closeBtn = document.getElementById('pd-close');
+        if (closeBtn) closeBtn.onclick = () => projectDialog.close();
+        projectDialog.onclick = (event) => {
+          if (event.target === projectDialog) projectDialog.close();
+        };
+        projectDialog.onclose = stopProcess;
+      }
+
       const subjectSelect = document.getElementById('contact-subject') as HTMLSelectElement | null;
       const messageInput = document.getElementById('contact-message') as HTMLTextAreaElement | null;
       document.querySelectorAll<HTMLAnchorElement>('[data-service-subject]').forEach((link) => {
@@ -791,6 +1073,7 @@ const T = DEFAULT_LOCALE;
       };
     }
 
-    document.addEventListener('astro:page-load', setupHomeInteractions);
+    // Module scripts run after the DOM is parsed; no view-transition router to wait for.
+    setupHomeInteractions();
   </script>
 </BaseLayout>

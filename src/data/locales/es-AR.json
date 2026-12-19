@@ -175,5 +175,15 @@
   },
   "footer": {
     "tagline": "© 2026 — Ingeniería aplicada con foco en producto."
+  },
+  "projectModal": {
+    "problem": "Problema",
+    "solution": "Solución",
+    "results": "Resultados",
+    "scope": "Alcance",
+    "technologies": "Tecnologías",
+    "close": "Cerrar",
+    "flow": "Cómo funciona",
+    "viewCase": "Ver caso completo"
   }
 }
