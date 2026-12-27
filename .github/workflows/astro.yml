@@ -33,11 +33,11 @@ jobs:
     steps:
       # Checks out your repository
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # Sets up Node.js and npm
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: "22.23.4"
           cache: npm
@@ -52,7 +52,7 @@ jobs:
 
       # Uploads the generated static files from the dist directory
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: ./dist
 
