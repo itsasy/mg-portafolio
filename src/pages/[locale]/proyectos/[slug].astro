@@ -1,0 +1,13 @@
+---
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+import { PROJECTS } from '../../../data/site';
+
+export function getStaticPaths() {
+  return (['es-AR', 'en'] as const).flatMap((locale) =>
+    PROJECTS.map((project) => ({ params: { locale, slug: project.slug }, props: { locale, project } }))
+  );
+}
+const { locale, project } = Astro.props;
+---
+
+<ProjectDetail locale={locale} project={project} />

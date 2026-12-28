@@ -1,22 +1,27 @@
 ---
 import { safeJson } from '../data/safeJson';
 import '../styles/global.css';
-import { COMPANY } from '../data/site';
+import { COMPANY, LOCALES, type LocaleCode } from '../data/site';
+import { pageUrl, socialLocales, supportedLocales } from '../lib/seo';
 import { withBase } from '../lib/urls';
 
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  locale?: LocaleCode;
+  slug?: string;
 }
 
 const {
   title = `${COMPANY.name} | ${COMPANY.tagline}`,
   description = 'En M&G Consultoría Informática EIRL diseñamos y construimos plataformas web, APIs, automatizaciones e integraciones con IA orientadas a resultados verificables.',
   ogImage = '/images/og-mg.png',
+  locale = 'es-PE',
+  slug,
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? COMPANY.siteUrl).href;
+const canonicalUrl = pageUrl(locale, slug);
 const socialImage = new URL(withBase(ogImage), Astro.site ?? COMPANY.siteUrl).href;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -30,7 +35,7 @@ const jsonLd = {
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -40,11 +45,19 @@ const jsonLd = {
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; frame-src 'none'; object-src 'none'; base-uri 'self'" />
     <meta name="theme-color" content="#09111e" />
     <link rel="canonical" href={canonicalUrl} />
+    {supportedLocales.map((code) => <link rel="alternate" hreflang={code} href={pageUrl(code, slug)} />)}
+    <link rel="alternate" hreflang="x-default" href={pageUrl('es-PE', slug)} />
+    {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && (
+      <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />
+    )}
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content={slug ? 'article' : 'website'} />
+    <meta property="og:locale" content={socialLocales[locale]} />
+    {supportedLocales.filter((code) => code !== locale).map((code) => (
+      <meta property="og:locale:alternate" content={socialLocales[code]} />
+    ))}
     <meta property="og:site_name" content={COMPANY.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -59,12 +72,10 @@ const jsonLd = {
 
     <script type="application/ld+json" set:html={safeJson(jsonLd)} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Syne:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <script is:inline defer src={withBase('/js/load-fonts.js')}></script>
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Sora:wght@500;600;700;800&amp;family=Syne:wght@600;700;800&amp;display=swap" />
+    </noscript>
     <script is:inline src={withBase('/js/theme-init.js')}></script>
   </head>
   <body>
@@ -74,12 +85,20 @@ const jsonLd = {
       <slot />
       <footer class="footer">
         <div class="brand mono">{COMPANY.brandShort} <span>/</span> {COMPANY.name}</div>
-        <div data-i18n="footer.tagline">© 2026 — Ingeniería aplicada con foco en producto.</div>
+        <div data-i18n="footer.tagline">{LOCALES[locale].footer.tagline}</div>
         <a href={`mailto:${COMPANY.email}`} class="footer-email">{COMPANY.email}</a>
       </footer>
     </div>
 
     <script>
+      const language = document.getElementById('lang-select') as HTMLSelectElement | null;
+      if (language) {
+        language.onchange = () => {
+          const destination = language.selectedOptions[0]?.dataset.url;
+          if (destination) window.location.assign(destination + window.location.hash);
+        };
+      }
+
       function setupGlobalInteractions() {
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const hasFinePointer = window.matchMedia('(pointer: fine)').matches;

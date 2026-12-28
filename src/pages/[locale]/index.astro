@@ -1,0 +1,10 @@
+---
+import PortfolioHome from '../../components/PortfolioHome.astro';
+
+export function getStaticPaths() {
+  return (['es-AR', 'en'] as const).map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props;
+---
+
+<PortfolioHome locale={locale} />

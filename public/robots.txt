@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://itsasy.github.io/mg-portafolio/sitemap.xml

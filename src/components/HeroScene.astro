@@ -1,9 +1,16 @@
+---
+import { LOCALES, type LocaleCode } from '../data/site';
+interface Props { locale: LocaleCode; }
+const { locale } = Astro.props;
+const hero = LOCALES[locale].hero;
+---
+
 <div class="scene-position hero-emblem-wrap">
   <a
     href="#nosotros"
     class="hero-emblem-card"
     id="hero-emblem-card"
-    aria-label="Conocer más sobre M&G Consultoría Informática EIRL"
+    aria-label={locale === 'en' ? 'Learn more about M&G Consultoría Informática EIRL' : 'Conocer más sobre M&G Consultoría Informática EIRL'}
   >
     <div class="hero-emblem-glow" aria-hidden="true"></div>
     <svg viewBox="0 0 520 300" fill="none" class="hero-emblem-svg" aria-hidden="true">
@@ -59,9 +66,9 @@
     </svg>
 
     <div class="hero-emblem-meta mono">
-      <span data-i18n="hero.emblemMeta1">Web &amp; Móvil</span>
-      <span data-i18n="hero.emblemMeta2">Chatbots &amp; Nube</span>
-      <span data-i18n="hero.emblemMeta3">Ver enfoque ↓</span>
+      <span data-i18n="hero.emblemMeta1">{hero.emblemMeta1}</span>
+      <span data-i18n="hero.emblemMeta2">{hero.emblemMeta2}</span>
+      <span data-i18n="hero.emblemMeta3">{hero.emblemMeta3}</span>
     </div>
   </a>
 </div>

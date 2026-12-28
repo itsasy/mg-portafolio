@@ -48,6 +48,8 @@ jobs:
 
       # Builds the Astro site using astro.config.mjs
       - name: Build with Astro
+        env:
+          PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_SITE_VERIFICATION }}
         run: npm run build
 
       # Uploads the generated static files from the dist directory
