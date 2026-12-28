@@ -50,7 +50,7 @@ export const COMPANY = {
   location: 'Consultoría Tecnológica · Atención Remota y Presencial',
   githubUrl: 'https://github.com',
   linkedinUrl: 'https://www.linkedin.com/company/mg-consultory',
-  siteUrl: 'https://mgconsultoria.example',
+  siteUrl: 'https://itsasy.github.io/mg-portafolio',
 };
 
 export const DEFAULT_LOCALE = esPE;

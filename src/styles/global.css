@@ -1527,13 +1527,17 @@ h4 {
   color: var(--acid);
 }
 
-.marquee-badge {
-  padding: 4px 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  font-size: 0.7em;
-  letter-spacing: 0.08em;
-  color: var(--acid);
+.marquee-image {
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: invert(1);
+}
+
+[data-theme="light"] .marquee-image,
+.marquee-image-color {
+  filter: none;
 }
 
 .marquee-dot {
@@ -1929,6 +1933,30 @@ h4 {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.technology-tag,
+.detail-list .technology-list-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.technology-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  object-fit: contain;
+  filter: invert(1);
+}
+
+[data-theme="light"] .technology-icon {
+  filter: none;
+}
+
+.technology-list-item .technology-icon {
+  width: 20px;
+  height: 20px;
 }
 
 .pd-actions {

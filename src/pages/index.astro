@@ -1,5 +1,7 @@
 ---
 import { safeJson } from '../data/safeJson';
+import { withBase } from '../lib/urls';
+import { technologyLogo } from '../lib/technology-icons';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroScene from '../components/HeroScene.astro';
 import LogoMG from '../components/LogoMG.astro';
@@ -115,17 +117,22 @@ const PORTFOLIO_GROUPS = [
         {[0, 1].map(() => (
           <div class="marquee-group">
             <span class="marquee-item">
-              <span class="marquee-badge">AWS</span>
+              <img class="marquee-image" src={withBase('/images/technology-icons/amazonwebservices.svg')} alt="" />
               <span>Amazon Web Services</span>
               <i class="marquee-dot"></i>
             </span>
-            {TECH_LOGOS.map((logo) => (
+            {TECH_LOGOS.map((logo) => {
+              const image = logo.path ? undefined : technologyLogo(logo.name);
+              return (
               <span class="marquee-item">
-                <svg class="marquee-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={logo.path} /></svg>
+                {logo.path
+                  ? <svg class="marquee-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={logo.path} /></svg>
+                  : image && <img class:list={['marquee-image', { 'marquee-image-color': logo.name === 'Java' }]} src={image} alt="" />}
                 <span>{logo.name}</span>
                 <i class="marquee-dot"></i>
               </span>
-            ))}
+              );
+            })}
           </div>
         ))}
       </div>
@@ -244,12 +251,12 @@ const PORTFOLIO_GROUPS = [
                 .slice(group.id === 'featured' ? page * 6 : group.id === 'solutions' ? page * 3 : 0, group.id === 'featured' ? (page === 0 ? 6 : undefined) : group.id === 'solutions' ? (page + 1) * 3 : undefined).map((project) => (
                 <article class="project-card reveal" data-project-index={String(PROJECTS.indexOf(project))} data-tilt>
                   <a
-                    href={`/proyectos/${project.slug}`}
+                    href={withBase(`/proyectos/${project.slug}`)}
                     class="project-art"
                     aria-label={`Ver detalle de ${project.title}`}
                   >
                     <img
-                      src={project.image}
+                      src={withBase(project.image)}
                       alt={project.imageAlt}
                       class="project-preview-img"
                       width="800"
@@ -265,7 +272,7 @@ const PORTFOLIO_GROUPS = [
                       {(group.id === 'solutions' ? project.technologies : project.tags).map((tag) => <span class="tag mono">{tag}</span>)}
                     </div>
                     <div class="project-links">
-                      <a href={`/proyectos/${project.slug}`} class="project-link">
+                      <a href={withBase(`/proyectos/${project.slug}`)} class="project-link">
                         <span data-i18n="portfolio.viewCase">{T.portfolio.viewCase}</span>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                       </a>
@@ -527,7 +534,8 @@ const PORTFOLIO_GROUPS = [
   <script id="i18n-data" type="application/json" set:html={safeJson(LOCALES)} />
   <script id="projects-i18n-data" type="application/json" set:html={safeJson(PROJECTS.map((p) => ({
     slug: p.slug,
-    image: p.image,
+    image: withBase(p.image),
+    detailUrl: withBase(`/proyectos/${p.slug}`),
     focus: 'focus' in p ? p.focus : [],
     es: {
       number: p.number,
@@ -562,6 +570,8 @@ const PORTFOLIO_GROUPS = [
   })))} />
 
   <script>
+    import { createTechnologyIcons } from '../lib/technology-icons';
+
     function setupHomeInteractions() {
       const i18nEl = document.getElementById('i18n-data');
       const LOCALES_MAP = i18nEl?.textContent ? JSON.parse(i18nEl.textContent) : null;
@@ -794,7 +804,7 @@ const PORTFOLIO_GROUPS = [
         }
         if (showProcess) renderProjectSteps(steps, focus);
         const link = document.getElementById('pd-link') as HTMLAnchorElement | null;
-        if (link) link.href = `/proyectos/${record.slug}`;
+        if (link) link.href = record.detailUrl;
 
         const number = document.getElementById('pd-number');
         if (number) number.textContent = `${item.number} · ${item.label}`;
@@ -815,8 +825,8 @@ const PORTFOLIO_GROUPS = [
         if (technologies && technologiesSection) {
           technologies.replaceChildren(...technologyItems.map((value: string) => {
             const tag = document.createElement('span');
-            tag.className = 'tag mono';
-            tag.textContent = value;
+            tag.className = 'tag mono technology-tag';
+            tag.append(...createTechnologyIcons(value), document.createTextNode(value));
             return tag;
           }));
           technologiesSection.hidden = technologyItems.length === 0;

@@ -2,6 +2,7 @@
 import { safeJson } from '../data/safeJson';
 import '../styles/global.css';
 import { COMPANY } from '../data/site';
+import { withBase } from '../lib/urls';
 
 interface Props {
   title?: string;
@@ -15,7 +16,8 @@ const {
   ogImage = '/images/og-mg.png',
 } = Astro.props;
 
-const canonicalUrl = `${COMPANY.siteUrl}${Astro.url.pathname}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? COMPANY.siteUrl).href;
+const socialImage = new URL(withBase(ogImage), Astro.site ?? COMPANY.siteUrl).href;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -23,7 +25,7 @@ const jsonLd = {
   description,
   url: COMPANY.siteUrl,
   email: COMPANY.email,
-  logo: `${COMPANY.siteUrl}/images/logo-mg.svg`,
+  logo: new URL(withBase('/images/logo-mg.svg'), Astro.site ?? COMPANY.siteUrl).href,
 };
 ---
 
@@ -38,7 +40,7 @@ const jsonLd = {
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; frame-src 'none'; object-src 'none'; base-uri 'self'" />
     <meta name="theme-color" content="#09111e" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -47,13 +49,13 @@ const jsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={socialImage} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={socialImage} />
 
     <script type="application/ld+json" set:html={safeJson(jsonLd)} />
 
@@ -63,7 +65,7 @@ const jsonLd = {
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <script is:inline src="/js/theme-init.js"></script>
+    <script is:inline src={withBase('/js/theme-init.js')}></script>
   </head>
   <body>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
