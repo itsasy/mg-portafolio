@@ -7,6 +7,11 @@ export interface TechLogo {
 }
 
 export const TECH_LOGOS: TechLogo[] = [
+  ...['Laravel', 'NestJS', 'PHP', 'Java', 'Spring Boot', 'JavaScript', 'React', 'Next.js', 'Vue', 'Nuxt.js', 'MySQL', 'GraphQL', 'Astropandas'].map((name) => ({
+    slug: name.toLowerCase().replace(/\s+/g, '-'),
+    name,
+    path: '',
+  })),
   {
     "slug": "cloudflare",
     "name": "Cloudflare",

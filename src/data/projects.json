@@ -10,9 +10,11 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de Sabor a Cacao; no es una captura del producto.",
     "tags": [
-      "Cacao",
-      "Evaluación sensorial",
-      "Trazabilidad"
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "APIs REST",
+      "Bootstrap"
     ],
     "problem": "La evaluación de muestras y las consultas sobre su estado involucraban tareas que podían centralizarse y digitalizarse.",
     "solution": "G&M desarrolló una plataforma para gestionar las evaluaciones sensoriales y conectar los flujos de agricultores, evaluadores y administración.",
@@ -23,7 +25,13 @@
       "Ranking para dar visibilidad a agricultores y sus datos",
       "Tienda en línea y módulo de noticias"
     ],
-    "technologies": [],
+    "technologies": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "APIs REST",
+      "Bootstrap"
+    ],
     "results": [
       "Se digitalizaron los procesos de evaluación sensorial y seguimiento de muestras descritos.",
       "El ranking permitió presentar información de los agricultores."
@@ -44,15 +52,23 @@
         "A ranking to give farmers and their information visibility",
         "Online store and news module"
       ],
-      "technologies": [],
+      "technologies": [
+        "PHP",
+        "Laravel",
+        "MySQL",
+        "REST APIs",
+        "Bootstrap"
+      ],
       "results": [
         "The described sensory-evaluation and sample-tracking processes were digitized.",
         "The ranking made farmer information available for display."
       ],
       "tags": [
-        "Cocoa",
-        "Sensory evaluation",
-        "Traceability"
+        "PHP",
+        "Laravel",
+        "MySQL",
+        "REST APIs",
+        "Bootstrap"
       ]
     }
   },
@@ -67,9 +83,14 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de Alerta San Luis; no es una captura del producto.",
     "tags": [
-      "Seguridad ciudadana",
-      "Alertas en tiempo real",
-      "Geolocalización"
+      "PHP",
+      "Laravel",
+      "WebSockets",
+      "MySQL",
+      "APIs REST",
+      "Geolocalización",
+      "Google Maps API",
+      "Bootstrap"
     ],
     "problem": "La central necesitaba recibir, ubicar y atender alertas ciudadanas dentro de los límites del distrito.",
     "solution": "G&M desarrolló una app para ciudadanos y una aplicación web para la central municipal, con alertas, ubicación y seguimiento de la operadora en tiempo real.",
@@ -81,9 +102,14 @@
       "Aviso sonoro con datos de la alerta y comunicación de la operadora con quien la emitió"
     ],
     "technologies": [
+      "PHP",
+      "Laravel",
       "WebSockets",
+      "MySQL",
+      "APIs REST",
+      "Geolocalización",
       "Google Maps API",
-      "Base de datos"
+      "Bootstrap"
     ],
     "results": [
       "El sistema registró aproximadamente entre 500 y 1.000 alertas durante sus dos primeros meses.",
@@ -106,18 +132,28 @@
         "Audible alert with event data and operator communication with the sender"
       ],
       "technologies": [
+        "PHP",
+        "Laravel",
         "WebSockets",
+        "MySQL",
+        "REST APIs",
+        "Geolocation",
         "Google Maps API",
-        "Database"
+        "Bootstrap"
       ],
       "results": [
         "The system recorded approximately 500–1,000 alerts in its first two months.",
         "The center could review an alert's location and details upon receipt."
       ],
       "tags": [
-        "Citizen security",
-        "Real-time alerts",
-        "Geolocation"
+        "PHP",
+        "Laravel",
+        "WebSockets",
+        "MySQL",
+        "REST APIs",
+        "Geolocation",
+        "Google Maps API",
+        "Bootstrap"
       ]
     }
   },
@@ -132,9 +168,14 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de YASTA; no es una captura del producto.",
     "tags": [
-      "Bodegas",
-      "Ventas",
-      "Facturación electrónica"
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "APIs REST",
+      "Jobs",
+      "PayPal",
+      "Mercado Pago",
+      "Facturación electrónica SUNAT"
     ],
     "problem": "Las pequeñas tiendas necesitaban reunir en un mismo sistema sus ventas, productos, clientes, facturación y reparto.",
     "solution": "G&M desarrolló los módulos de operación de YASTA y una aplicación para delivery, incorporando comunicación en tiempo real y pagos digitales.",
@@ -146,10 +187,14 @@
       "Aplicación para delivery y pagos con Mercado Pago y Culqi"
     ],
     "technologies": [
-      "SUNAT",
-      "WebSockets",
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "APIs REST",
+      "Jobs",
+      "PayPal",
       "Mercado Pago",
-      "Culqi"
+      "Facturación electrónica SUNAT"
     ],
     "results": [
       "El sistema reunió funciones de ventas, facturación, promoción y reparto para pequeñas tiendas."
@@ -171,18 +216,27 @@
         "Delivery app and payments through Mercado Pago and Culqi"
       ],
       "technologies": [
-        "SUNAT",
-        "WebSockets",
+        "PHP",
+        "Laravel",
+        "MySQL",
+        "REST APIs",
+        "Jobs",
+        "PayPal",
         "Mercado Pago",
-        "Culqi"
+        "SUNAT electronic invoicing"
       ],
       "results": [
         "The system brought sales, invoicing, promotion, and delivery functions together for small shops."
       ],
       "tags": [
-        "Corner stores",
-        "Sales",
-        "Electronic invoicing"
+        "PHP",
+        "Laravel",
+        "MySQL",
+        "REST APIs",
+        "Jobs",
+        "PayPal",
+        "Mercado Pago",
+        "SUNAT electronic invoicing"
       ]
     }
   },
@@ -197,9 +251,15 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de MedicalRoma; no es una captura del producto.",
     "tags": [
-      "Centro médico",
-      "Operación clínica",
-      "Gestión administrativa"
+      "PHP",
+      "Laravel",
+      "APIs REST",
+      "WebSockets",
+      "Jobs",
+      "PayPal",
+      "Mercado Pago",
+      "PagoEfectivo",
+      "Facturación electrónica SUNAT"
     ],
     "problem": "El centro médico buscaba digitalizar sus procesos de administración, operación, atención y seguimiento clínico.",
     "solution": "G&M desarrolló el backend, la base de datos, la comunicación en tiempo real y la facturación para integrar los flujos del centro.",
@@ -211,9 +271,15 @@
       "Comunicación en tiempo real mediante WebSockets"
     ],
     "technologies": [
+      "PHP",
+      "Laravel",
+      "APIs REST",
       "WebSockets",
-      "Base de datos",
-      "Facturación"
+      "Jobs",
+      "PayPal",
+      "Mercado Pago",
+      "PagoEfectivo",
+      "Facturación electrónica SUNAT"
     ],
     "results": [
       "El alcance descrito integró procesos administrativos y flujos vinculados con la atención clínica."
@@ -235,17 +301,29 @@
         "Real-time communication through WebSockets"
       ],
       "technologies": [
+        "PHP",
+        "Laravel",
+        "REST APIs",
         "WebSockets",
-        "Database",
-        "Invoicing"
+        "Jobs",
+        "PayPal",
+        "Mercado Pago",
+        "PagoEfectivo",
+        "SUNAT electronic invoicing"
       ],
       "results": [
         "The described scope connected administrative processes with workflows related to clinical care."
       ],
       "tags": [
-        "Medical center",
-        "Clinical operations",
-        "Administrative management"
+        "PHP",
+        "Laravel",
+        "REST APIs",
+        "WebSockets",
+        "Jobs",
+        "PayPal",
+        "Mercado Pago",
+        "PagoEfectivo",
+        "SUNAT electronic invoicing"
       ]
     }
   },
@@ -260,9 +338,15 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de Sector Aeronáutica; no es una captura del producto.",
     "tags": [
-      "E-learning",
-      "Rutas de aprendizaje",
-      "Aeronáutica"
+      "PHP",
+      "Laravel",
+      "APIs REST",
+      "PayPal",
+      "Niubiz / VisaNet",
+      "Zoom API",
+      "WebSockets",
+      "Facturación electrónica SUNAT",
+      "Mercado Pago"
     ],
     "problem": "La formación necesitaba un entorno digital para organizar cursos, sílabos, evaluaciones, pagos y participación de estudiantes y docentes.",
     "solution": "G&M desarrolló los flujos de aprendizaje y operación para administradores, profesores y estudiantes.",
@@ -274,8 +358,14 @@
       "Paneles de notas para administración, profesores y estudiantes"
     ],
     "technologies": [
-      "Zoom",
+      "PHP",
+      "Laravel",
+      "APIs REST",
       "PayPal",
+      "Niubiz / VisaNet",
+      "Zoom API",
+      "WebSockets",
+      "Facturación electrónica SUNAT",
       "Mercado Pago"
     ],
     "results": [
@@ -298,17 +388,29 @@
         "Grade dashboards for administrators, teachers, and students"
       ],
       "technologies": [
-        "Zoom",
+        "PHP",
+        "Laravel",
+        "REST APIs",
         "PayPal",
+        "Niubiz / VisaNet",
+        "Zoom API",
+        "WebSockets",
+        "SUNAT electronic invoicing",
         "Mercado Pago"
       ],
       "results": [
         "The platform brought course purchase, participation, and assessment together in an e-learning environment."
       ],
       "tags": [
-        "E-learning",
-        "Learning paths",
-        "Aviation"
+        "PHP",
+        "Laravel",
+        "REST APIs",
+        "PayPal",
+        "Niubiz / VisaNet",
+        "Zoom API",
+        "WebSockets",
+        "SUNAT electronic invoicing",
+        "Mercado Pago"
       ]
     }
   },
@@ -323,9 +425,14 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de FACTURER; no es una captura del producto.",
     "tags": [
-      "Facturación electrónica",
-      "Perú",
-      "Bolivia"
+      "PHP",
+      "Laravel",
+      "React",
+      "Next.js",
+      "XML",
+      "Firma digital",
+      "API SOAP",
+      "Facturación electrónica SIAT y SUNAT"
     ],
     "problem": "La emisión electrónica requiere construir comprobantes y superar las pruebas de certificación de cada entidad antes de habilitar el servicio.",
     "solution": "G&M construyó el frontend, backend, dashboard, endpoints y generación de XML, y realizó las pruebas para la aprobación de facturación electrónica.",
@@ -336,9 +443,14 @@
       "Desarrollo como componente separado para facilitar integraciones futuras"
     ],
     "technologies": [
+      "PHP",
+      "Laravel",
+      "React",
+      "Next.js",
       "XML",
-      "Facturación electrónica",
-      "Certificación"
+      "Firma digital",
+      "API SOAP",
+      "Facturación electrónica SIAT y SUNAT"
     ],
     "results": [
       "El componente se construyó de forma separada para facilitar su reutilización en futuras integraciones."
@@ -359,17 +471,27 @@
         "Separate component design to facilitate future integrations"
       ],
       "technologies": [
+        "PHP",
+        "Laravel",
+        "React",
+        "Next.js",
         "XML",
-        "Electronic invoicing",
-        "Certification"
+        "Digital signature",
+        "API SOAP",
+        "SIAT and SUNAT electronic invoicing"
       ],
       "results": [
         "The component was built separately to make reuse in future integrations easier."
       ],
       "tags": [
-        "Electronic invoicing",
-        "Peru",
-        "Bolivia"
+        "PHP",
+        "Laravel",
+        "React",
+        "Next.js",
+        "XML",
+        "Digital signature",
+        "API SOAP",
+        "SIAT and SUNAT electronic invoicing"
       ]
     }
   },
@@ -384,9 +506,13 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de Resistiré; no es una captura del producto.",
     "tags": [
-      "Alertas",
-      "Evolución de plataforma",
-      "Cobertura territorial"
+      "PHP",
+      "Laravel",
+      "WebSockets",
+      "MySQL",
+      "APIs REST",
+      "Mapas y geolocalización",
+      "Bootstrap"
     ],
     "problem": "La solución original estaba delimitada a San Luis y se buscaba adaptar el enfoque a un área geográfica mayor.",
     "solution": "Resistiré tomó como punto de partida la experiencia de Alerta San Luis y exploró una cobertura territorial más extensa.",
@@ -395,7 +521,15 @@
       "Consideración de una cobertura para zonas más amplias",
       "Relación explícita con el proyecto de origen"
     ],
-    "technologies": [],
+    "technologies": [
+      "PHP",
+      "Laravel",
+      "WebSockets",
+      "MySQL",
+      "APIs REST",
+      "Mapas y geolocalización",
+      "Bootstrap"
+    ],
     "results": [
       "El alcance planteado amplía la cobertura potencial; no se presenta como un despliegue nacional confirmado."
     ],
@@ -413,14 +547,26 @@
         "Consideration of coverage for wider areas",
         "Explicit relationship to the source project"
       ],
-      "technologies": [],
+      "technologies": [
+        "PHP",
+        "Laravel",
+        "WebSockets",
+        "MySQL",
+        "REST APIs",
+        "Maps and geolocation",
+        "Bootstrap"
+      ],
       "results": [
         "The proposed scope broadens potential coverage; it is not presented as a confirmed nationwide deployment."
       ],
       "tags": [
-        "Alerts",
-        "Platform evolution",
-        "Territorial coverage"
+        "PHP",
+        "Laravel",
+        "WebSockets",
+        "MySQL",
+        "REST APIs",
+        "Maps and geolocation",
+        "Bootstrap"
       ]
     }
   },
@@ -435,9 +581,13 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de El Tunantero; no es una captura del producto.",
     "tags": [
-      "Alertas",
-      "Evolución de plataforma",
-      "Área local"
+      "PHP",
+      "Laravel",
+      "WebSockets",
+      "MySQL",
+      "APIs REST",
+      "Mapas y geolocalización",
+      "Bootstrap"
     ],
     "problem": "Se buscaba adaptar el enfoque de alertas ciudadanas a una zona específica en lugar de una cobertura más amplia.",
     "solution": "El Tunantero retomó el concepto de Alerta San Luis para un área delimitada, como San Luis.",
@@ -446,7 +596,15 @@
       "Relación con el flujo y experiencia de Alerta San Luis",
       "Alcance local diferenciado de Resistiré"
     ],
-    "technologies": [],
+    "technologies": [
+      "PHP",
+      "Laravel",
+      "WebSockets",
+      "MySQL",
+      "APIs REST",
+      "Mapas y geolocalización",
+      "Bootstrap"
+    ],
     "results": [
       "El concepto se enfocó en una zona determinada y se presenta como derivado de Alerta San Luis."
     ],
@@ -464,14 +622,26 @@
         "Relationship to Alerta San Luis workflows and experience",
         "Local scope distinct from Resistiré"
       ],
-      "technologies": [],
+      "technologies": [
+        "PHP",
+        "Laravel",
+        "WebSockets",
+        "MySQL",
+        "REST APIs",
+        "Maps and geolocation",
+        "Bootstrap"
+      ],
       "results": [
         "The concept focused on a specific area and is presented as derived from Alerta San Luis."
       ],
       "tags": [
-        "Alerts",
-        "Platform evolution",
-        "Local area"
+        "PHP",
+        "Laravel",
+        "WebSockets",
+        "MySQL",
+        "REST APIs",
+        "Maps and geolocation",
+        "Bootstrap"
       ]
     }
   },
@@ -486,9 +656,11 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de Dashboard de recompensas de Tynda; no es una captura del producto.",
     "tags": [
-      "Tynda",
-      "Panel administrativo",
-      "Recompensas"
+      "PHP",
+      "Laravel",
+      "React",
+      "Next.js",
+      "APIs"
     ],
     "problem": "Los administradores necesitaban configurar las recompensas que se activan cuando los usuarios completan casos específicos en la app principal.",
     "solution": "G&M desarrolló el backend y el dashboard administrativo para definir y gestionar esas recompensas.",
@@ -497,7 +669,13 @@
       "Creación y gestión de recompensas",
       "Configuración de condiciones originadas en la aplicación base"
     ],
-    "technologies": [],
+    "technologies": [
+      "PHP",
+      "Laravel",
+      "React",
+      "Next.js",
+      "APIs"
+    ],
     "results": [
       "El panel permite a administradores configurar recompensas para condiciones específicas de la app base."
     ],
@@ -515,14 +693,22 @@
         "Reward creation and management",
         "Configuration of conditions originating in the base app"
       ],
-      "technologies": [],
+      "technologies": [
+        "PHP",
+        "Laravel",
+        "React",
+        "Next.js",
+        "APIs"
+      ],
       "results": [
         "The panel lets administrators configure rewards for specific base-app conditions."
       ],
       "tags": [
-        "Tynda",
-        "Admin dashboard",
-        "Rewards"
+        "PHP",
+        "Laravel",
+        "React",
+        "Next.js",
+        "APIs"
       ]
     }
   },
@@ -537,10 +723,10 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de Vacdom; no es una captura del producto.",
     "tags": [
-      "Salud",
-      "Vacunas",
-      "Citas virtuales",
-      "Delivery"
+      "Laravel",
+      "Stripe",
+      "PayPal",
+      "Firebase"
     ],
     "problem": "La clínica buscaba reunir la venta de productos de salud con sus servicios de atención virtual, entrega y vacunación.",
     "solution": "G&M desarrolló procesos para ofrecer vacunas, medicinas y citas virtuales, además de seguimiento de entregas y aplicación de vacunas.",
@@ -552,8 +738,10 @@
       "Integración de PayPal, billetera virtual y otros medios de pago"
     ],
     "technologies": [
+      "Laravel",
+      "Stripe",
       "PayPal",
-      "Billetera virtual"
+      "Firebase"
     ],
     "results": [
       "El alcance conectó venta de productos, citas virtuales y trazabilidad de delivery y vacunación."
@@ -575,17 +763,19 @@
         "PayPal, virtual wallet, and other payment methods"
       ],
       "technologies": [
+        "Laravel",
+        "Stripe",
         "PayPal",
-        "Virtual wallet"
+        "Firebase"
       ],
       "results": [
         "The scope connected product sales, virtual appointments, and delivery and vaccination tracking."
       ],
       "tags": [
-        "Healthcare",
-        "Vaccines",
-        "Virtual appointments",
-        "Delivery"
+        "Laravel",
+        "Stripe",
+        "PayPal",
+        "Firebase"
       ]
     }
   },
@@ -600,9 +790,10 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de Verbarrator; no es una captura del producto.",
     "tags": [
-      "EdTech",
-      "Aprendizaje de idiomas",
-      "IA"
+      "NestJS",
+      "DDD",
+      "OpenAI",
+      "RevenueCat"
     ],
     "problem": "Las personas que hablan inglés necesitaban una forma guiada de practicar español y avanzar a su ritmo.",
     "solution": "G&M desarrolló backend, base de datos y prompts controlados para acompañar conversaciones de práctica y rutas de aprendizaje con IA.",
@@ -614,8 +805,10 @@
       "Liderazgo de un equipo de seis personas"
     ],
     "technologies": [
-      "RevenueCat",
-      "IA conversacional"
+      "NestJS",
+      "DDD",
+      "OpenAI",
+      "RevenueCat"
     ],
     "results": [
       "El flujo de aprendizaje habilitó el avance al siguiente verbo después de completar actividades y evaluaciones."
@@ -637,16 +830,19 @@
         "Leadership of a six-person team"
       ],
       "technologies": [
-        "RevenueCat",
-        "Conversational AI"
+        "NestJS",
+        "DDD",
+        "OpenAI",
+        "RevenueCat"
       ],
       "results": [
         "The learning flow enabled progression to the next verb after activities and assessments were completed."
       ],
       "tags": [
-        "EdTech",
-        "Language learning",
-        "AI"
+        "NestJS",
+        "DDD",
+        "OpenAI",
+        "RevenueCat"
       ]
     }
   },
@@ -661,9 +857,11 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de Qualus; no es una captura del producto.",
     "tags": [
+      "PHP",
+      "Laravel",
+      "Niubiz / VisaNet",
       "Shopify",
-      "Integración",
-      "Mantenimiento"
+      "Facturación electrónica"
     ],
     "problem": "La plataforma tenía mejoras pendientes, errores y consultas lentas; además, las ventas de Shopify requerían integrarse al sistema para automatizar su facturación.",
     "solution": "G&M corrigió errores y optimizó consultas y cargas, integró la sincronización de ventas de Shopify con la facturación automática y participó en la integración de suscripciones y pagos con VisaNet.",
@@ -675,9 +873,11 @@
       "Trabajo con QA y comunicación con clientes para explicar la integración"
     ],
     "technologies": [
+      "PHP",
+      "Laravel",
+      "Niubiz / VisaNet",
       "Shopify",
-      "VisaNet",
-      "QA"
+      "Facturación electrónica"
     ],
     "results": [
       "Las ventas de Shopify pudieron sincronizarse con Qualus para emitir comprobantes automáticamente."
@@ -699,17 +899,21 @@
         "Collaboration with QA and customer communication about the integration"
       ],
       "technologies": [
+        "PHP",
+        "Laravel",
+        "Niubiz / VisaNet",
         "Shopify",
-        "VisaNet",
-        "QA"
+        "Electronic invoicing"
       ],
       "results": [
         "Shopify sales could be synchronized with Qualus for automatic receipt issuance."
       ],
       "tags": [
+        "PHP",
+        "Laravel",
+        "Niubiz / VisaNet",
         "Shopify",
-        "Integration",
-        "Maintenance"
+        "Electronic invoicing"
       ]
     }
   },
@@ -724,9 +928,9 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de FIE Micro App; no es una captura del producto.",
     "tags": [
-      "Banco FIE",
-      "Micro app",
-      "Evaluación crediticia"
+      "PHP",
+      "CodeIgniter",
+      "Sistemas bancarios"
     ],
     "problem": "Los evaluadores necesitaban revisar con mayor facilidad los resultados de la evaluación crediticia para decidir sobre las solicitudes de crédito.",
     "solution": "G&M participó en una micro app enfocada en presentar los resultados de evaluación para el análisis de los evaluadores.",
@@ -735,7 +939,11 @@
       "Apoyo a la revisión de solicitudes por parte de evaluadores",
       "Participación acotada a la micro app dentro de una solución existente"
     ],
-    "technologies": [],
+    "technologies": [
+      "PHP",
+      "CodeIgniter",
+      "Sistemas bancarios"
+    ],
     "results": [
       "La micro app acercó los resultados de evaluación al flujo de revisión de los evaluadores."
     ],
@@ -753,14 +961,18 @@
         "Support for evaluators reviewing applications",
         "Contribution scoped to the micro app within an existing solution"
       ],
-      "technologies": [],
+      "technologies": [
+        "PHP",
+        "CodeIgniter",
+        "Banking systems"
+      ],
       "results": [
         "The micro app brought assessment results into the evaluators' review workflow."
       ],
       "tags": [
-        "Banco FIE",
-        "Micro app",
-        "Credit assessment"
+        "PHP",
+        "CodeIgniter",
+        "Banking systems"
       ]
     }
   },
@@ -775,9 +987,11 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de Myngly; no es una captura del producto.",
     "tags": [
-      "Mantenimiento",
+      "PHP",
+      "Laravel",
       "Twilio",
-      "Automatización"
+      "Cron Jobs",
+      "APIs REST"
     ],
     "problem": "La plataforma requería optimizar endpoints y consultas, resolver errores y facilitar una comunicación constante con sus usuarios.",
     "solution": "G&M optimizó endpoints y consultas, resolvió bugs y construyó integraciones reutilizables de notificaciones y SMS, junto con automatizaciones programadas.",
@@ -788,9 +1002,11 @@
       "Tareas programadas para automatizar envíos"
     ],
     "technologies": [
+      "PHP",
+      "Laravel",
       "Twilio",
-      "SMS",
-      "Tareas programadas"
+      "Cron Jobs",
+      "APIs REST"
     ],
     "results": [
       "La integración de Twilio podía reutilizarse para enviar notificaciones y SMS según eventos o tareas programadas."
@@ -811,17 +1027,21 @@
         "Scheduled tasks to automate sends"
       ],
       "technologies": [
+        "PHP",
+        "Laravel",
         "Twilio",
-        "SMS",
-        "Scheduled tasks"
+        "Cron Jobs",
+        "REST APIs"
       ],
       "results": [
         "The Twilio integration could be reused for notifications and SMS triggered by events or scheduled tasks."
       ],
       "tags": [
-        "Maintenance",
+        "PHP",
+        "Laravel",
         "Twilio",
-        "Automation"
+        "Cron Jobs",
+        "REST APIs"
       ]
     }
   },
@@ -836,9 +1056,12 @@
     "image": "/images/projects/portfolio-placeholder.svg",
     "imageAlt": "Ilustración referencial de Helios; no es una captura del producto.",
     "tags": [
-      "QA",
-      "Análisis de sentimiento",
-      "Desarrollo asistido por IA"
+      "PHP",
+      "Laravel",
+      "React",
+      "APIs REST",
+      "Claude",
+      "Copilot"
     ],
     "problem": "El trabajo del producto requería coordinación entre QA y desarrollo, y una forma de analizar comentarios de clientes sobre productos o servicios.",
     "solution": "G&M colaboró en frontend, backend, base de datos y refinamiento de historias, e implementó tareas de análisis de sentimiento con apoyo de herramientas de IA.",
@@ -849,9 +1072,12 @@
       "Desarrollo asistido por Devin y Claude"
     ],
     "technologies": [
-      "Devin",
+      "PHP",
+      "Laravel",
+      "React",
+      "APIs REST",
       "Claude",
-      "Análisis de sentimiento"
+      "Copilot"
     ],
     "results": [
       "La colaboración incluyó análisis de sentimiento sobre comentarios y trabajo en distintas capas del producto."
@@ -872,17 +1098,23 @@
         "AI-assisted development with Devin and Claude"
       ],
       "technologies": [
-        "Devin",
+        "PHP",
+        "Laravel",
+        "React",
+        "REST APIs",
         "Claude",
-        "Sentiment analysis"
+        "Copilot"
       ],
       "results": [
         "The collaboration included sentiment analysis of comments and work across product layers."
       ],
       "tags": [
-        "QA",
-        "Sentiment analysis",
-        "AI-assisted development"
+        "PHP",
+        "Laravel",
+        "React",
+        "REST APIs",
+        "Claude",
+        "Copilot"
       ]
     }
   },
