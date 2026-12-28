@@ -126,7 +126,14 @@
     ]
   },
   "portfolio": {
-    "heading": "Authorized projects.",
+    "heading": "Our portfolio",
+    "subtitle": "Explore projects we have developed and technology solutions we have built together with our clients.",
+    "groups": {
+      "featured": "Featured projects",
+      "more": "More projects",
+      "collaborations": "Platform collaborations and evolution",
+      "solutions": "Technology solutions"
+    },
     "number": "03 / Portfolio",
     "viewCase": "View full case",
     "consultSimilar": "Inquire similar",

@@ -26,15 +26,16 @@ const detailPayload = {
       solution: 'Solución',
       scope: 'Alcance',
       technologies: 'Tecnologías',
-      results: 'Resultados verificables',
+      results: 'Resultados y alcance',
     },
     project: {
       number: project.number,
-      client: project.client,
       label: project.label,
+      relationshipLabel: project.relationshipLabel,
       title: project.title,
       summary: project.summary,
       imageAlt: project.imageAlt,
+      tags: project.tags,
       problem: project.problem,
       solution: project.solution,
       scope: project.scope,
@@ -50,7 +51,7 @@ const detailPayload = {
       solution: 'Solution',
       scope: 'Scope',
       technologies: 'Technologies',
-      results: 'Verifiable results',
+      results: 'Outcomes and scope',
     },
     project: project.en,
   },
@@ -96,10 +97,10 @@ const detailPayload = {
   <main class="project-detail" id="main-content">
     <div class="detail-hero">
       <div>
-        <p class="eyebrow mono" id="detail-eyebrow">{project.number} · {project.client}</p>
+        <p class="eyebrow mono" id="detail-eyebrow">{project.number} · {project.relationshipLabel}</p>
         <h1 id="detail-title">{project.title}</h1>
         <p class="detail-summary" id="detail-summary">{project.summary}</p>
-        <div class="tag-list">
+        <div class="tag-list" id="detail-tags">
           {project.tags.map((tag) => (
             <span class="tag mono">{tag}</span>
           ))}
@@ -148,20 +149,22 @@ const detailPayload = {
         </ul>
       </section>
 
-      <section class="detail-card">
-        <h2 class="mono" id="heading-technologies">Tecnologías</h2>
-        <ul class="detail-list" id="detail-technologies">
-          {project.technologies.map((item) => (
-            <li>
-              <span class="skill-bullet" style="margin-top: 9px;" aria-hidden="true"></span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {project.technologies.length > 0 && (
+        <section class="detail-card">
+          <h2 class="mono" id="heading-technologies">Tecnologías</h2>
+          <ul class="detail-list" id="detail-technologies">
+            {project.technologies.map((item) => (
+              <li>
+                <span class="skill-bullet" style="margin-top: 9px;" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section class="detail-card full-span">
-        <h2 class="mono" id="heading-results">Resultados verificables</h2>
+        <h2 class="mono" id="heading-results">Resultados y alcance</h2>
         <ul class="detail-list" id="detail-results">
           {project.results.map((item) => (
             <li>
@@ -231,10 +234,21 @@ const detailPayload = {
         setText('detail-skip-link', isEn ? 'Skip to main content' : 'Saltar al contenido principal');
         setText('detail-back-label', d.backLabel);
         setText('detail-consult-cta', d.consultCta);
-        setText('detail-eyebrow', `${d.project.number} · ${d.project.client}`);
+        setText('detail-eyebrow', `${d.project.number} · ${d.project.relationshipLabel}`);
         setText('detail-title', d.project.title);
         setText('detail-summary', d.project.summary);
         setText('detail-label', d.project.label);
+        const tagList = document.getElementById('detail-tags');
+        if (tagList && Array.isArray(d.project.tags)) {
+          tagList.replaceChildren(
+            ...d.project.tags.map((tag: string) => {
+              const span = document.createElement('span');
+              span.className = 'tag mono';
+              span.textContent = tag;
+              return span;
+            })
+          );
+        }
         setText('heading-problem', d.headings.problem);
         setText('detail-problem', d.project.problem);
         setText('heading-solution', d.headings.solution);

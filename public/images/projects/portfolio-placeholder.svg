@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title description">
+  <title id="title">G&amp;M portfolio image placeholder</title>
+  <desc id="description">Brand-colored geometric artwork marked as an illustrative placeholder, not a product screenshot.</desc>
+  <rect width="800" height="500" fill="#0b1424"/>
+  <path d="M0 404 210 300l118 58 168-172 304 168v146H0Z" fill="#142742"/>
+  <path d="m92 332 126-62 110 50 150-154 155 87" fill="none" stroke="#6cb4ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+  <circle cx="218" cy="270" r="8" fill="#b7f34b"/>
+  <circle cx="328" cy="320" r="8" fill="#b7f34b"/>
+  <circle cx="478" cy="166" r="8" fill="#b7f34b"/>
+  <path d="M620 93h82M661 52v82" stroke="#6cb4ee" stroke-width="2" opacity=".58"/>
+  <text x="58" y="92" fill="#b7f34b" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">G&amp;M</text>
+  <text x="58" y="432" fill="#f4f7fb" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="1.5">IMAGEN REFERENCIAL</text>
+  <text x="58" y="463" fill="#a9bfd4" font-family="Arial, sans-serif" font-size="15" letter-spacing=".6">Captura del proyecto por añadir</text>
+</svg>

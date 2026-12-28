@@ -1,26 +1,914 @@
 [
   {
-    "slug": "deteccion-amenazas-red",
+    "slug": "sabor-a-cacao",
+    "displayGroup": "featured",
     "number": "PROYECTO 01",
-    "label": "CIBERSEGURIDAD & IA",
-    "client": "Caso demostrativo autorizado",
-    "authorizedLabel": "Publicado con autorización",
-    "title": "DETECCIÓN DE AMENAZAS DE RED",
+    "label": "CACAO · EVALUACIÓN DIGITAL",
+    "relationshipLabel": "Desarrollo realizado por G&M",
+    "title": "Sabor a Cacao",
+    "summary": "Digitalizamos la evaluación de grano, licor y chocolate, junto con los flujos de muestras, evaluadores y agricultores.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de Sabor a Cacao; no es una captura del producto.",
+    "tags": [
+      "Cacao",
+      "Evaluación sensorial",
+      "Trazabilidad"
+    ],
+    "problem": "La evaluación de muestras y las consultas sobre su estado involucraban tareas que podían centralizarse y digitalizarse.",
+    "solution": "G&M desarrolló una plataforma para gestionar las evaluaciones sensoriales y conectar los flujos de agricultores, evaluadores y administración.",
+    "scope": [
+      "Evaluación de grano de cacao, licor y chocolate",
+      "Seguimiento de muestras y consulta de resultados",
+      "Gestión de pruebas para evaluadores y coordinación administrativa",
+      "Ranking para dar visibilidad a agricultores y sus datos",
+      "Tienda en línea y módulo de noticias"
+    ],
+    "technologies": [],
+    "results": [
+      "Se digitalizaron los procesos de evaluación sensorial y seguimiento de muestras descritos.",
+      "El ranking permitió presentar información de los agricultores."
+    ],
+    "en": {
+      "number": "PROJECT 01",
+      "label": "COCOA · DIGITAL EVALUATION",
+      "relationshipLabel": "Developed by G&M",
+      "title": "Sabor a Cacao",
+      "summary": "We digitized the evaluation of cocoa beans, liquor, and chocolate, together with sample, evaluator, and farmer workflows.",
+      "imageAlt": "Illustrative placeholder for Sabor a Cacao; not a product screenshot.",
+      "problem": "Sample evaluation and status inquiries involved tasks that could be centralized and digitized.",
+      "solution": "G&M developed a platform to manage sensory evaluations and connect farmer, evaluator, and administrative workflows.",
+      "scope": [
+        "Evaluation of cocoa beans, liquor, and chocolate",
+        "Sample tracking and result lookup",
+        "Evaluator test management and administrative coordination",
+        "A ranking to give farmers and their information visibility",
+        "Online store and news module"
+      ],
+      "technologies": [],
+      "results": [
+        "The described sensory-evaluation and sample-tracking processes were digitized.",
+        "The ranking made farmer information available for display."
+      ],
+      "tags": [
+        "Cocoa",
+        "Sensory evaluation",
+        "Traceability"
+      ]
+    }
+  },
+  {
+    "slug": "alerta-san-luis",
+    "displayGroup": "featured",
+    "number": "PROYECTO 02",
+    "label": "SEGURIDAD CIUDADANA · ALERTAS EN TIEMPO REAL",
+    "relationshipLabel": "Desarrollo realizado por G&M",
+    "title": "Alerta San Luis",
+    "summary": "Plataforma de alertas en tiempo real que conectó a los vecinos de San Luis con la central de seguridad ciudadana.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de Alerta San Luis; no es una captura del producto.",
+    "tags": [
+      "Seguridad ciudadana",
+      "Alertas en tiempo real",
+      "Geolocalización"
+    ],
+    "problem": "La central necesitaba recibir, ubicar y atender alertas ciudadanas dentro de los límites del distrito.",
+    "solution": "G&M desarrolló una app para ciudadanos y una aplicación web para la central municipal, con alertas, ubicación y seguimiento de la operadora en tiempo real.",
+    "scope": [
+      "App ciudadana para emitir alertas",
+      "Aplicación web para que la central monitoree alertas en tiempo real",
+      "WebSockets, mapa de Google Maps y coordenadas almacenadas en base de datos",
+      "Límite geográfico para restringir alertas al distrito de San Luis",
+      "Aviso sonoro con datos de la alerta y comunicación de la operadora con quien la emitió"
+    ],
+    "technologies": [
+      "WebSockets",
+      "Google Maps API",
+      "Base de datos"
+    ],
+    "results": [
+      "El sistema registró aproximadamente entre 500 y 1.000 alertas durante sus dos primeros meses.",
+      "La central pudo consultar ubicación y datos de la alerta al recibirla."
+    ],
+    "en": {
+      "number": "PROJECT 02",
+      "label": "CITIZEN SAFETY · REAL-TIME ALERTS",
+      "relationshipLabel": "Developed by G&M",
+      "title": "Alerta San Luis",
+      "summary": "A real-time alert platform connecting San Luis residents with the citizen security center.",
+      "imageAlt": "Illustrative placeholder for Alerta San Luis; not a product screenshot.",
+      "problem": "The center needed to receive, locate, and handle citizen alerts within the district boundaries.",
+      "solution": "G&M developed a citizen app and a web application for the municipal center, with real-time alerts, location, and operator follow-up.",
+      "scope": [
+        "Citizen app for sending alerts",
+        "Web application for the center to monitor alerts in real time",
+        "WebSockets, Google Maps, and coordinates stored in a database",
+        "Geographic boundary restricting alerts to the San Luis district",
+        "Audible alert with event data and operator communication with the sender"
+      ],
+      "technologies": [
+        "WebSockets",
+        "Google Maps API",
+        "Database"
+      ],
+      "results": [
+        "The system recorded approximately 500–1,000 alerts in its first two months.",
+        "The center could review an alert's location and details upon receipt."
+      ],
+      "tags": [
+        "Citizen security",
+        "Real-time alerts",
+        "Geolocation"
+      ]
+    }
+  },
+  {
+    "slug": "yasta",
+    "displayGroup": "featured",
+    "number": "PROYECTO 03",
+    "label": "COMERCIO MINORISTA · GESTIÓN DE BODEGAS",
+    "relationshipLabel": "Desarrollo realizado por G&M",
+    "title": "YASTA",
+    "summary": "Sistema para pequeñas tiendas y bodegas del Perú, con gestión comercial, facturación electrónica y herramientas de delivery.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de YASTA; no es una captura del producto.",
+    "tags": [
+      "Bodegas",
+      "Ventas",
+      "Facturación electrónica"
+    ],
+    "problem": "Las pequeñas tiendas necesitaban reunir en un mismo sistema sus ventas, productos, clientes, facturación y reparto.",
+    "solution": "G&M desarrolló los módulos de operación de YASTA y una aplicación para delivery, incorporando comunicación en tiempo real y pagos digitales.",
+    "scope": [
+      "Gestión de usuarios, productos y clientes",
+      "Ventas, suscripciones e impulso o promoción de productos",
+      "Facturación y firma electrónica con SUNAT",
+      "Comunicación en tiempo real mediante WebSockets",
+      "Aplicación para delivery y pagos con Mercado Pago y Culqi"
+    ],
+    "technologies": [
+      "SUNAT",
+      "WebSockets",
+      "Mercado Pago",
+      "Culqi"
+    ],
+    "results": [
+      "El sistema reunió funciones de ventas, facturación, promoción y reparto para pequeñas tiendas."
+    ],
+    "en": {
+      "number": "PROJECT 03",
+      "label": "SMALL RETAIL · CORNER STORE MANAGEMENT",
+      "relationshipLabel": "Developed by G&M",
+      "title": "YASTA",
+      "summary": "A system for small Peruvian shops and corner stores, with business management, electronic invoicing, and delivery tools.",
+      "imageAlt": "Illustrative placeholder for YASTA; not a product screenshot.",
+      "problem": "Small shops needed to bring sales, products, customers, invoicing, and deliveries into one system.",
+      "solution": "G&M developed YASTA's operational modules and a delivery app, adding real-time communication and digital payments.",
+      "scope": [
+        "User, product, and customer management",
+        "Sales, subscriptions, and product promotion",
+        "Electronic invoicing and signing with SUNAT",
+        "Real-time communication through WebSockets",
+        "Delivery app and payments through Mercado Pago and Culqi"
+      ],
+      "technologies": [
+        "SUNAT",
+        "WebSockets",
+        "Mercado Pago",
+        "Culqi"
+      ],
+      "results": [
+        "The system brought sales, invoicing, promotion, and delivery functions together for small shops."
+      ],
+      "tags": [
+        "Corner stores",
+        "Sales",
+        "Electronic invoicing"
+      ]
+    }
+  },
+  {
+    "slug": "medicalroma",
+    "displayGroup": "featured",
+    "number": "PROYECTO 04",
+    "label": "SALUD · GESTIÓN DE CENTRO MÉDICO",
+    "relationshipLabel": "Desarrollo realizado por G&M",
+    "title": "MedicalRoma",
+    "summary": "Sistema para digitalizar procesos administrativos y clínicos de un centro médico, desde ventas y personal hasta recetas y tratamientos.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de MedicalRoma; no es una captura del producto.",
+    "tags": [
+      "Centro médico",
+      "Operación clínica",
+      "Gestión administrativa"
+    ],
+    "problem": "El centro médico buscaba digitalizar sus procesos de administración, operación, atención y seguimiento clínico.",
+    "solution": "G&M desarrolló el backend, la base de datos, la comunicación en tiempo real y la facturación para integrar los flujos del centro.",
+    "scope": [
+      "Análisis, ventas y administración",
+      "Recursos humanos, control de empleados, horarios y pagos",
+      "Gestión de clientes y facturación",
+      "Recetas médicas y tratamientos",
+      "Comunicación en tiempo real mediante WebSockets"
+    ],
+    "technologies": [
+      "WebSockets",
+      "Base de datos",
+      "Facturación"
+    ],
+    "results": [
+      "El alcance descrito integró procesos administrativos y flujos vinculados con la atención clínica."
+    ],
+    "en": {
+      "number": "PROJECT 04",
+      "label": "HEALTHCARE · MEDICAL CENTER OPERATIONS",
+      "relationshipLabel": "Developed by G&M",
+      "title": "MedicalRoma",
+      "summary": "A system for digitizing a medical center's administrative and clinical processes, from sales and staff to prescriptions and treatments.",
+      "imageAlt": "Illustrative placeholder for MedicalRoma; not a product screenshot.",
+      "problem": "The medical center wanted to digitize its administrative, operational, care, and clinical follow-up processes.",
+      "solution": "G&M developed the backend, database, real-time communication, and invoicing to connect the center's workflows.",
+      "scope": [
+        "Analytics, sales, and administration",
+        "Human resources, employee tracking, schedules, and payments",
+        "Customer management and invoicing",
+        "Prescriptions and treatments",
+        "Real-time communication through WebSockets"
+      ],
+      "technologies": [
+        "WebSockets",
+        "Database",
+        "Invoicing"
+      ],
+      "results": [
+        "The described scope connected administrative processes with workflows related to clinical care."
+      ],
+      "tags": [
+        "Medical center",
+        "Clinical operations",
+        "Administrative management"
+      ]
+    }
+  },
+  {
+    "slug": "sector-aeronautica",
+    "displayGroup": "featured",
+    "number": "PROYECTO 05",
+    "label": "E-LEARNING · FORMACIÓN AERONÁUTICA",
+    "relationshipLabel": "Desarrollo realizado por G&M",
+    "title": "Sector Aeronáutica",
+    "summary": "Plataforma e-learning con cursos y rutas de aprendizaje, salas con Zoom, pagos, facturación y paneles por rol.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de Sector Aeronáutica; no es una captura del producto.",
+    "tags": [
+      "E-learning",
+      "Rutas de aprendizaje",
+      "Aeronáutica"
+    ],
+    "problem": "La formación necesitaba un entorno digital para organizar cursos, sílabos, evaluaciones, pagos y participación de estudiantes y docentes.",
+    "solution": "G&M desarrolló los flujos de aprendizaje y operación para administradores, profesores y estudiantes.",
+    "scope": [
+      "Autenticación, roles y compra de cursos o rutas de aprendizaje",
+      "Creación de cursos, rutas de aprendizaje y sílabos",
+      "Salas con Zoom y comunicación en tiempo real",
+      "Pagos con PayPal y Mercado Pago, además de facturación",
+      "Paneles de notas para administración, profesores y estudiantes"
+    ],
+    "technologies": [
+      "Zoom",
+      "PayPal",
+      "Mercado Pago"
+    ],
+    "results": [
+      "La plataforma reunió compra, cursado y evaluación de cursos en un entorno e-learning."
+    ],
+    "en": {
+      "number": "PROJECT 05",
+      "label": "E-LEARNING · AVIATION TRAINING",
+      "relationshipLabel": "Developed by G&M",
+      "title": "Sector Aeronáutica",
+      "summary": "An e-learning platform with courses and learning paths, Zoom rooms, payments, invoicing, and role-based dashboards.",
+      "imageAlt": "Illustrative placeholder for Sector Aeronáutica; not a product screenshot.",
+      "problem": "Training needed a digital environment to organize courses, syllabi, assessments, payments, and participation by students and teachers.",
+      "solution": "G&M developed the learning and operational workflows for administrators, teachers, and students.",
+      "scope": [
+        "Authentication, roles, and course or learning-path purchases",
+        "Course, learning-path, and syllabus creation",
+        "Zoom rooms and real-time communication",
+        "PayPal and Mercado Pago payments, plus invoicing",
+        "Grade dashboards for administrators, teachers, and students"
+      ],
+      "technologies": [
+        "Zoom",
+        "PayPal",
+        "Mercado Pago"
+      ],
+      "results": [
+        "The platform brought course purchase, participation, and assessment together in an e-learning environment."
+      ],
+      "tags": [
+        "E-learning",
+        "Learning paths",
+        "Aviation"
+      ]
+    }
+  },
+  {
+    "slug": "facturer",
+    "displayGroup": "featured",
+    "number": "PROYECTO 06",
+    "label": "FACTURACIÓN ELECTRÓNICA · PERÚ Y BOLIVIA",
+    "relationshipLabel": "Desarrollo realizado por G&M",
+    "title": "FACTURER",
+    "summary": "Solución de facturación electrónica para Perú y Bolivia, desarrollada y certificada como una base reutilizable para futuras integraciones.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de FACTURER; no es una captura del producto.",
+    "tags": [
+      "Facturación electrónica",
+      "Perú",
+      "Bolivia"
+    ],
+    "problem": "La emisión electrónica requiere construir comprobantes y superar las pruebas de certificación de cada entidad antes de habilitar el servicio.",
+    "solution": "G&M construyó el frontend, backend, dashboard, endpoints y generación de XML, y realizó las pruebas para la aprobación de facturación electrónica.",
+    "scope": [
+      "Dashboard y endpoints para la operación de facturación",
+      "Construcción de XML para comprobantes electrónicos",
+      "Pruebas de certificación para Perú y Bolivia",
+      "Desarrollo como componente separado para facilitar integraciones futuras"
+    ],
+    "technologies": [
+      "XML",
+      "Facturación electrónica",
+      "Certificación"
+    ],
+    "results": [
+      "El componente se construyó de forma separada para facilitar su reutilización en futuras integraciones."
+    ],
+    "en": {
+      "number": "PROJECT 06",
+      "label": "E-INVOICING · PERU AND BOLIVIA",
+      "relationshipLabel": "Developed by G&M",
+      "title": "FACTURER",
+      "summary": "An electronic invoicing solution for Peru and Bolivia, built and certified as a reusable foundation for future integrations.",
+      "imageAlt": "Illustrative placeholder for FACTURER; not a product screenshot.",
+      "problem": "Electronic invoicing requires building documents and passing each authority's certification tests before enabling the service.",
+      "solution": "G&M built the frontend, backend, dashboard, endpoints, and XML generation, and ran the tests for electronic-invoicing approval.",
+      "scope": [
+        "Dashboard and endpoints for invoicing operations",
+        "XML generation for electronic receipts",
+        "Certification tests for Peru and Bolivia",
+        "Separate component design to facilitate future integrations"
+      ],
+      "technologies": [
+        "XML",
+        "Electronic invoicing",
+        "Certification"
+      ],
+      "results": [
+        "The component was built separately to make reuse in future integrations easier."
+      ],
+      "tags": [
+        "Electronic invoicing",
+        "Peru",
+        "Bolivia"
+      ]
+    }
+  },
+  {
+    "slug": "resistire",
+    "displayGroup": "more",
+    "number": "PROYECTO 07",
+    "label": "EVOLUCIÓN DE ALERTA SAN LUIS · MAYOR COBERTURA",
+    "relationshipLabel": "Derivado de Alerta San Luis",
+    "title": "Resistiré",
+    "summary": "Propuesta derivada de Alerta San Luis para llevar el enfoque de alertas a territorios más amplios.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de Resistiré; no es una captura del producto.",
+    "tags": [
+      "Alertas",
+      "Evolución de plataforma",
+      "Cobertura territorial"
+    ],
+    "problem": "La solución original estaba delimitada a San Luis y se buscaba adaptar el enfoque a un área geográfica mayor.",
+    "solution": "Resistiré tomó como punto de partida la experiencia de Alerta San Luis y exploró una cobertura territorial más extensa.",
+    "scope": [
+      "Evolución conceptual del flujo de alertas de Alerta San Luis",
+      "Consideración de una cobertura para zonas más amplias",
+      "Relación explícita con el proyecto de origen"
+    ],
+    "technologies": [],
+    "results": [
+      "El alcance planteado amplía la cobertura potencial; no se presenta como un despliegue nacional confirmado."
+    ],
+    "en": {
+      "number": "PROJECT 07",
+      "label": "ALERTA SAN LUIS EVOLUTION · WIDER COVERAGE",
+      "relationshipLabel": "Derived from Alerta San Luis",
+      "title": "Resistiré",
+      "summary": "A proposal derived from Alerta San Luis to extend the alert approach to broader territories.",
+      "imageAlt": "Illustrative placeholder for Resistiré; not a product screenshot.",
+      "problem": "The original solution was bounded to San Luis, and the goal was to adapt the approach to a larger geographic area.",
+      "solution": "Resistiré used the Alerta San Luis experience as a starting point and explored broader territorial coverage.",
+      "scope": [
+        "Conceptual evolution of Alerta San Luis alert workflows",
+        "Consideration of coverage for wider areas",
+        "Explicit relationship to the source project"
+      ],
+      "technologies": [],
+      "results": [
+        "The proposed scope broadens potential coverage; it is not presented as a confirmed nationwide deployment."
+      ],
+      "tags": [
+        "Alerts",
+        "Platform evolution",
+        "Territorial coverage"
+      ]
+    }
+  },
+  {
+    "slug": "el-tunantero",
+    "displayGroup": "more",
+    "number": "PROYECTO 08",
+    "label": "EVOLUCIÓN DE ALERTA SAN LUIS · ÁREA LOCAL",
+    "relationshipLabel": "Derivado de Alerta San Luis",
+    "title": "El Tunantero",
+    "summary": "Solución derivada de Alerta San Luis, pensada para operar en un área definida, como un distrito.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de El Tunantero; no es una captura del producto.",
+    "tags": [
+      "Alertas",
+      "Evolución de plataforma",
+      "Área local"
+    ],
+    "problem": "Se buscaba adaptar el enfoque de alertas ciudadanas a una zona específica en lugar de una cobertura más amplia.",
+    "solution": "El Tunantero retomó el concepto de Alerta San Luis para un área delimitada, como San Luis.",
+    "scope": [
+      "Adaptación del enfoque de alertas a un territorio definido",
+      "Relación con el flujo y experiencia de Alerta San Luis",
+      "Alcance local diferenciado de Resistiré"
+    ],
+    "technologies": [],
+    "results": [
+      "El concepto se enfocó en una zona determinada y se presenta como derivado de Alerta San Luis."
+    ],
+    "en": {
+      "number": "PROJECT 08",
+      "label": "ALERTA SAN LUIS EVOLUTION · LOCAL AREA",
+      "relationshipLabel": "Derived from Alerta San Luis",
+      "title": "El Tunantero",
+      "summary": "A solution derived from Alerta San Luis, designed for a defined area such as a district.",
+      "imageAlt": "Illustrative placeholder for El Tunantero; not a product screenshot.",
+      "problem": "The alert approach needed to be adapted to a specific zone rather than broader geographic coverage.",
+      "solution": "El Tunantero reused the Alerta San Luis concept for a delimited area such as San Luis.",
+      "scope": [
+        "Adapting the alert approach to a defined territory",
+        "Relationship to Alerta San Luis workflows and experience",
+        "Local scope distinct from Resistiré"
+      ],
+      "technologies": [],
+      "results": [
+        "The concept focused on a specific area and is presented as derived from Alerta San Luis."
+      ],
+      "tags": [
+        "Alerts",
+        "Platform evolution",
+        "Local area"
+      ]
+    }
+  },
+  {
+    "slug": "tynda-rewards-dashboard",
+    "displayGroup": "more",
+    "number": "PROYECTO 09",
+    "label": "DASHBOARD ADMINISTRATIVO · RECOMPENSAS",
+    "relationshipLabel": "Desarrollo realizado por G&M",
+    "title": "Dashboard de recompensas de Tynda",
+    "summary": "Panel disponible para administradores, con backend y dashboard para crear recompensas ligadas a condiciones de la aplicación base.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de Dashboard de recompensas de Tynda; no es una captura del producto.",
+    "tags": [
+      "Tynda",
+      "Panel administrativo",
+      "Recompensas"
+    ],
+    "problem": "Los administradores necesitaban configurar las recompensas que se activan cuando los usuarios completan casos específicos en la app principal.",
+    "solution": "G&M desarrolló el backend y el dashboard administrativo para definir y gestionar esas recompensas.",
+    "scope": [
+      "Acceso al panel para administradores",
+      "Creación y gestión de recompensas",
+      "Configuración de condiciones originadas en la aplicación base"
+    ],
+    "technologies": [],
+    "results": [
+      "El panel permite a administradores configurar recompensas para condiciones específicas de la app base."
+    ],
+    "en": {
+      "number": "PROJECT 09",
+      "label": "ADMIN DASHBOARD · REWARDS",
+      "relationshipLabel": "Developed by G&M",
+      "title": "Tynda Rewards Dashboard",
+      "summary": "An administrator-only panel with backend and dashboard tools to create rewards tied to conditions in the base app.",
+      "imageAlt": "Illustrative placeholder for Tynda Rewards Dashboard; not a product screenshot.",
+      "problem": "Administrators needed to configure rewards activated when users completed specific cases in the main app.",
+      "solution": "G&M developed the backend and admin dashboard to define and manage those rewards.",
+      "scope": [
+        "Administrator-only panel access",
+        "Reward creation and management",
+        "Configuration of conditions originating in the base app"
+      ],
+      "technologies": [],
+      "results": [
+        "The panel lets administrators configure rewards for specific base-app conditions."
+      ],
+      "tags": [
+        "Tynda",
+        "Admin dashboard",
+        "Rewards"
+      ]
+    }
+  },
+  {
+    "slug": "vacdom",
+    "displayGroup": "more",
+    "number": "PROYECTO 10",
+    "label": "SALUD · VACUNACIÓN Y DELIVERY",
+    "relationshipLabel": "Desarrollo realizado por G&M",
+    "title": "Vacdom",
+    "summary": "Plataforma para la venta de vacunas y medicinas, citas virtuales y trazabilidad del delivery y de la aplicación de vacunas.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de Vacdom; no es una captura del producto.",
+    "tags": [
+      "Salud",
+      "Vacunas",
+      "Citas virtuales",
+      "Delivery"
+    ],
+    "problem": "La clínica buscaba reunir la venta de productos de salud con sus servicios de atención virtual, entrega y vacunación.",
+    "solution": "G&M desarrolló procesos para ofrecer vacunas, medicinas y citas virtuales, además de seguimiento de entregas y aplicación de vacunas.",
+    "scope": [
+      "Venta de vacunas y medicinas",
+      "Citas virtuales con médicos",
+      "Trazabilidad de usuarios y entregas",
+      "Seguimiento de la aplicación de vacunas",
+      "Integración de PayPal, billetera virtual y otros medios de pago"
+    ],
+    "technologies": [
+      "PayPal",
+      "Billetera virtual"
+    ],
+    "results": [
+      "El alcance conectó venta de productos, citas virtuales y trazabilidad de delivery y vacunación."
+    ],
+    "en": {
+      "number": "PROJECT 10",
+      "label": "HEALTHCARE · VACCINATION AND DELIVERY",
+      "relationshipLabel": "Developed by G&M",
+      "title": "Vacdom",
+      "summary": "A platform for vaccine and medicine sales, virtual appointments, and delivery and vaccination tracking.",
+      "imageAlt": "Illustrative placeholder for Vacdom; not a product screenshot.",
+      "problem": "The clinic wanted to connect health-product sales with virtual care, delivery, and vaccination services.",
+      "solution": "G&M developed workflows for offering vaccines, medicines, and virtual appointments, along with delivery and vaccination tracking.",
+      "scope": [
+        "Vaccine and medicine sales",
+        "Virtual appointments with doctors",
+        "User and delivery tracking",
+        "Vaccination follow-up",
+        "PayPal, virtual wallet, and other payment methods"
+      ],
+      "technologies": [
+        "PayPal",
+        "Virtual wallet"
+      ],
+      "results": [
+        "The scope connected product sales, virtual appointments, and delivery and vaccination tracking."
+      ],
+      "tags": [
+        "Healthcare",
+        "Vaccines",
+        "Virtual appointments",
+        "Delivery"
+      ]
+    }
+  },
+  {
+    "slug": "verbarrator",
+    "displayGroup": "more",
+    "number": "PROYECTO 11",
+    "label": "EDTECH · APRENDIZAJE DE ESPAÑOL",
+    "relationshipLabel": "Desarrollo realizado por G&M",
+    "title": "Verbarrator",
+    "summary": "Experiencia de aprendizaje de español para personas angloparlantes, con práctica de verbos, evaluaciones y rutas por suscripción.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de Verbarrator; no es una captura del producto.",
+    "tags": [
+      "EdTech",
+      "Aprendizaje de idiomas",
+      "IA"
+    ],
+    "problem": "Las personas que hablan inglés necesitaban una forma guiada de practicar español y avanzar a su ritmo.",
+    "solution": "G&M desarrolló backend, base de datos y prompts controlados para acompañar conversaciones de práctica y rutas de aprendizaje con IA.",
+    "scope": [
+      "Práctica sobre pronunciación y escritura de verbos",
+      "Pruebas y exámenes para avanzar al siguiente verbo",
+      "Rutas de aprendizaje asociadas a suscripciones con RevenueCat",
+      "Prompts definidos para reducir alucinaciones y guiar la interacción",
+      "Liderazgo de un equipo de seis personas"
+    ],
+    "technologies": [
+      "RevenueCat",
+      "IA conversacional"
+    ],
+    "results": [
+      "El flujo de aprendizaje habilitó el avance al siguiente verbo después de completar actividades y evaluaciones."
+    ],
+    "en": {
+      "number": "PROJECT 11",
+      "label": "EDTECH · SPANISH LEARNING",
+      "relationshipLabel": "Developed by G&M",
+      "title": "Verbarrator",
+      "summary": "A Spanish-learning experience for English speakers, with verb practice, assessments, and subscription-based learning paths.",
+      "imageAlt": "Illustrative placeholder for Verbarrator; not a product screenshot.",
+      "problem": "English speakers needed a guided way to practice Spanish and progress at their own pace.",
+      "solution": "G&M developed the backend, database, and controlled prompts to support AI practice conversations and learning paths.",
+      "scope": [
+        "Practice with verb pronunciation and spelling",
+        "Tests and exams before advancing to the next verb",
+        "Subscription learning paths using RevenueCat",
+        "Defined prompts to reduce hallucinations and guide interaction",
+        "Leadership of a six-person team"
+      ],
+      "technologies": [
+        "RevenueCat",
+        "Conversational AI"
+      ],
+      "results": [
+        "The learning flow enabled progression to the next verb after activities and assessments were completed."
+      ],
+      "tags": [
+        "EdTech",
+        "Language learning",
+        "AI"
+      ]
+    }
+  },
+  {
+    "slug": "qualus",
+    "displayGroup": "collaborations",
+    "number": "PROYECTO 12",
+    "label": "COLABORACIÓN · SHOPIFY Y FACTURACIÓN",
+    "relationshipLabel": "Colaboración sobre plataforma existente",
+    "title": "Qualus",
+    "summary": "Trabajo de mantenimiento y evolución de Qualus: optimización, integración con Shopify, facturación automática y pagos con VisaNet.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de Qualus; no es una captura del producto.",
+    "tags": [
+      "Shopify",
+      "Integración",
+      "Mantenimiento"
+    ],
+    "problem": "La plataforma tenía mejoras pendientes, errores y consultas lentas; además, las ventas de Shopify requerían integrarse al sistema para automatizar su facturación.",
+    "solution": "G&M corrigió errores y optimizó consultas y cargas, integró la sincronización de ventas de Shopify con la facturación automática y participó en la integración de suscripciones y pagos con VisaNet.",
+    "scope": [
+      "Mantenimiento, resolución de bugs y optimización de consultas y páginas",
+      "Sincronización de ventas entre Qualus y Shopify",
+      "Emisión automática de comprobantes para ventas sincronizadas",
+      "Integración de suscripciones y pagos con VisaNet",
+      "Trabajo con QA y comunicación con clientes para explicar la integración"
+    ],
+    "technologies": [
+      "Shopify",
+      "VisaNet",
+      "QA"
+    ],
+    "results": [
+      "Las ventas de Shopify pudieron sincronizarse con Qualus para emitir comprobantes automáticamente."
+    ],
+    "en": {
+      "number": "PROJECT 12",
+      "label": "COLLABORATION · SHOPIFY AND INVOICING",
+      "relationshipLabel": "Contribution to an existing platform",
+      "title": "Qualus",
+      "summary": "Maintenance and evolution work on Qualus: optimization, Shopify integration, automated invoicing, and VisaNet payments.",
+      "imageAlt": "Illustrative placeholder for Qualus; not a product screenshot.",
+      "problem": "The platform had pending improvements, bugs, and slow queries; Shopify sales also needed to flow into the system for automatic invoicing.",
+      "solution": "G&M fixed bugs and optimized queries and page loads, integrated Shopify sales synchronization with automatic invoicing, and contributed to VisaNet subscription and payment integration.",
+      "scope": [
+        "Maintenance, bug fixes, and query and page-load optimization",
+        "Sales synchronization between Qualus and Shopify",
+        "Automatic receipt issuance for synchronized sales",
+        "VisaNet subscription and payment integration",
+        "Collaboration with QA and customer communication about the integration"
+      ],
+      "technologies": [
+        "Shopify",
+        "VisaNet",
+        "QA"
+      ],
+      "results": [
+        "Shopify sales could be synchronized with Qualus for automatic receipt issuance."
+      ],
+      "tags": [
+        "Shopify",
+        "Integration",
+        "Maintenance"
+      ]
+    }
+  },
+  {
+    "slug": "fie-micro-app",
+    "displayGroup": "collaborations",
+    "number": "PROYECTO 13",
+    "label": "COLABORACIÓN · EVALUACIÓN CREDITICIA",
+    "relationshipLabel": "Participación de G&M en una solución existente",
+    "title": "FIE Micro App",
+    "summary": "Micro app para apoyar el proceso de evaluación crediticia del Banco FIE y facilitar a evaluadores la consulta de resultados.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de FIE Micro App; no es una captura del producto.",
+    "tags": [
+      "Banco FIE",
+      "Micro app",
+      "Evaluación crediticia"
+    ],
+    "problem": "Los evaluadores necesitaban revisar con mayor facilidad los resultados de la evaluación crediticia para decidir sobre las solicitudes de crédito.",
+    "solution": "G&M participó en una micro app enfocada en presentar los resultados de evaluación para el análisis de los evaluadores.",
+    "scope": [
+      "Presentación de resultados de evaluación crediticia",
+      "Apoyo a la revisión de solicitudes por parte de evaluadores",
+      "Participación acotada a la micro app dentro de una solución existente"
+    ],
+    "technologies": [],
+    "results": [
+      "La micro app acercó los resultados de evaluación al flujo de revisión de los evaluadores."
+    ],
+    "en": {
+      "number": "PROJECT 13",
+      "label": "COLLABORATION · CREDIT ASSESSMENT",
+      "relationshipLabel": "G&M contribution to an existing solution",
+      "title": "FIE Micro App",
+      "summary": "A micro app supporting Banco FIE's credit-assessment process and helping evaluators review results.",
+      "imageAlt": "Illustrative placeholder for FIE Micro App; not a product screenshot.",
+      "problem": "Evaluators needed easier access to credit-assessment results to decide on credit applications.",
+      "solution": "G&M contributed to a micro app focused on presenting assessment results for evaluator review.",
+      "scope": [
+        "Presentation of credit-assessment results",
+        "Support for evaluators reviewing applications",
+        "Contribution scoped to the micro app within an existing solution"
+      ],
+      "technologies": [],
+      "results": [
+        "The micro app brought assessment results into the evaluators' review workflow."
+      ],
+      "tags": [
+        "Banco FIE",
+        "Micro app",
+        "Credit assessment"
+      ]
+    }
+  },
+  {
+    "slug": "myngly",
+    "displayGroup": "collaborations",
+    "number": "PROYECTO 14",
+    "label": "COLABORACIÓN · OPTIMIZACIÓN Y NOTIFICACIONES",
+    "relationshipLabel": "Colaboración sobre plataforma existente",
+    "title": "Myngly",
+    "summary": "Mantenimiento y optimización de Myngly, con una integración reutilizable de SMS y notificaciones mediante Twilio y tareas programadas.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de Myngly; no es una captura del producto.",
+    "tags": [
+      "Mantenimiento",
+      "Twilio",
+      "Automatización"
+    ],
+    "problem": "La plataforma requería optimizar endpoints y consultas, resolver errores y facilitar una comunicación constante con sus usuarios.",
+    "solution": "G&M optimizó endpoints y consultas, resolvió bugs y construyó integraciones reutilizables de notificaciones y SMS, junto con automatizaciones programadas.",
+    "scope": [
+      "Optimización de endpoints y consultas",
+      "Resolución de errores y coordinación con clientes",
+      "Notificaciones y SMS mediante Twilio",
+      "Tareas programadas para automatizar envíos"
+    ],
+    "technologies": [
+      "Twilio",
+      "SMS",
+      "Tareas programadas"
+    ],
+    "results": [
+      "La integración de Twilio podía reutilizarse para enviar notificaciones y SMS según eventos o tareas programadas."
+    ],
+    "en": {
+      "number": "PROJECT 14",
+      "label": "COLLABORATION · OPTIMIZATION AND NOTIFICATIONS",
+      "relationshipLabel": "Contribution to an existing platform",
+      "title": "Myngly",
+      "summary": "Maintenance and optimization work on Myngly, including reusable Twilio notifications and SMS integrations and scheduled tasks.",
+      "imageAlt": "Illustrative placeholder for Myngly; not a product screenshot.",
+      "problem": "The platform needed endpoint and query optimization, bug fixes, and more consistent communication with users.",
+      "solution": "G&M optimized endpoints and queries, fixed bugs, and built reusable notification and SMS integrations along with scheduled automation.",
+      "scope": [
+        "Endpoint and query optimization",
+        "Bug fixes and customer coordination",
+        "Twilio notifications and SMS",
+        "Scheduled tasks to automate sends"
+      ],
+      "technologies": [
+        "Twilio",
+        "SMS",
+        "Scheduled tasks"
+      ],
+      "results": [
+        "The Twilio integration could be reused for notifications and SMS triggered by events or scheduled tasks."
+      ],
+      "tags": [
+        "Maintenance",
+        "Twilio",
+        "Automation"
+      ]
+    }
+  },
+  {
+    "slug": "helios",
+    "displayGroup": "collaborations",
+    "number": "PROYECTO 15",
+    "label": "COLABORACIÓN · DESARROLLO DE PRODUCTO E IA",
+    "relationshipLabel": "Colaboración sobre plataforma existente",
+    "title": "Helios",
+    "summary": "Participación en QA, refinamiento de historias, frontend, backend y base de datos, además de análisis de sentimiento sobre comentarios de clientes.",
+    "image": "/images/projects/portfolio-placeholder.svg",
+    "imageAlt": "Ilustración referencial de Helios; no es una captura del producto.",
+    "tags": [
+      "QA",
+      "Análisis de sentimiento",
+      "Desarrollo asistido por IA"
+    ],
+    "problem": "El trabajo del producto requería coordinación entre QA y desarrollo, y una forma de analizar comentarios de clientes sobre productos o servicios.",
+    "solution": "G&M colaboró en frontend, backend, base de datos y refinamiento de historias, e implementó tareas de análisis de sentimiento con apoyo de herramientas de IA.",
+    "scope": [
+      "Trabajo conjunto con QA y refinamiento de historias de usuario",
+      "Desarrollo frontend, backend y base de datos",
+      "Análisis de sentimiento en comentarios de clientes",
+      "Desarrollo asistido por Devin y Claude"
+    ],
+    "technologies": [
+      "Devin",
+      "Claude",
+      "Análisis de sentimiento"
+    ],
+    "results": [
+      "La colaboración incluyó análisis de sentimiento sobre comentarios y trabajo en distintas capas del producto."
+    ],
+    "en": {
+      "number": "PROJECT 15",
+      "label": "COLLABORATION · PRODUCT DEVELOPMENT AND AI",
+      "relationshipLabel": "Contribution to an existing platform",
+      "title": "Helios",
+      "summary": "QA, story refinement, frontend, backend, and database contributions, plus sentiment analysis of customer comments.",
+      "imageAlt": "Illustrative placeholder for Helios; not a product screenshot.",
+      "problem": "Product work needed coordination between QA and development, along with a way to analyze customer comments about company products or services.",
+      "solution": "G&M contributed to frontend, backend, database, and story refinement, and implemented sentiment-analysis tasks with AI tools.",
+      "scope": [
+        "Collaboration with QA and user-story refinement",
+        "Frontend, backend, and database development",
+        "Sentiment analysis of customer comments",
+        "AI-assisted development with Devin and Claude"
+      ],
+      "technologies": [
+        "Devin",
+        "Claude",
+        "Sentiment analysis"
+      ],
+      "results": [
+        "The collaboration included sentiment analysis of comments and work across product layers."
+      ],
+      "tags": [
+        "QA",
+        "Sentiment analysis",
+        "AI-assisted development"
+      ]
+    }
+  },
+  {
+    "slug": "deteccion-amenazas-red",
+    "displayGroup": "solutions",
+    "number": "PROYECTO 16",
+    "label": "SEGURIDAD DE RED · MODELO RANDOM FOREST",
+    "relationshipLabel": "Muestra de capacidades técnicas de G&M",
+    "title": "Detección de amenazas de red",
     "summary": "Aplicación para clasificar registros de tráfico de red en tiempo real como normales o sospechosos mediante un pipeline Random Forest.",
     "image": "/images/projects/deteccion-amenazas-red.jpg",
-    "imageAlt": "Consola SOC con mapa de amenazas, tráfico de red y cola de triaje de alertas",
+    "imageAlt": "Representación ilustrativa de una consola de detección de amenazas de red.",
     "tags": [
-      "Python",
+      "Python 3",
       "Flask",
-      "scikit-learn",
-      "SQLite"
+      "scikit-learn (Random Forest)",
+      "SQLite",
+      "HTML / CSS"
     ],
-    "problem": "El equipo de operaciones recibía miles de registros diarios de tráfico sin priorización automática, generando revisiones manuales lentas y alertas tardías.",
-    "solution": "Se implementó un pipeline de preprocesamiento y clasificación con Random Forest expuesto mediante una interfaz web liviana para auditar eventos y puntajes de confianza.",
+    "problem": "Los registros de tráfico de red necesitan una clasificación que permita distinguir patrones normales de actividad sospechosa.",
+    "solution": "Un pipeline con Random Forest clasifica registros de tráfico en tiempo real como normales o sospechosos.",
     "scope": [
-      "Ingesta y limpieza de logs históricos de tráfico de red",
-      "Entrenamiento y validación del modelo de clasificación binaria",
-      "Panel web de inspección con historial persistente en SQLite"
+      "Procesamiento de registros de tráfico de red",
+      "Clasificación en tiempo real",
+      "Salida normal o sospechosa mediante Random Forest"
     ],
     "technologies": [
       "Python 3",
@@ -30,24 +918,21 @@
       "HTML / CSS"
     ],
     "results": [
-      "Reducción del tiempo de triaje inicial de registros sospechosos de horas a segundos",
-      "Trazabilidad completa de cada lote evaluado con nivel de confianza",
-      "Despliegue liviano ejecutable en infraestructura interna sin GPU"
+      "Ejemplo técnico de clasificación de tráfico de red; no se atribuye a un cliente ni a una implementación comercial."
     ],
     "en": {
-      "number": "PROJECT 01",
-      "label": "CYBERSECURITY & AI",
-      "client": "Authorized demo case",
-      "authorizedLabel": "Published with authorization",
-      "title": "NETWORK THREAT DETECTION",
-      "summary": "Application that classifies network traffic records in real time as normal or suspicious using a Random Forest pipeline.",
-      "imageAlt": "SOC console with threat map, network traffic and alert triage queue",
-      "problem": "The operations team received thousands of daily traffic records without automated prioritization, causing slow manual reviews and delayed alerts.",
-      "solution": "Implemented a preprocessing and Random Forest classification pipeline exposed through a lightweight web interface to audit events and confidence scores.",
+      "number": "PROJECT 16",
+      "label": "NETWORK SECURITY · RANDOM FOREST MODEL",
+      "relationshipLabel": "G&M technical capability example",
+      "title": "Network Threat Detection",
+      "summary": "An application that classifies network traffic records in real time as normal or suspicious using a Random Forest pipeline.",
+      "imageAlt": "Illustrative concept of a network threat-detection console.",
+      "problem": "Network traffic records need to be classified to distinguish normal patterns from suspicious activity.",
+      "solution": "A Random Forest pipeline classifies traffic records in real time as normal or suspicious.",
       "scope": [
-        "Ingestion and cleaning of historical network traffic logs",
-        "Training and validation of the binary classification model",
-        "Web inspection dashboard with persistent SQLite history"
+        "Processing of network traffic records",
+        "Real-time classification",
+        "Normal or suspicious output using Random Forest"
       ],
       "technologies": [
         "Python 3",
@@ -57,9 +942,14 @@
         "HTML / CSS"
       ],
       "results": [
-        "Reduced initial triage time for suspicious records from hours to seconds",
-        "Full traceability for every evaluated batch with confidence scores",
-        "Lightweight deployment runnable on internal infrastructure without GPU"
+        "A technical example of network traffic classification, not attributed to a client or commercial implementation."
+      ],
+      "tags": [
+        "Python 3",
+        "Flask",
+        "scikit-learn (Random Forest)",
+        "SQLite",
+        "HTML / CSS"
       ],
       "flow": [
         {
@@ -107,46 +997,47 @@
       },
       {
         "x": 50.8,
-        "y": 63.0,
+        "y": 63,
         "w": 23.1,
-        "h": 34.0
+        "h": 34
       },
       {
-        "x": 75.0,
+        "x": 75,
         "y": 16.5,
-        "w": 23.0,
+        "w": 23,
         "h": 43.5
       },
       {
-        "x": 14.0,
-        "y": 63.0,
+        "x": 14,
+        "y": 63,
         "w": 35.5,
-        "h": 34.0
+        "h": 34
       }
     ]
   },
   {
-    "slug": "control-asistencia-inteligente",
-    "number": "PROYECTO 02",
-    "label": "VISIÓN POR COMPUTADORA",
-    "client": "Caso demostrativo autorizado",
-    "authorizedLabel": "Publicado con autorización",
-    "title": "SISTEMA DE ASISTENCIA INTELIGENTE",
+    "slug": "sistema-asistencia-inteligente",
+    "displayGroup": "solutions",
+    "number": "PROYECTO 17",
+    "label": "ASISTENCIA · FASTAPI Y MÉTRICAS EN VIVO",
+    "relationshipLabel": "Muestra de capacidades técnicas de G&M",
+    "title": "Sistema de asistencia inteligente",
     "summary": "Plataforma FastAPI para registro facial, marcación automática de asistencia y tablero mensual de métricas en vivo.",
     "image": "/images/projects/control-asistencia-inteligente.jpg",
-    "imageAlt": "Asistente de IA con chat operativo, fuentes RAG y registro de ejecución",
+    "imageAlt": "Representación ilustrativa de un sistema de asistencia inteligente.",
     "tags": [
-      "Python",
+      "Python 3",
       "FastAPI",
       "OpenCV",
+      "NumPy & Pandas",
       "PostgreSQL"
     ],
-    "problem": "La toma de asistencia manual en sedes presenciales generaba demoras al ingreso, errores de carga y consolidación tardía de reportes mensuales.",
-    "solution": "Se desarrolló un servicio FastAPI integrado con OpenCV y NumPy para registro de perfiles, validación biométrica rápida y exportación automática de resúmenes mensuales.",
+    "problem": "El registro de asistencia puede requerir una experiencia automatizada y métricas mensuales disponibles en tiempo real.",
+    "solution": "Una plataforma FastAPI reúne el registro facial, la marcación automática y un tablero mensual de métricas en vivo.",
     "scope": [
-      "Flujo guiado de alta y actualización de perfiles",
-      "API asíncrona de reconocimiento y registro con marca temporal",
-      "Tablero mensual con filtros por sede y exportación CSV"
+      "Registro facial",
+      "Marcación automática de asistencia",
+      "Tablero mensual de métricas en vivo"
     ],
     "technologies": [
       "Python 3",
@@ -156,24 +1047,21 @@
       "PostgreSQL"
     ],
     "results": [
-      "Marcación promedio por persona por debajo de 2 segundos",
-      "Eliminación de carga manual de planillas mensuales",
-      "Base relacional auditada en PostgreSQL con respaldo diario"
+      "Ejemplo de plataforma de asistencia y métricas; no se atribuye a un cliente ni a una implementación comercial."
     ],
     "en": {
-      "number": "PROJECT 02",
-      "label": "COMPUTER VISION",
-      "client": "Authorized demo case",
-      "authorizedLabel": "Published with authorization",
-      "title": "SMART ATTENDANCE SYSTEM",
-      "summary": "FastAPI platform for facial registration, automated attendance check-in, and a live monthly metrics dashboard.",
-      "imageAlt": "AI assistant with operations chat, RAG sources and execution log",
-      "problem": "Manual attendance tracking at on-site locations caused entry delays, data-entry errors, and late monthly reporting.",
-      "solution": "Built a FastAPI service integrated with OpenCV and NumPy for profile registration, fast biometric validation, and automated monthly summary exports.",
+      "number": "PROJECT 17",
+      "label": "ATTENDANCE · FASTAPI AND LIVE METRICS",
+      "relationshipLabel": "G&M technical capability example",
+      "title": "Intelligent Attendance System",
+      "summary": "A FastAPI platform for facial registration, automatic attendance check-in, and a live monthly metrics dashboard.",
+      "imageAlt": "Illustrative concept of an intelligent attendance system.",
+      "problem": "Attendance tracking can benefit from an automated experience and monthly metrics available in real time.",
+      "solution": "A FastAPI platform brings together facial registration, automated check-in, and a live monthly metrics dashboard.",
       "scope": [
-        "Guided profile registration and update workflow",
-        "Asynchronous recognition and timestamped check-in API",
-        "Monthly dashboard with location filters and CSV export"
+        "Facial registration",
+        "Automatic attendance check-in",
+        "Live monthly metrics dashboard"
       ],
       "technologies": [
         "Python 3",
@@ -183,9 +1071,14 @@
         "PostgreSQL"
       ],
       "results": [
-        "Average check-in time under 2 seconds per person",
-        "Eliminated manual monthly spreadsheet entry",
-        "Audited PostgreSQL relational database with daily backups"
+        "An attendance and metrics platform example, not attributed to a client or commercial implementation."
+      ],
+      "tags": [
+        "Python 3",
+        "FastAPI",
+        "OpenCV",
+        "NumPy & Pandas",
+        "PostgreSQL"
       ],
       "flow": [
         {
@@ -226,10 +1119,10 @@
     ],
     "focus": [
       {
-        "x": 19.0,
-        "y": 85.0,
-        "w": 47.0,
-        "h": 7.0
+        "x": 19,
+        "y": 85,
+        "w": 47,
+        "h": 7
       },
       {
         "x": 20.8,
@@ -247,32 +1140,33 @@
         "x": 67.9,
         "y": 17.9,
         "w": 30.5,
-        "h": 40.0
+        "h": 40
       }
     ]
   },
   {
     "slug": "motor-recomendacion-catalogo",
-    "number": "PROYECTO 03",
-    "label": "DESCUBRIMIENTO & API",
-    "client": "Caso demostrativo autorizado",
-    "authorizedLabel": "Publicado con autorización",
-    "title": "MOTOR DE RECOMENDACIÓN DE CATÁLOGO",
-    "summary": "Experiencia web liviana que combina catálogo navegable, recomendación por similitud de texto y API serverless.",
+    "displayGroup": "solutions",
+    "number": "PROYECTO 18",
+    "label": "CATÁLOGO · SIMILITUD DE TEXTO",
+    "relationshipLabel": "Muestra de capacidades técnicas de G&M",
+    "title": "Motor de recomendación de catálogo",
+    "summary": "Experiencia web liviana que combina un catálogo navegable, recomendaciones por similitud de texto y una API serverless.",
     "image": "/images/projects/pos-facturacion.jpg",
-    "imageAlt": "Punto de venta con catálogo de productos, carrito y emisión de comprobantes",
+    "imageAlt": "Representación ilustrativa de un catálogo digital con herramientas de venta.",
     "tags": [
-      "Python",
+      "Python 3",
       "Flask",
       "Pandas",
-      "scikit-learn"
+      "scikit-learn (TF-IDF)",
+      "API REST"
     ],
-    "problem": "Los usuarios abandonaban la búsqueda cuando no conocían el título exacto, desaprovechando gran parte del catálogo disponible.",
-    "solution": "Se construyó un motor de similitud coseno sobre descripciones y géneros con vectorización TF-IDF servido desde una API rápida y caché de respuestas.",
+    "problem": "Un catálogo digital puede facilitar la exploración de productos y sugerir opciones relacionadas con lo que describe el usuario.",
+    "solution": "La experiencia combina un catálogo navegable con recomendaciones basadas en similitud de texto y una API serverless.",
     "scope": [
-      "Indexación textual y matriz de similitud sobre metadatos del catálogo",
-      "Endpoints JSON optimizados para respuestas rápidas",
-      "Interfaz de búsqueda instantánea y fichas relacionadas"
+      "Catálogo web liviano y navegable",
+      "Recomendación por similitud de texto",
+      "API serverless"
     ],
     "technologies": [
       "Python 3",
@@ -282,24 +1176,21 @@
       "API REST"
     ],
     "results": [
-      "Respuestas de recomendación por debajo de 120 ms en catálogo de prueba",
-      "Arquitectura sin estado lista para despliegue serverless",
-      "Aumento de navegación cruzada entre ítems relacionados"
+      "Ejemplo de recomendación y búsqueda dentro de catálogo; no se atribuye a un cliente ni a una implementación comercial."
     ],
     "en": {
-      "number": "PROJECT 03",
-      "label": "DISCOVERY & API",
-      "client": "Authorized demo case",
-      "authorizedLabel": "Published with authorization",
-      "title": "CATALOG RECOMMENDATION ENGINE",
-      "summary": "Lightweight web experience combining a browsable catalog, text-similarity recommendations, and a serverless API.",
-      "imageAlt": "Point-of-sale screen with product catalog, cart and receipt issuing",
-      "problem": "Users abandoned search when they did not know the exact title, leaving most of the catalog undiscovered.",
-      "solution": "Built a cosine-similarity engine over descriptions and genres using TF-IDF vectorization served via a fast cached API.",
+      "number": "PROJECT 18",
+      "label": "CATALOG · TEXT SIMILARITY",
+      "relationshipLabel": "G&M technical capability example",
+      "title": "Catalog Recommendation Engine",
+      "summary": "A lightweight web experience combining a browsable catalog, text-similarity recommendations, and a serverless API.",
+      "imageAlt": "Illustrative concept of a digital catalog with sales tools.",
+      "problem": "A digital catalog can make products easier to explore and suggest options related to a user's description.",
+      "solution": "The experience combines a browsable catalog with recommendations based on text similarity and a serverless API.",
       "scope": [
-        "Text indexing and similarity matrix over catalog metadata",
-        "JSON endpoints tuned for low-latency responses",
-        "Instant search UI and related item cards"
+        "Lightweight, browsable web catalog",
+        "Text-similarity recommendations",
+        "Serverless API"
       ],
       "technologies": [
         "Python 3",
@@ -309,9 +1200,14 @@
         "REST API"
       ],
       "results": [
-        "Recommendation responses under 120 ms on test catalog",
-        "Stateless architecture ready for serverless deployment",
-        "Increased cross-browsing across related items"
+        "A catalog search and recommendation example, not attributed to a client or commercial implementation."
+      ],
+      "tags": [
+        "Python 3",
+        "Flask",
+        "Pandas",
+        "scikit-learn (TF-IDF)",
+        "REST API"
       ],
       "flow": [
         {
@@ -353,52 +1249,52 @@
     "focus": [
       {
         "x": 2.5,
-        "y": 28.0,
-        "w": 60.0,
-        "h": 5.0
+        "y": 28,
+        "w": 60,
+        "h": 5
       },
       {
         "x": 2.5,
         "y": 38.4,
-        "w": 60.0,
-        "h": 52.0
+        "w": 60,
+        "h": 52
       },
       {
         "x": 2.5,
         "y": 38.8,
         "w": 19.5,
-        "h": 16.0
+        "h": 16
       },
       {
         "x": 65.6,
-        "y": 21.0,
-        "w": 33.0,
-        "h": 34.0
+        "y": 21,
+        "w": 33,
+        "h": 34
       }
     ]
   },
   {
     "slug": "portal-gestion-operativa",
-    "number": "PROYECTO 04",
-    "label": "GESTIÓN INTERNA",
-    "client": "Caso demostrativo autorizado",
-    "authorizedLabel": "Publicado con autorización",
-    "title": "PORTAL DE GESTIÓN OPERATIVA",
+    "displayGroup": "solutions",
+    "number": "PROYECTO 19",
+    "label": "OPERACIONES · ÓRDENES Y TÉCNICOS",
+    "relationshipLabel": "Muestra de capacidades técnicas de G&M",
+    "title": "Portal de gestión operativa",
     "summary": "Sistema web centralizado para seguimiento de órdenes de servicio, asignación de técnicos y control de estados en tiempo real.",
     "image": "/images/projects/portal-gestion-operativa.jpg",
-    "imageAlt": "Portal operativo con despachos activos, cola de turnos Kanban y mapa en vivo",
+    "imageAlt": "Representación ilustrativa de un portal de gestión operativa.",
     "tags": [
       "TypeScript",
       "Node.js",
       "PostgreSQL",
-      "REST API"
+      "API REST"
     ],
-    "problem": "La coordinación de órdenes dependía de planillas compartidas y mensajería dispersa, dificultando el seguimiento de demoras y responsables.",
-    "solution": "Se implementó un portal unificado con tablero por estados, historial de auditoría y alertas automáticas por vencimiento.",
+    "problem": "El seguimiento operativo requiere visibilidad compartida sobre órdenes de servicio, asignaciones y cambios de estado.",
+    "solution": "Un sistema web centraliza órdenes, asignación de técnicos y actualización de estados en tiempo real.",
     "scope": [
-      "Modelado de flujo operativo y permisos por rol",
-      "API de órdenes, adjuntos y bitácora de cambios",
-      "Panel de métricas diarias y exportación de reportes"
+      "Seguimiento centralizado de órdenes de servicio",
+      "Asignación de técnicos",
+      "Control de estados en tiempo real"
     ],
     "technologies": [
       "TypeScript",
@@ -407,24 +1303,21 @@
       "API REST"
     ],
     "results": [
-      "Visibilidad completa del estado de cada orden sin consultar planillas paralelas",
-      "Reducción de tiempos de cierre administrativo semanal",
-      "Trazabilidad histórica por cliente y técnico asignado"
+      "Ejemplo de gestión operativa centralizada; no se atribuye a un cliente ni a una implementación comercial."
     ],
     "en": {
-      "number": "PROJECT 04",
-      "label": "OPERATIONS PORTAL",
-      "client": "Authorized demo case",
-      "authorizedLabel": "Published with authorization",
-      "title": "OPERATIONS MANAGEMENT PORTAL",
-      "summary": "Centralized web system for tracking service orders, assigning technicians, and monitoring status in real time.",
-      "imageAlt": "Operations portal with active dispatches, Kanban queue and live map",
-      "problem": "Order coordination relied on shared spreadsheets and scattered chats, making delays and ownership hard to track.",
-      "solution": "Implemented a unified portal with status boards, audit trails, and automated due-date alerts.",
+      "number": "PROJECT 19",
+      "label": "OPERATIONS · SERVICE ORDERS AND TECHNICIANS",
+      "relationshipLabel": "G&M technical capability example",
+      "title": "Operations Management Portal",
+      "summary": "A centralized web system for service-order tracking, technician assignment, and real-time status control.",
+      "imageAlt": "Illustrative concept of an operations management portal.",
+      "problem": "Operational follow-up needs shared visibility into service orders, assignments, and status changes.",
+      "solution": "A web system centralizes orders, technician assignment, and real-time status updates.",
       "scope": [
-        "Operational workflow modeling and role-based permissions",
-        "Orders, attachments, and change-log API",
-        "Daily metrics dashboard and report exports"
+        "Centralized service-order tracking",
+        "Technician assignment",
+        "Real-time status control"
       ],
       "technologies": [
         "TypeScript",
@@ -433,9 +1326,13 @@
         "REST API"
       ],
       "results": [
-        "Full order status visibility without parallel spreadsheets",
-        "Reduced weekly administrative closing time",
-        "Historical traceability by client and assigned technician"
+        "A centralized operations example, not attributed to a client or commercial implementation."
+      ],
+      "tags": [
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "REST API"
       ],
       "flow": [
         {
@@ -477,52 +1374,52 @@
     "focus": [
       {
         "x": 15.3,
-        "y": 39.0,
+        "y": 39,
         "w": 12.3,
-        "h": 51.0
+        "h": 51
       },
       {
         "x": 28.3,
-        "y": 39.0,
+        "y": 39,
         "w": 12.5,
-        "h": 51.0
+        "h": 51
       },
       {
         "x": 35.4,
-        "y": 13.0,
-        "w": 20.0,
-        "h": 17.0
+        "y": 13,
+        "w": 20,
+        "h": 17
       },
       {
-        "x": 78.0,
-        "y": 78.0,
+        "x": 78,
+        "y": 78,
         "w": 19.5,
-        "h": 14.0
+        "h": 14
       }
     ]
   },
   {
-    "slug": "integracion-facturacion-erp",
-    "number": "PROYECTO 05",
-    "label": "INTEGRACIÓN & API",
-    "client": "Caso demostrativo autorizado",
-    "authorizedLabel": "Publicado con autorización",
-    "title": "INTEGRACIÓN ERP Y FACTURACIÓN",
+    "slug": "integracion-erp-facturacion",
+    "displayGroup": "solutions",
+    "number": "PROYECTO 20",
+    "label": "INTEGRACIÓN · ERP Y COMPROBANTES",
+    "relationshipLabel": "Muestra de capacidades técnicas de G&M",
+    "title": "Integración ERP y facturación",
     "summary": "Servicio de sincronización automática entre tienda web, ERP contable y emisión de comprobantes electrónicos.",
     "image": "/images/projects/facturacion-sunat.jpg",
-    "imageAlt": "Dashboard de facturación electrónica con comprobantes, estado SUNAT y reportes",
+    "imageAlt": "Representación ilustrativa de un tablero de facturación electrónica.",
     "tags": [
-      "Python",
+      "Python 3",
       "FastAPI",
       "Webhooks",
       "SQLite"
     ],
-    "problem": "Cada venta requería carga manual duplicada en el sistema contable, generando diferencias de stock y demoras en facturación.",
-    "solution": "Se desarrolló un middleware con cola de reintentos idempotente que valida pedidos, actualiza inventario y registra comprobantes.",
+    "problem": "La información de pedidos y ventas puede quedar distribuida entre la tienda, el sistema contable y la facturación.",
+    "solution": "Un servicio de integración sincroniza automáticamente la tienda web con el ERP contable y la emisión de comprobantes electrónicos.",
     "scope": [
-      "Conectores bidireccionales mediante webhooks y API REST",
-      "Cola de reintentos y registro de errores recuperables",
-      "Conciliación diaria automática con resumen por correo"
+      "Sincronización entre tienda web y ERP contable",
+      "Integración del flujo de facturación electrónica",
+      "Automatización del intercambio de datos"
     ],
     "technologies": [
       "Python 3",
@@ -531,24 +1428,21 @@
       "SQLite"
     ],
     "results": [
-      "Eliminación de doble carga manual entre ventas y contabilidad",
-      "Sincronización de stock en menos de 30 segundos por operación",
-      "Registro auditable ante caídas temporales de servicios externos"
+      "Ejemplo de sincronización e integración de facturación; no se atribuye a un cliente ni a una implementación comercial."
     ],
     "en": {
-      "number": "PROJECT 05",
-      "label": "INTEGRATION & API",
-      "client": "Authorized demo case",
-      "authorizedLabel": "Published with authorization",
-      "title": "ERP & INVOICING INTEGRATION",
-      "summary": "Automated synchronization service between online store, accounting ERP, and electronic invoicing.",
-      "imageAlt": "Electronic invoicing dashboard with receipts, SUNAT status and reports",
-      "problem": "Every sale required duplicate manual entry into the accounting system, causing stock mismatches and invoicing delays.",
-      "solution": "Built a middleware with an idempotent retry queue that validates orders, updates inventory, and registers invoices.",
+      "number": "PROJECT 20",
+      "label": "INTEGRATION · ERP AND INVOICING",
+      "relationshipLabel": "G&M technical capability example",
+      "title": "ERP and Invoicing Integration",
+      "summary": "An automated synchronization service between an online store, accounting ERP, and electronic receipt issuance.",
+      "imageAlt": "Illustrative concept of an electronic invoicing dashboard.",
+      "problem": "Order and sales information can be split between an online store, an accounting system, and invoicing.",
+      "solution": "An integration service automatically synchronizes the online store with the accounting ERP and electronic receipt issuance.",
       "scope": [
-        "Bidirectional connectors via webhooks and REST API",
-        "Retry queue and recoverable error logging",
-        "Automated daily reconciliation with email summary"
+        "Synchronization between online store and accounting ERP",
+        "Electronic invoicing workflow integration",
+        "Automated data exchange"
       ],
       "technologies": [
         "Python 3",
@@ -557,9 +1451,13 @@
         "SQLite"
       ],
       "results": [
-        "Eliminated duplicate manual entry between sales and accounting",
-        "Inventory sync in under 30 seconds per transaction",
-        "Auditable log during temporary third-party outages"
+        "An invoicing synchronization example, not attributed to a client or commercial implementation."
+      ],
+      "tags": [
+        "Python 3",
+        "FastAPI",
+        "Webhooks",
+        "SQLite"
       ],
       "flow": [
         {
@@ -601,52 +1499,52 @@
     "focus": [
       {
         "x": 77.8,
-        "y": 37.0,
+        "y": 37,
         "w": 21.8,
-        "h": 24.0
+        "h": 24
       },
       {
         "x": 77.8,
-        "y": 63.0,
+        "y": 63,
         "w": 21.8,
-        "h": 17.0
+        "h": 17
       },
       {
         "x": 17.3,
-        "y": 37.0,
+        "y": 37,
         "w": 57.8,
         "h": 59.6
       },
       {
         "x": 77.8,
-        "y": 82.0,
+        "y": 82,
         "w": 21.8,
-        "h": 13.0
+        "h": 13
       }
     ]
   },
   {
     "slug": "tablero-indicadores-comerciales",
-    "number": "PROYECTO 06",
-    "label": "ANALÍTICA & DATOS",
-    "client": "Caso demostrativo autorizado",
-    "authorizedLabel": "Publicado con autorización",
-    "title": "TABLERO DE INDICADORES COMERCIALES",
+    "displayGroup": "solutions",
+    "number": "PROYECTO 21",
+    "label": "ANALÍTICA · INDICADORES COMERCIALES",
+    "relationshipLabel": "Muestra de capacidades técnicas de G&M",
+    "title": "Tablero de indicadores comerciales",
     "summary": "Consolidación automatizada de fuentes de venta y costos en un tablero ejecutivo liviano y consultable desde cualquier dispositivo.",
     "image": "/images/projects/tablero-indicadores-comerciales.jpg",
-    "imageAlt": "Tablero de indicadores comerciales con tendencia de ingresos, embudo y retención",
+    "imageAlt": "Representación ilustrativa de un tablero de indicadores comerciales.",
     "tags": [
-      "Python",
+      "Python 3",
       "Pandas",
       "PostgreSQL",
       "Astro"
     ],
-    "problem": "La gerencia tardaba días en consolidar reportes de distintas sucursales para evaluar márgenes y rotación.",
-    "solution": "Se automatizó la extracción nocturna de datos y se publicó un tablero web rápido con filtros por período, línea y sucursal.",
+    "problem": "Los datos de ventas y costos pueden estar en distintas fuentes y ser difíciles de consultar en una vista ejecutiva.",
+    "solution": "Un proceso automatizado consolida fuentes de venta y costos en un tablero ejecutivo liviano y accesible desde cualquier dispositivo.",
     "scope": [
-      "Pipeline ETL de limpieza y normalización de planillas y bases",
-      "Cálculo estandarizado de KPIs comerciales y márgenes",
-      "Interfaz web liviana con exportación directa a CSV"
+      "Consolidación automatizada de datos de ventas y costos",
+      "Tablero ejecutivo liviano",
+      "Consulta desde distintos dispositivos"
     ],
     "technologies": [
       "Python 3",
@@ -655,24 +1553,21 @@
       "Astro"
     ],
     "results": [
-      "Disponibilidad diaria de indicadores a primera hora sin armado manual",
-      "Criterio único de cálculo compartido entre administración y gerencia",
-      "Carga inicial instantánea incluso en conexiones móviles"
+      "Ejemplo de consolidación comercial multidispositivo; no se atribuye a un cliente ni a una implementación comercial."
     ],
     "en": {
-      "number": "PROJECT 06",
-      "label": "ANALYTICS & DATA",
-      "client": "Authorized demo case",
-      "authorizedLabel": "Published with authorization",
-      "title": "COMMERCIAL KPI DASHBOARD",
-      "summary": "Automated consolidation of sales and cost sources into a lightweight executive dashboard accessible on any device.",
-      "imageAlt": "Sales KPI dashboard with revenue trend, conversion funnel and retention",
-      "problem": "Management spent days consolidating branch reports to evaluate margins and inventory turnover.",
-      "solution": "Automated nightly data extraction and published a fast web dashboard with filters by period, product line, and branch.",
+      "number": "PROJECT 21",
+      "label": "ANALYTICS · COMMERCIAL INDICATORS",
+      "relationshipLabel": "G&M technical capability example",
+      "title": "Commercial Indicators Dashboard",
+      "summary": "Automated consolidation of sales and cost sources into a lightweight executive dashboard accessible from any device.",
+      "imageAlt": "Illustrative concept of a commercial indicators dashboard.",
+      "problem": "Sales and cost data can be spread across sources and difficult to review in one executive view.",
+      "solution": "An automated process consolidates sales and cost sources into a lightweight executive dashboard accessible from any device.",
       "scope": [
-        "ETL pipeline for cleaning and normalizing spreadsheets and databases",
-        "Standardized calculation of commercial KPIs and margins",
-        "Lightweight web interface with direct CSV export"
+        "Automated consolidation of sales and cost data",
+        "Lightweight executive dashboard",
+        "Access from different devices"
       ],
       "technologies": [
         "Python 3",
@@ -681,9 +1576,13 @@
         "Astro"
       ],
       "results": [
-        "Daily KPI availability first thing in the morning without manual prep",
-        "Single calculation standard shared across finance and management",
-        "Instant initial load even on mobile connections"
+        "A cross-device commercial consolidation example, not attributed to a client or commercial implementation."
+      ],
+      "tags": [
+        "Python 3",
+        "Pandas",
+        "PostgreSQL",
+        "Astro"
       ],
       "flow": [
         {
@@ -725,9 +1624,9 @@
     "focus": [
       {
         "x": 33.4,
-        "y": 9.0,
-        "w": 56.0,
-        "h": 5.0
+        "y": 9,
+        "w": 56,
+        "h": 5
       },
       {
         "x": 1.6,
@@ -745,7 +1644,7 @@
         "x": 66.9,
         "y": 31.7,
         "w": 31.3,
-        "h": 38.0
+        "h": 38
       }
     ]
   }

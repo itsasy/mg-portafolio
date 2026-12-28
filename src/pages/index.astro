@@ -16,6 +16,11 @@ import {
 } from '../data/site';
 
 const T = DEFAULT_LOCALE;
+const PORTFOLIO_GROUPS = [
+  { id: 'featured', className: 'featured' },
+  { id: 'collaborations', className: 'compact' },
+  { id: 'solutions', className: 'compact' },
+] as const;
 ---
 
 <BaseLayout title={T.meta.title} description={T.meta.description}>
@@ -217,115 +222,85 @@ const T = DEFAULT_LOCALE;
         <h2 data-i18n="portfolio.heading">{T.portfolio.heading}</h2>
         <span class="section-number mono" data-i18n="portfolio.number">{T.portfolio.number}</span>
       </div>
+      <p class="portfolio-intro" data-i18n="portfolio.subtitle">{T.portfolio.subtitle}</p>
 
-      <div class="projects-grid">
-        {PROJECTS.slice(0, 3).map((project, idx) => (
-          <article class="project-card reveal" data-project-index={String(idx)} data-tilt>
-            <a
-              href={`/proyectos/${project.slug}`}
-              class="project-art"
-              aria-label={`Ver detalle de ${project.title}`}
+      <div class="portfolio-groups">
+        {PORTFOLIO_GROUPS.map((group) => (
+          <section class="portfolio-group" aria-labelledby={`portfolio-${group.id}-heading`}>
+            <h3
+              class="portfolio-group-heading"
+              id={`portfolio-${group.id}-heading`}
+              data-i18n={`portfolio.groups.${group.id}`}
             >
-              <span class="project-number mono">{project.number}</span>
-              <img
-                src={project.image}
-                alt={project.imageAlt}
-                class="project-preview-img"
-                width="800"
-                height="500"
-                loading="lazy"
-              />
-            </a>
-
-            <div class="project-body">
-              <p class="project-auth mono">{project.authorizedLabel}</p>
-              <h3>{project.title}</h3>
-              <p>{project.summary}</p>
-              <div class="tag-list">
-                {project.tags.map((tag) => (
-                  <span class="tag mono">{tag}</span>
-                ))}
-              </div>
-              <div class="project-links">
-                <a href={`/proyectos/${project.slug}`} class="project-link">
-                  <span data-i18n="portfolio.viewCase">{T.portfolio.viewCase}</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                </a>
-                <a
-                  href="#contacto"
-                  class="project-link mono"
-                  data-service-subject={`Proyecto similar: ${project.title}`}
-                >
-                  <span data-i18n="portfolio.consultSimilar">{T.portfolio.consultSimilar}</span>
-                </a>
-              </div>
+              {T.portfolio.groups[group.id]}
+            </h3>
+            {(group.id === 'solutions' || group.id === 'featured' ? [0, 1] : [0]).map((page) => (
+            <div
+              class={`projects-grid portfolio-grid portfolio-grid-${group.className}${page ? ' projects-grid-more' : ''}`}
+              id={page ? (group.id === 'featured' ? 'more-projects' : 'more-solutions') : undefined}
+              hidden={page === 1}
+            >
+              {PROJECTS.filter((project) => project.displayGroup === group.id || (group.id === 'featured' && project.displayGroup === 'more'))
+                .slice(group.id === 'featured' ? page * 6 : group.id === 'solutions' ? page * 3 : 0, group.id === 'featured' ? (page === 0 ? 6 : undefined) : group.id === 'solutions' ? (page + 1) * 3 : undefined).map((project) => (
+                <article class="project-card reveal" data-project-index={String(PROJECTS.indexOf(project))} data-tilt>
+                  <a
+                    href={`/proyectos/${project.slug}`}
+                    class="project-art"
+                    aria-label={`Ver detalle de ${project.title}`}
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      class="project-preview-img"
+                      width="800"
+                      height="500"
+                      loading="lazy"
+                    />
+                  </a>
+                  <div class="project-body">
+                    <p class="project-auth mono">{project.relationshipLabel}</p>
+                    <h4>{project.title}</h4>
+                    <p>{project.summary}</p>
+                    <div class="tag-list">
+                      {(group.id === 'solutions' ? project.technologies : project.tags).map((tag) => <span class="tag mono">{tag}</span>)}
+                    </div>
+                    <div class="project-links">
+                      <a href={`/proyectos/${project.slug}`} class="project-link">
+                        <span data-i18n="portfolio.viewCase">{T.portfolio.viewCase}</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                      </a>
+                      <a
+                        href="#contacto"
+                        class="project-link mono"
+                        data-service-subject={`Proyecto similar: ${project.title}`}
+                      >
+                        <span data-i18n="portfolio.consultSimilar">{T.portfolio.consultSimilar}</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
-          </article>
+            ))}
+            {group.id === 'featured' && PROJECTS.filter((project) => project.displayGroup === 'featured' || project.displayGroup === 'more').length > 6 && (
+              <div class="portfolio-more-wrap">
+                <button type="button" id="toggle-projects" class="portfolio-more-btn mono" aria-expanded="false" aria-controls="more-projects">
+                  <span>{T.portfolio.showMore}</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+            )}
+            {group.id === 'solutions' && PROJECTS.filter((project) => project.displayGroup === group.id).length > 3 && (
+              <div class="portfolio-more-wrap">
+                <button type="button" id="toggle-solutions" class="portfolio-more-btn mono" aria-expanded="false" aria-controls="more-solutions">
+                  <span>{T.portfolio.showMore} ({PROJECTS.filter((project) => project.displayGroup === group.id).length - 3})</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+            )}
+          </section>
         ))}
       </div>
-
-      {PROJECTS.length > 3 && (
-        <>
-          <div id="more-projects" class="projects-grid projects-grid-more" hidden>
-            {PROJECTS.slice(3).map((project, idx) => (
-              <article class="project-card reveal" data-project-index={String(idx + 3)} data-tilt>
-                <a
-                  href={`/proyectos/${project.slug}`}
-                  class="project-art"
-                  aria-label={`Ver detalle de ${project.title}`}
-                >
-                  <span class="project-number mono">{project.number}</span>
-                  <img
-                    src={project.image}
-                    alt={project.imageAlt}
-                    class="project-preview-img"
-                    width="800"
-                    height="500"
-                    loading="lazy"
-                  />
-                </a>
-
-                <div class="project-body">
-                  <p class="project-auth mono">{project.authorizedLabel}</p>
-                  <h3>{project.title}</h3>
-                  <p>{project.summary}</p>
-                  <div class="tag-list">
-                    {project.tags.map((tag) => (
-                      <span class="tag mono">{tag}</span>
-                    ))}
-                  </div>
-                  <div class="project-links">
-                    <a href={`/proyectos/${project.slug}`} class="project-link">
-                      <span data-i18n="portfolio.viewCase">{T.portfolio.viewCase}</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                    </a>
-                    <a
-                      href="#contacto"
-                      class="project-link mono"
-                      data-service-subject={`Proyecto similar: ${project.title}`}
-                    >
-                      <span data-i18n="portfolio.consultSimilar">{T.portfolio.consultSimilar}</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div class="portfolio-more-wrap">
-            <button
-              type="button"
-              id="toggle-projects-btn"
-              class="portfolio-more-btn mono"
-              aria-expanded="false"
-              aria-controls="more-projects"
-            >
-              <span>{T.portfolio.showMore} ({PROJECTS.length - 3})</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-          </div>
-        </>
-      )}
     </section>
 
     <!-- Banner Criterio -->
@@ -333,7 +308,7 @@ const T = DEFAULT_LOCALE;
       <div class="philosophy-layout reveal">
         <div class="philosophy-lead">
           <p class="philosophy-eyebrow mono" data-i18n="criterio.eyebrow">{PHILOSOPHY_DATA.eyebrow}</p>
-          <h2 data-i18n="criterio.quote" data-manifesto>{PHILOSOPHY_DATA.quote}</h2>
+          <h2 data-i18n="criterio.quote">{PHILOSOPHY_DATA.quote}</h2>
         </div>
 
         <div class="philosophy-panel">
@@ -387,9 +362,6 @@ const T = DEFAULT_LOCALE;
             </a>
 
             <div class="social-group">
-              <a href={COMPANY.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-              </a>
               <a href={COMPANY.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
               </a>
@@ -486,7 +458,7 @@ const T = DEFAULT_LOCALE;
             <span class="field-error mono" id="contact-message-error" role="alert"></span>
           </div>
 
-          <button type="submit" id="contact-submit-btn" class="button magnetic submit-btn">
+          <button type="submit" id="contact-submit-btn" class="button submit-btn">
             <span data-i18n="contact.form.submit">{T.contact.form.submit}</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </button>
@@ -497,57 +469,18 @@ const T = DEFAULT_LOCALE;
     </section>
   </main>
 
-  <script id="i18n-data" type="application/json" set:html={safeJson(LOCALES)} />
-  <script id="projects-i18n-data" type="application/json" set:html={safeJson(PROJECTS.map((p) => ({
-    slug: p.slug,
-    image: p.image,
-    focus: p.focus,
-    es: {
-      number: p.number,
-      label: p.label,
-      authorizedLabel: p.authorizedLabel,
-      title: p.title,
-      summary: p.summary,
-      imageAlt: p.imageAlt,
-      problem: p.problem,
-      solution: p.solution,
-      scope: p.scope,
-      technologies: p.technologies,
-      results: p.results,
-      client: p.client,
-      flow: p.flow,
-    },
-    en: {
-      number: p.en.number,
-      label: p.en.label,
-      authorizedLabel: p.en.authorizedLabel,
-      title: p.en.title,
-      summary: p.en.summary,
-      imageAlt: p.en.imageAlt,
-      problem: p.en.problem,
-      solution: p.en.solution,
-      scope: p.en.scope,
-      technologies: p.en.technologies,
-      results: p.en.results,
-      client: p.en.client,
-      flow: p.en.flow,
-    },
-  })))} />
-
   <dialog id="project-dialog" class="project-dialog" aria-labelledby="pd-title">
     <div class="pd-inner">
       <button type="button" class="pd-close mono" id="pd-close" aria-label={T.projectModal.close}>
         <span data-i18n="projectModal.close">{T.projectModal.close}</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg>
       </button>
-
       <p class="pd-number mono" id="pd-number"></p>
       <h2 class="pd-title" id="pd-title"></h2>
       <p class="pd-meta mono" id="pd-meta"></p>
       <p class="pd-summary" id="pd-summary"></p>
 
-      <section class="pd-process" aria-labelledby="pd-process-label">
-        <p class="pd-section-label mono" id="pd-process-label" data-i18n="projectModal.flow">{T.projectModal.flow}</p>
+      <section class="pd-process" id="pd-process" hidden>
         <div class="pd-stage">
           <img class="pd-shot" id="pd-shot" alt="" width="1344" height="756" />
           <div class="pd-spot" id="pd-spot" aria-hidden="true"><span class="pd-cursor"></span></div>
@@ -555,6 +488,9 @@ const T = DEFAULT_LOCALE;
         <ol class="pd-steps" id="pd-steps"></ol>
         <p class="pd-caption" id="pd-caption" aria-live="polite"></p>
       </section>
+      <div class="pd-stage" id="pd-static-stage">
+        <img class="pd-shot" id="pd-static-shot" alt="" width="1344" height="756" />
+      </div>
 
       <div class="pd-grid">
         <section class="pd-block">
@@ -575,9 +511,9 @@ const T = DEFAULT_LOCALE;
         </section>
       </div>
 
-      <section class="pd-block">
+      <section class="pd-block" id="pd-technologies-section">
         <h3 class="mono" data-i18n="projectModal.technologies">{T.projectModal.technologies}</h3>
-        <div class="pd-tags" id="pd-tags"></div>
+        <div class="pd-tags" id="pd-technologies"></div>
       </section>
 
       <div class="pd-actions">
@@ -587,6 +523,43 @@ const T = DEFAULT_LOCALE;
       </div>
     </div>
   </dialog>
+
+  <script id="i18n-data" type="application/json" set:html={safeJson(LOCALES)} />
+  <script id="projects-i18n-data" type="application/json" set:html={safeJson(PROJECTS.map((p) => ({
+    slug: p.slug,
+    image: p.image,
+    focus: 'focus' in p ? p.focus : [],
+    es: {
+      number: p.number,
+      label: p.label,
+      relationshipLabel: p.relationshipLabel,
+      title: p.title,
+      summary: p.summary,
+      imageAlt: p.imageAlt,
+      problem: p.problem,
+      solution: p.solution,
+      scope: p.scope,
+      technologies: p.technologies,
+      results: p.results,
+      tags: p.displayGroup === 'solutions' ? p.technologies : p.tags,
+      flow: 'flow' in p ? p.flow : [],
+    },
+    en: {
+      number: p.en.number,
+      label: p.en.label,
+      relationshipLabel: p.en.relationshipLabel,
+      title: p.en.title,
+      summary: p.en.summary,
+      imageAlt: p.en.imageAlt,
+      problem: p.en.problem,
+      solution: p.en.solution,
+      scope: p.en.scope,
+      technologies: p.en.technologies,
+      results: p.en.results,
+      tags: p.displayGroup === 'solutions' ? p.en.technologies : p.en.tags,
+      flow: 'flow' in p.en ? p.en.flow : [],
+    },
+  })))} />
 
   <script>
     function setupHomeInteractions() {
@@ -669,46 +642,218 @@ const T = DEFAULT_LOCALE;
           menuBtn.textContent = isOpen ? dict.nav.close : dict.nav.menu;
         }
 
+        for (const name of ['projects', 'solutions']) {
+          const button = document.getElementById(`toggle-${name}`);
+          const remainder = document.getElementById(`more-${name}`);
+          const label = button?.querySelector('span');
+          if (button && remainder && label) {
+            const expanded = button.getAttribute('aria-expanded') === 'true';
+            label.textContent = expanded ? dict.portfolio.showLess : name === 'projects' ? dict.portfolio.showMore : `${dict.portfolio.showMore} (${remainder.querySelectorAll('.project-card').length})`;
+          }
+        }
+
         // Translate portfolio project cards
         document.querySelectorAll<HTMLElement>('.project-card[data-project-index]').forEach((card) => {
           const idx = Number(card.dataset.projectIndex);
           const item = PROJECTS_I18N[idx]?.[code === 'en' ? 'en' : 'es'];
           if (!item) return;
           const artLink = card.querySelector<HTMLAnchorElement>('.project-art');
-          const numEl = card.querySelector('.project-number');
           const authEl = card.querySelector('.project-auth');
-          const titleEl = card.querySelector('.project-body h3');
+          const titleEl = card.querySelector('.project-body h4');
           const summaryEl = card.querySelector('.project-body > p:not(.project-auth)');
           const imgEl = card.querySelector<HTMLImageElement>('.project-preview-img');
+          const tagList = card.querySelector('.tag-list');
           const similarLink = card.querySelector<HTMLAnchorElement>('[data-service-subject]');
           if (artLink) artLink.setAttribute('aria-label', `${dict.nav.viewDetailPrefix} ${item.title}`);
-          if (numEl) numEl.textContent = item.number;
-          if (authEl) authEl.textContent = item.authorizedLabel;
+          if (authEl) authEl.textContent = item.relationshipLabel;
           if (titleEl) titleEl.textContent = item.title;
           if (summaryEl) summaryEl.textContent = item.summary;
           if (imgEl) imgEl.alt = item.imageAlt;
+          if (tagList) {
+            tagList.replaceChildren(...item.tags.map((tag: string) => {
+              const span = document.createElement('span');
+              span.className = 'tag mono';
+              span.textContent = tag;
+              return span;
+            }));
+          }
           if (similarLink) similarLink.dataset.serviceSubject = `${code === 'en' ? 'Similar project' : 'Proyecto similar'}: ${item.title}`;
         });
 
-        // Sync toggle projects button text
-        const toggleBtn = document.getElementById('toggle-projects-btn');
-        const moreProjects = document.getElementById('more-projects');
-        if (toggleBtn && moreProjects) {
-          const extraCount = moreProjects.querySelectorAll('.project-card').length;
-          const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-          const span = toggleBtn.querySelector('span');
-          if (span) {
-            span.textContent = isExpanded
-              ? dict.portfolio.showLess
-              : `${dict.portfolio.showMore} (${extraCount})`;
-          }
-        }
-
-        if (langSelect) langSelect.value = code;
-        window.dispatchEvent(new CustomEvent('mg:locale-changed'));
       };
 
       applyLocale(activeLocale);
+
+      const projectDialog = document.getElementById('project-dialog') as HTMLDialogElement | null;
+      let processTimer: number | undefined;
+      const stopProcess = () => {
+        window.clearInterval(processTimer);
+        processTimer = undefined;
+      };
+      const renderProjectSteps = (
+        steps: { label: string; detail: string }[],
+        focus: { x: number; y: number; w: number; h: number }[]
+      ) => {
+        stopProcess();
+        const list = document.getElementById('pd-steps');
+        const spot = document.getElementById('pd-spot');
+        const caption = document.getElementById('pd-caption');
+        if (!list || !spot || !caption) return;
+        let active = 0;
+        const activate = (index: number) => {
+          active = index;
+          const area = focus[index];
+          list.querySelectorAll<HTMLButtonElement>('.pd-step').forEach((button, i) => {
+            button.classList.toggle('is-active', i === index);
+            button.setAttribute('aria-pressed', String(i === index));
+          });
+          list.querySelectorAll<HTMLElement>('.pd-track').forEach((track, i) => {
+            track.classList.remove('is-run');
+            if (i === index - 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              void track.offsetWidth;
+              track.classList.add('is-run');
+            }
+          });
+          spot.classList.add('is-on');
+          Object.assign(spot.style, {
+            left: `${area.x}%`, top: `${area.y}%`, width: `${area.w}%`, height: `${area.h}%`
+          });
+          caption.textContent = `${steps[index].label}: ${steps[index].detail}`;
+        };
+        list.replaceChildren(...steps.map((step, index) => {
+          const item = document.createElement('li');
+          item.className = 'pd-step-item';
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'pd-step';
+          const number = document.createElement('span');
+          number.className = 'pd-step-num mono';
+          number.textContent = String(index + 1).padStart(2, '0');
+          const label = document.createElement('b');
+          label.className = 'pd-step-label';
+          label.textContent = step.label;
+          button.append(number, label);
+          button.addEventListener('click', () => {
+            stopProcess();
+            activate(index);
+            if (steps.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              processTimer = window.setInterval(() => activate((active + 1) % steps.length), 2600);
+            }
+          });
+          item.append(button);
+          if (index < steps.length - 1) {
+            const track = document.createElement('span');
+            track.className = 'pd-track';
+            track.setAttribute('aria-hidden', 'true');
+            const run = document.createElement('span');
+            run.className = 'pd-run';
+            track.append(run);
+            item.append(track);
+          }
+          return item;
+        }));
+        activate(0);
+        if (steps.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          processTimer = window.setInterval(() => activate((active + 1) % steps.length), 2600);
+        }
+        list.onfocusin = stopProcess;
+      };
+      const setDialogText = (id: string, value: string | undefined) => {
+        const element = document.getElementById(id);
+        if (!element) return;
+        element.textContent = value || '';
+        element.parentElement?.toggleAttribute('hidden', !value);
+      };
+      const setDialogList = (id: string, values: string[] | undefined) => {
+        const list = document.getElementById(id);
+        if (!list) return;
+        const items = Array.isArray(values) ? values : [];
+        list.replaceChildren(...items.map((value) => {
+          const item = document.createElement('li');
+          item.textContent = value;
+          return item;
+        }));
+        list.parentElement?.toggleAttribute('hidden', items.length === 0);
+      };
+      const openProjectDialog = (index: number) => {
+        const record = PROJECTS_I18N[index];
+        const item = record?.[activeLocale === 'en' ? 'en' : 'es'];
+        if (!projectDialog || !record || !item) return;
+
+        const steps: { label: string; detail: string }[] = Array.isArray(item.flow) ? item.flow : [];
+        const focus: { x: number; y: number; w: number; h: number }[] = Array.isArray(record.focus) ? record.focus : [];
+        const process = document.getElementById('pd-process');
+        const staticStage = document.getElementById('pd-static-stage');
+        const showProcess = steps.length > 0 && steps.length === focus.length;
+        if (process) process.hidden = !showProcess;
+        if (staticStage) staticStage.hidden = showProcess;
+        const image = document.getElementById(showProcess ? 'pd-shot' : 'pd-static-shot') as HTMLImageElement | null;
+        if (image) {
+          image.src = record.image;
+          image.alt = item.imageAlt || '';
+        }
+        if (showProcess) renderProjectSteps(steps, focus);
+        const link = document.getElementById('pd-link') as HTMLAnchorElement | null;
+        if (link) link.href = `/proyectos/${record.slug}`;
+
+        const number = document.getElementById('pd-number');
+        if (number) number.textContent = `${item.number} · ${item.label}`;
+        const title = document.getElementById('pd-title');
+        if (title) title.textContent = item.title;
+        const meta = document.getElementById('pd-meta');
+        if (meta) meta.textContent = item.relationshipLabel;
+        const summary = document.getElementById('pd-summary');
+        if (summary) summary.textContent = item.summary;
+        setDialogText('pd-problem', item.problem);
+        setDialogText('pd-solution', item.solution);
+        setDialogList('pd-scope', item.scope);
+        setDialogList('pd-results', item.results);
+
+        const technologiesSection = document.getElementById('pd-technologies-section');
+        const technologies = document.getElementById('pd-technologies');
+        const technologyItems = Array.isArray(item.technologies) ? item.technologies : [];
+        if (technologies && technologiesSection) {
+          technologies.replaceChildren(...technologyItems.map((value: string) => {
+            const tag = document.createElement('span');
+            tag.className = 'tag mono';
+            tag.textContent = value;
+            return tag;
+          }));
+          technologiesSection.hidden = technologyItems.length === 0;
+        }
+
+        projectDialog.showModal();
+      };
+
+      document.querySelectorAll<HTMLElement>('.project-card[data-project-index]').forEach((card) => {
+        const artwork = card.querySelector<HTMLAnchorElement>('.project-art');
+        artwork?.addEventListener('click', (event) => {
+          event.preventDefault();
+          openProjectDialog(Number(card.dataset.projectIndex));
+        });
+      });
+
+      for (const name of ['projects', 'solutions']) {
+        const button = document.getElementById(`toggle-${name}`);
+        const remainder = document.getElementById(`more-${name}`);
+        if (!button || !remainder) continue;
+        button.addEventListener('click', () => {
+          const expanded = button.getAttribute('aria-expanded') !== 'true';
+          button.setAttribute('aria-expanded', String(expanded));
+          remainder.hidden = !expanded;
+          const dict = LOCALES_MAP[activeLocale];
+          const label = button.querySelector('span');
+          if (label && dict) label.textContent = expanded ? dict.portfolio.showLess : name === 'projects' ? dict.portfolio.showMore : `${dict.portfolio.showMore} (${remainder.querySelectorAll('.project-card').length})`;
+        });
+      }
+
+      if (projectDialog) {
+        projectDialog.addEventListener('close', stopProcess);
+        document.getElementById('pd-close')?.addEventListener('click', () => projectDialog.close());
+        projectDialog.addEventListener('click', (event) => {
+          if (event.target === projectDialog) projectDialog.close();
+        });
+      }
 
       if (langSelect) {
         langSelect.onchange = () => {
@@ -736,215 +881,6 @@ const T = DEFAULT_LOCALE;
           { rootMargin: '-35% 0px -50% 0px' }
         );
         sections.forEach((section) => observer.observe(section));
-      }
-
-      const toggleBtn = document.getElementById('toggle-projects-btn') as HTMLButtonElement | null;
-      const moreProjects = document.getElementById('more-projects');
-      if (toggleBtn && moreProjects) {
-        const extraCount = moreProjects.querySelectorAll('.project-card').length;
-        toggleBtn.onclick = () => {
-          const dict = LOCALES_MAP?.[activeLocale];
-          const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-          const nextState = !isExpanded;
-          moreProjects.hidden = !nextState;
-          toggleBtn.setAttribute('aria-expanded', String(nextState));
-          const labelSpan = toggleBtn.querySelector('span');
-          if (labelSpan && dict) {
-            labelSpan.textContent = nextState
-              ? dict.portfolio.showLess
-              : `${dict.portfolio.showMore} (${extraCount})`;
-          }
-        };
-      }
-
-      // Project detail dialog: full case with a per-project process animation
-      const projectDialog = document.getElementById('project-dialog') as HTMLDialogElement | null;
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const PROCESS_STEP_MS = 2600;
-      let processTimer: number | null = null;
-      let processSteps: { label: string; detail: string }[] = [];
-      let processIdx = 0;
-      let processFocus: { x: number; y: number; w: number; h: number }[] = [];
-
-      const setText = (id: string, text: string) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = text;
-      };
-      const fillList = (id: string, items: string[]) => {
-        const list = document.getElementById(id);
-        if (!list) return;
-        list.replaceChildren(
-          ...items.map((text) => {
-            const li = document.createElement('li');
-            li.textContent = text;
-            return li;
-          })
-        );
-      };
-
-      const stopProcess = () => {
-        if (processTimer !== null) {
-          window.clearInterval(processTimer);
-          processTimer = null;
-        }
-      };
-
-      const activateStep = (i: number) => {
-        const list = document.getElementById('pd-steps');
-        const step = processSteps[i];
-        if (!list || !step) return;
-        processIdx = i;
-
-        list.querySelectorAll<HTMLButtonElement>('.pd-step').forEach((btn, j) => {
-          const on = j === i;
-          btn.classList.toggle('is-active', on);
-          btn.setAttribute('aria-pressed', String(on));
-        });
-
-        // Move the spotlight onto the part of the real screenshot this step describes
-        const spot = document.getElementById('pd-spot');
-        const area = processFocus[i];
-        if (spot && area) {
-          spot.classList.add('is-on');
-          spot.style.left = `${area.x}%`;
-          spot.style.top = `${area.y}%`;
-          spot.style.width = `${area.w}%`;
-          spot.style.height = `${area.h}%`;
-        }
-
-        // The connector leading into step i runs once each time the step becomes active
-        list.querySelectorAll<HTMLElement>('.pd-track').forEach((track, j) => {
-          track.classList.remove('is-run');
-          if (j === i - 1 && !reduceMotion) {
-            void track.offsetWidth;
-            track.classList.add('is-run');
-          }
-        });
-
-        const caption = document.getElementById('pd-caption');
-        if (caption) {
-          caption.textContent = `${step.label}: ${step.detail}`;
-          if (!reduceMotion) {
-            caption.animate(
-              [{ opacity: 0.2, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
-              { duration: 400, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-            );
-          }
-        }
-      };
-
-      const startProcess = () => {
-        stopProcess();
-        if (reduceMotion || processSteps.length < 2) return;
-        processTimer = window.setInterval(
-          () => activateStep((processIdx + 1) % processSteps.length),
-          PROCESS_STEP_MS
-        );
-      };
-
-      const renderProcess = (steps: { label: string; detail: string }[]) => {
-        const list = document.getElementById('pd-steps');
-        if (!list) return;
-        list.replaceChildren(
-          ...steps.map((step, i) => {
-            const li = document.createElement('li');
-            li.className = 'pd-step-item';
-
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'pd-step';
-            btn.setAttribute('aria-pressed', 'false');
-            const num = document.createElement('span');
-            num.className = 'pd-step-num mono';
-            num.textContent = String(i + 1).padStart(2, '0');
-            const label = document.createElement('b');
-            label.className = 'pd-step-label';
-            label.textContent = step.label;
-            btn.append(num, label);
-            btn.onclick = () => {
-              activateStep(i);
-              startProcess();
-            };
-            li.append(btn);
-
-            if (i < steps.length - 1) {
-              const track = document.createElement('span');
-              track.className = 'pd-track';
-              track.setAttribute('aria-hidden', 'true');
-              const run = document.createElement('span');
-              run.className = 'pd-run';
-              track.append(run);
-              li.append(track);
-            }
-            return li;
-          })
-        );
-      };
-
-      const openProjectDialog = (idx: number) => {
-        const lang = activeLocale === 'en' ? 'en' : 'es';
-        const project = PROJECTS_I18N[idx];
-        const item = project?.[lang];
-        if (!projectDialog || !item) return;
-        const dict = LOCALES_MAP?.[activeLocale];
-
-        setText('pd-number', `${item.number} · ${item.label}`);
-        setText('pd-title', item.title);
-        setText('pd-meta', `${item.authorizedLabel} · ${item.client}`);
-        setText('pd-summary', item.summary);
-        setText('pd-problem', item.problem);
-        setText('pd-solution', item.solution);
-        fillList('pd-scope', item.scope);
-        fillList('pd-results', item.results);
-
-        const tags = document.getElementById('pd-tags');
-        if (tags) {
-          tags.replaceChildren(
-            ...item.technologies.map((tech: string) => {
-              const span = document.createElement('span');
-              span.className = 'tag mono';
-              span.textContent = tech;
-              return span;
-            })
-          );
-        }
-
-        const link = document.getElementById('pd-link') as HTMLAnchorElement | null;
-        if (link) link.href = `/proyectos/${project.slug}`;
-        const closeBtn = document.getElementById('pd-close');
-        if (closeBtn && dict) closeBtn.setAttribute('aria-label', dict.projectModal.close);
-
-        const shot = document.getElementById('pd-shot') as HTMLImageElement | null;
-        if (shot) {
-          shot.src = project.image;
-          shot.alt = item.imageAlt;
-        }
-        processFocus = project.focus ?? [];
-        document.getElementById('pd-spot')?.classList.remove('is-on');
-
-        processSteps = item.flow ?? [];
-        renderProcess(processSteps);
-        activateStep(0);
-        projectDialog.showModal();
-        startProcess();
-      };
-
-      document.querySelectorAll<HTMLElement>('.project-card[data-project-index]').forEach((card) => {
-        const art = card.querySelector<HTMLAnchorElement>('.project-art');
-        if (!art) return;
-        art.onclick = (event) => {
-          event.preventDefault();
-          openProjectDialog(Number(card.dataset.projectIndex));
-        };
-      });
-
-      if (projectDialog) {
-        const closeBtn = document.getElementById('pd-close');
-        if (closeBtn) closeBtn.onclick = () => projectDialog.close();
-        projectDialog.onclick = (event) => {
-          if (event.target === projectDialog) projectDialog.close();
-        };
-        projectDialog.onclose = stopProcess;
       }
 
       const subjectSelect = document.getElementById('contact-subject') as HTMLSelectElement | null;

@@ -26,9 +26,6 @@
   --emblem-hover-shadow: 0 18px 42px rgba(108, 180, 238, 0.14);
   --emblem-spotlight: rgba(108, 180, 238, 0.18);
   --project-art-bg: #0b1424;
-  --project-badge-bg: rgba(9, 17, 30, 0.85);
-  --project-badge-border: rgba(142, 199, 245, 0.25);
-  --project-badge-text: #6cb4ee;
   --philosophy-bg: linear-gradient(135deg, var(--brand-navy), #152e52);
   --philosophy-text: #f4f7fb;
   --philosophy-list-text: #e4edf8;
@@ -964,20 +961,6 @@ h4 {
   transform: scale(1.04);
 }
 
-.project-number {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  background: var(--project-badge-bg);
-  border: 1px solid var(--project-badge-border);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: var(--project-badge-text);
-  z-index: 2;
-}
-
 .project-body {
   padding: 20px;
   display: flex;
@@ -1347,6 +1330,10 @@ h4 {
 
 .submit-btn {
   width: 100%;
+}
+
+.submit-btn:not(:disabled):hover {
+  transform: translateY(-2px);
 }
 
 .form-status {
@@ -1766,6 +1753,10 @@ h4 {
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--workflow-bg);
+}
+
+.pd-process[hidden] {
+  display: none;
 }
 
 .pd-section-label {
@@ -2238,5 +2229,84 @@ h4 {
 @media (max-width: 420px) {
   .theme-toggle .theme-label {
     display: none;
+  }
+}
+
+#portafolio .portfolio-intro {
+  max-width: 72ch;
+  margin: -12px 0 38px;
+  color: var(--nav-text);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.65;
+}
+
+#portafolio .portfolio-groups {
+  display: grid;
+  gap: 48px;
+}
+
+#portafolio .portfolio-group-heading {
+  margin: 0 0 18px;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+#portafolio .portfolio-grid-featured {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#portafolio .portfolio-grid-featured .project-art {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+}
+
+#portafolio .portfolio-grid-compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#portafolio .portfolio-grid .project-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#portafolio .portfolio-grid-compact .project-body {
+  padding: 16px;
+}
+
+#portafolio .portfolio-grid .project-body h4 {
+  margin: 0 0 10px;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 1050px) {
+  #portafolio .portfolio-grid-featured,
+  #portafolio .portfolio-grid-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #portafolio .portfolio-grid .project-art {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 640px) {
+  #portafolio .portfolio-groups {
+    gap: 34px;
+  }
+
+  #portafolio .portfolio-grid-featured,
+  #portafolio .portfolio-grid-compact {
+    grid-template-columns: 1fr;
   }
 }

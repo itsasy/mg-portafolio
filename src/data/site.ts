@@ -22,11 +22,11 @@ export interface ServiceItem {
 export interface ProjectTranslation {
   number: string;
   label: string;
-  client: string;
-  authorizedLabel: string;
+  relationshipLabel: string;
   title: string;
   summary: string;
   imageAlt: string;
+  tags: string[];
   problem: string;
   solution: string;
   scope: string[];
@@ -36,8 +36,8 @@ export interface ProjectTranslation {
 
 export interface ProjectItem extends ProjectTranslation {
   slug: string;
+  displayGroup: 'featured' | 'more' | 'collaborations' | 'solutions';
   image: string;
-  tags: string[];
   en: ProjectTranslation;
 }
 
@@ -45,11 +45,11 @@ export const COMPANY = {
   brandShort: 'M&G',
   name: 'M&G Consultoría Informática EIRL',
   tagline: 'Consultoría Informática, Software & Datos',
-  email: 'bacawa4393@epaiy.com',
+  email: 'soft.mg.solutions@gmail.com',
   whatsappUrl: 'https://wa.me/5491100000000',
   location: 'Consultoría Tecnológica · Atención Remota y Presencial',
   githubUrl: 'https://github.com',
-  linkedinUrl: 'https://linkedin.com',
+  linkedinUrl: 'https://www.linkedin.com/company/mg-consultory',
   siteUrl: 'https://mgconsultoria.example',
 };
 
